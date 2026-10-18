@@ -1,0 +1,26 @@
+---
+title: "CUNY Enrollment, 2015–2025: Disruption and Recovery"
+author: "CUNY-Nauts"
+format:
+  html:
+    code-fold: true
+    toc: true
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("00_data.R")
+```
+
+## Overarching Question
+
+{{< include sq1.qmd >}}
+
+{{< include sq2.qmd >}}
+
+{{< include sq3.qmd >}}
+
+{{< include sq4.qmd >}}
+
+## Conclusion

@@ -1,0 +1,11 @@
+## SQ2: <question title>
+
+<question in one sentence>
+
+```{r}
+#| label: sq2-setup
+#| include: false
+if (!exists("CUNY_NYOD")) source("00_data.R")
+```
+
+### Findings
