@@ -47,7 +47,9 @@ get_ipeds_enrollment <- function(start_year = 2015, end_year = 2024){
     ef_file <- file.path(data_dir, glue("ef{yy}a.csv.zip"))
     fetch(glue("https://nces.ed.gov/ipeds/datacenter/data/EF{yy}A.zip"), ef_file)
     
-    read_csv(ef_file, show_col_types = FALSE) |>
+    zip_files <- unzip(ef_file, list = TRUE)$Name
+    csv_name  <- if (any(grepl("_rv", zip_files))) zip_files[grepl("_rv", zip_files)][1] else zip_files[1]
+    read_csv(unz(ef_file, csv_name), show_col_types = FALSE) |>
       mutate(year = yy,
              enrollment_m_aian = EFAIANM, enrollment_f_aian = EFAIANW,
              enrollment_m_asia = EFASIAM, enrollment_f_asia = EFASIAW,
