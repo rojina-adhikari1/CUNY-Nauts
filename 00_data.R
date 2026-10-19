@@ -1,4 +1,3 @@
-```{r}
 # =========================================================================
 # CUNY-Nauts — shared data script
 # Every SQ file starts with: source("00_data.R")
@@ -114,4 +113,3 @@ CUNY_NYOD <- read_csv(nyod_file, show_col_types = FALSE) |>
   clean_names() |>
   mutate(year = as.integer(str_extract(fall_term, "\\d{4}"))) |>  # fixes "Fall"/"FALL"
   filter(year >= 2015)
-```
