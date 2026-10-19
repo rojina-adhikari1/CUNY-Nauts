@@ -8,6 +8,7 @@
 library(tidyverse)
 library(glue)
 library(janitor)
+options(timeout = 600)   # allow up to 10 minutes per file (default is 60 seconds)
 
 dir.create("data/ipeds", recursive = TRUE, showWarnings = FALSE)
 dir.create("data/nyod",  recursive = TRUE, showWarnings = FALSE)
