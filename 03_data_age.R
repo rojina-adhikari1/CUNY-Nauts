@@ -10,6 +10,7 @@
 #   CC_TOTAL      — total undergrad enrollment per college x year (EF A)
 #   AGE_COVERAGE  — share of colleges reporting age, by year/system/sector
 #   AGE_YEARS_OK  — years where age data is complete enough to analyze
+#   AGE_DATABOOK  — CUNY Data Book age counts (fills 2022, 2024, 2025)
 # =========================================================================
 
 if (!exists("IPEDS")) source("00_data.R")
@@ -23,7 +24,9 @@ AGE_YEARS <- 2015:2025
 AGE_ALL     <- 1   # EFBAGE: all ages
 AGE_UNDER25 <- 2   # EFBAGE: under 25, total
 AGE_25PLUS  <- 7   # EFBAGE: 25 and over, total
-LEVEL_UG    <- 1   # LSTUDY: undergraduate
+LEVEL_UG    <- 2   # LSTUDY: 1 = all students, 2 = undergraduate, 5 = graduate
+# (verified: with 1, four-year totals exceeded EF A
+#  undergrad totals by the size of graduate enrollment)
 
 # Bring in manually downloaded age files (e.g. 2024)
 file.copy(list.files("data_manual", pattern = "^ef\\d{4}b\\.csv\\.zip$",
@@ -34,7 +37,7 @@ get_ipeds_age <- function(years){
   map(years, function(yy){
     f <- file.path("data", "ipeds", glue("ef{yy}b.csv.zip"))
     
-    # Download once; skip the year (with a warning) if it is not available
+    # Download once; skip the year if it is not available
     if (!file.exists(f)) {
       message(glue("Downloading ef{yy}b.csv.zip ..."))
       ok <- tryCatch({
@@ -65,17 +68,16 @@ get_ipeds_age <- function(years){
 
 AGE_RAW <- suppressWarnings(get_ipeds_age(AGE_YEARS))
 
-# Report any requested years with no age data
+# Report any requested years with no IPEDS age data
 missing_years <- setdiff(AGE_YEARS, unique(AGE_RAW$year))
 if (length(missing_years) > 0) {
   warning(glue(
     "No IPEDS age data for: {paste(missing_years, collapse = ', ')}. ",
-    "Fall 2025 IPEDS enrollment has not been released yet (checked Oct 2026); ",
-    "for 2024, download EF2024B manually into data_manual/ef2024b.csv.zip. ",
-    "SQ3 analysis will use the years that are available."
+    "Fall 2025 IPEDS enrollment has not been released yet (checked Oct 2026). ",
+    "SQ3 uses the years that are available, plus the CUNY Data Book."
   ), call. = FALSE)
 } else {
-  message("Age data loaded for all years: ", paste(AGE_YEARS, collapse = ", "))
+  message("IPEDS age data loaded for all years: ", paste(AGE_YEARS, collapse = ", "))
 }
 
 # ---- 2. WHICH COLLEGES: CUNY and SUNY public institutions -----------------
@@ -164,3 +166,102 @@ print(AGE_CC |>
         summarize(rows_checked  = n(),
                   exact_matches = sum(total == efa_total),
                   max_abs_diff  = max(abs(total - efa_total))))
+
+# ---- 6. CUNY STUDENT DATA BOOK: undergraduates by age ---------------------
+# Fills CUNY years missing from IPEDS (2022, 2024) and Fall 2025.
+# Manual exports from https://insights.cuny.edu (Student Data Book > Enrollment),
+# Column Header = Age Group, Fall semester, saved as
+#   data_manual/cuny_age_fall<YEAR>.csv
+# Tableau exports these as UTF-16, tab-separated, with commas in numbers.
+
+# Data Book school names -> IPEDS institution ID. IPEDS reports CUNY
+# sub-schools inside a parent: Medicine in City College; Journalism, SPS,
+# SLU and Public Health in the Graduate Center.
+DATABOOK_IDS <- tribble(
+  ~college,                 ~institution_id,
+  "Baruch",                 190512,
+  "Brooklyn",               190549,
+  "City",                   190567,
+  "Medical School",         190567,
+  "Hunter",                 190594,
+  "John Jay",               190600,
+  "Lehman",                 190637,
+  "Medgar Evers",           190646,
+  "NYCCT",                  190655,
+  "Queens",                 190664,
+  "Staten Island",          190558,
+  "York",                   190691,
+  "Graduate School",        190576,
+  "Journalism",             190576,
+  "Professional Studies",   190576,
+  "Labor & Urban Studies",  190576,
+  "Public Health",          190576,
+  "Law School",             190682,
+  "BMCC",                   190521,
+  "Bronx",                  190530,
+  "Guttman",                475565,
+  "Hostos",                 190585,
+  "Kingsborough",           190619,
+  "LaGuardia",              190628,
+  "Queensborough",          190673
+)
+
+read_cuny_age <- function(yy){
+  f <- file.path("data_manual", glue("cuny_age_fall{yy}.csv"))
+  if (!file.exists(f)) return(NULL)
+  
+  raw <- read.delim(f, fileEncoding = "UTF-16", header = FALSE, skip = 1,
+                    colClasses = "character", strip.white = TRUE)
+  names(raw)[1:5] <- c("databook_sector", "college", "under25", "age25plus", "total")
+  
+  raw |>
+    filter(college != "Total", databook_sector != "University Total") |>
+    mutate(across(c(under25, age25plus, total), readr::parse_number),
+           across(c(under25, age25plus, total), ~ replace_na(.x, 0)),
+           year = yy)
+}
+
+DATABOOK_RAW <- map(2015:2025, read_cuny_age) |> bind_rows()
+
+if (nrow(DATABOOK_RAW) > 0) {
+  
+  # Any Data Book school names we could not map to an IPEDS ID?
+  unmapped <- setdiff(unique(DATABOOK_RAW$college), DATABOOK_IDS$college)
+  if (length(unmapped) > 0) {
+    warning("Unmapped Data Book schools: ", paste(unmapped, collapse = ", "),
+            call. = FALSE)
+  }
+  
+  # Roll sub-schools up to their IPEDS parent, one row per college x year
+  AGE_DATABOOK <- DATABOOK_RAW |>
+    inner_join(DATABOOK_IDS, by = "college") |>
+    group_by(institution_id, year) |>
+    summarize(across(c(under25, age25plus, total), sum), .groups = "drop") |>
+    inner_join(NY_PUBLIC, by = "institution_id") |>
+    mutate(share_25plus = age25plus / total,
+           source = "CUNY Data Book")
+  
+  # ---- Check C: Data Book vs IPEDS in a year both report -----------------
+  overlap_years <- intersect(unique(AGE_DATABOOK$year),
+                             unique(AGE_CC$year[AGE_CC$system == "CUNY"]))
+  
+  AGE_VALIDATION <- AGE_DATABOOK |>
+    filter(year %in% overlap_years) |>
+    select(institution_id, institution_name, year,
+           db_total = total, db_25plus = age25plus) |>
+    inner_join(AGE_CC |> select(institution_id, year,
+                                ipeds_total = total, ipeds_25plus = age25plus),
+               by = c("institution_id", "year")) |>
+    mutate(pct_total  = (db_total  - ipeds_total)  / ipeds_total,
+           pct_25plus = (db_25plus - ipeds_25plus) / ipeds_25plus)
+  
+  message("\nCheck C — CUNY Data Book vs IPEDS (overlap years: ",
+          paste(overlap_years, collapse = ", "), "):")
+  print(AGE_VALIDATION |>
+          select(institution_name, year, db_total, ipeds_total, pct_total,
+                 db_25plus, ipeds_25plus, pct_25plus) |>
+          arrange(desc(abs(pct_total))),
+        n = Inf, width = Inf)
+} else {
+  message("\nNo CUNY Data Book age files found in data_manual/ yet.")
+}
