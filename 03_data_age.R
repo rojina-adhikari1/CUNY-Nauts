@@ -122,3 +122,22 @@ CC_TOTAL <- IPEDS |>
   select(institution_id, year, total) |>
   inner_join(NY_PUBLIC, by = "institution_id") |>
   filter(total > 0)
+
+
+# ===== CHUNK 7: Coverage by year ===========================================
+# A year is usable for a group if >= 90% of its colleges reported age that
+# year (age is optional in even years).
+AGE_COVERAGE <- AGE_CC |>
+  count(year, system, sector, name = "n_reporting") |>
+  left_join(CC_TOTAL |>
+              filter(year %in% unique(AGE_CC$year)) |>
+              count(year, system, sector, name = "n_colleges"),
+            by = c("year", "system", "sector")) |>
+  mutate(pct_reporting = n_reporting / n_colleges)
+
+# Years where all four groups are complete
+AGE_YEARS_OK <- AGE_COVERAGE |>
+  group_by(year) |>
+  summarize(ok = all(pct_reporting >= 0.9) & n() == 4, .groups = "drop") |>
+  filter(ok) |>
+  pull(year)
