@@ -141,3 +141,33 @@ AGE_YEARS_OK <- AGE_COVERAGE |>
   summarize(ok = all(pct_reporting >= 0.9) & n() == 4, .groups = "drop") |>
   filter(ok) |>
   pull(year)
+
+
+# ===== CHUNK 8: Checks A and B =============================================
+message("\n---- SQ3 data checks ----")
+
+message("\nColleges per group (expect CUNY 7 + 13, SUNY 29 + 29):")
+print(count(NY_PUBLIC, system, sector))
+
+message("\nShare of colleges reporting age, by year:")
+print(AGE_COVERAGE |>
+        mutate(group = paste(system, sector)) |>
+        select(year, group, pct_reporting) |>
+        pivot_wider(names_from = group, values_from = pct_reporting),
+      n = Inf)
+
+message("\nComplete years kept for analysis: ",
+        paste(AGE_YEARS_OK, collapse = ", "))
+
+message("\nCheck A — share of students with unknown age (should be small):")
+print(AGE_CC |>
+        summarize(max_unknown_share = max(unknown_age / total, na.rm = TRUE),
+                  min_unknown       = min(unknown_age, na.rm = TRUE)))
+
+message("\nCheck B — EF B total equals EF A undergrad total:")
+print(AGE_CC |>
+        inner_join(CC_TOTAL |> select(institution_id, year, efa_total = total),
+                   by = c("institution_id", "year")) |>
+        summarize(rows_checked  = n(),
+                  exact_matches = sum(total == efa_total),
+                  max_abs_diff  = max(abs(total - efa_total))))
