@@ -99,3 +99,26 @@ NY_PUBLIC <- read_csv("data/ipeds/hd2024.csv.zip", show_col_types = FALSE,
             sector = if_else(ICLEVEL == 2, "Community", "Four-year")) |>
   filter(!str_detect(institution_name, "System Office"),
          institution_name != "Fashion Institute of Technology")
+
+
+# ===== CHUNK 6: Clean into one row per college per year ===================
+AGE_CC <- AGE_RAW |>
+  filter(LSTUDY == LEVEL_UG,
+         EFBAGE %in% c(AGE_ALL, AGE_UNDER25, AGE_25PLUS)) |>
+  mutate(group = case_when(EFBAGE == AGE_ALL     ~ "total",
+                           EFBAGE == AGE_UNDER25 ~ "under25",
+                           EFBAGE == AGE_25PLUS  ~ "age25plus")) |>
+  select(institution_id, year, group, n) |>
+  pivot_wider(names_from = group, values_from = n, values_fn = sum) |>
+  inner_join(NY_PUBLIC, by = "institution_id") |>
+  filter(total > 0) |>
+  mutate(unknown_age  = total - under25 - age25plus,
+         share_25plus = age25plus / total)
+
+# Total undergrad enrollment for the same colleges, every year (EF A)
+CC_TOTAL <- IPEDS |>
+  filter(level == "all undergrad") |>
+  mutate(total = rowSums(across(starts_with("enrollment_")))) |>
+  select(institution_id, year, total) |>
+  inner_join(NY_PUBLIC, by = "institution_id") |>
+  filter(total > 0)
