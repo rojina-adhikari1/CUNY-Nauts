@@ -171,3 +171,36 @@ print(AGE_CC |>
         summarize(rows_checked  = n(),
                   exact_matches = sum(total == efa_total),
                   max_abs_diff  = max(abs(total - efa_total))))
+
+# ===== CHUNK 9: Data Book name -> IPEDS ID table ===========================
+# IPEDS reports CUNY sub-schools inside a parent institution:
+# Medicine in City College; Journalism, SPS, SLU and Public Health in the
+# Graduate Center. Several Data Book rows can share one IPEDS ID.
+DATABOOK_IDS <- tribble(
+  ~college,                 ~institution_id,
+  "Baruch",                 190512,
+  "Brooklyn",               190549,
+  "City",                   190567,
+  "Medical School",         190567,
+  "Hunter",                 190594,
+  "John Jay",               190600,
+  "Lehman",                 190637,
+  "Medgar Evers",           190646,
+  "NYCCT",                  190655,
+  "Queens",                 190664,
+  "Staten Island",          190558,
+  "York",                   190691,
+  "Graduate School",        190576,
+  "Journalism",             190576,
+  "Professional Studies",   190576,
+  "Labor & Urban Studies",  190576,
+  "Public Health",          190576,
+  "Law School",             190682,
+  "BMCC",                   190521,
+  "Bronx",                  190530,
+  "Guttman",                475565,
+  "Hostos",                 190585,
+  "Kingsborough",           190619,
+  "LaGuardia",              190628,
+  "Queensborough",          190673
+)
