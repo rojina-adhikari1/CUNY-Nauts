@@ -234,3 +234,89 @@ if (length(unmapped) > 0) {
   warning("Unmapped Data Book schools: ", paste(unmapped, collapse = ", "),
           call. = FALSE)
 }
+
+
+# ===== CHUNK 11: Combine the Data Book + Check C ===========================
+# Roll sub-schools up to their IPEDS parent: one row per college x year
+AGE_DATABOOK <- DATABOOK_RAW |>
+  inner_join(DATABOOK_IDS, by = "college") |>
+  group_by(institution_id, year) |>
+  summarize(across(c(under25, age25plus, total), sum), .groups = "drop") |>
+  inner_join(NY_PUBLIC, by = "institution_id") |>
+  mutate(share_25plus = age25plus / total,
+         source = "CUNY Data Book")
+
+# Check C: Data Book vs IPEDS in the year(s) both report
+overlap_years <- intersect(unique(AGE_DATABOOK$year),
+                           unique(AGE_CC$year[AGE_CC$system == "CUNY"]))
+
+AGE_VALIDATION <- AGE_DATABOOK |>
+  filter(year %in% overlap_years) |>
+  select(institution_id, institution_name, year,
+         db_total = total, db_25plus = age25plus) |>
+  inner_join(AGE_CC |> select(institution_id, year,
+                              ipeds_total = total, ipeds_25plus = age25plus),
+             by = c("institution_id", "year")) |>
+  mutate(pct_total  = (db_total  - ipeds_total)  / ipeds_total,
+         pct_25plus = (db_25plus - ipeds_25plus) / ipeds_25plus)
+
+message("\nCheck C — CUNY Data Book vs IPEDS (overlap years: ",
+        paste(overlap_years, collapse = ", "), "):")
+print(AGE_VALIDATION |>
+        select(institution_name, year, db_total, ipeds_total, pct_total,
+               db_25plus, ipeds_25plus, pct_25plus) |>
+        arrange(desc(abs(pct_total))),
+      n = Inf, width = Inf)
+
+
+# ===== CHUNK 12: Splice and build the final table ==========================
+# IPEDS is the primary source. For CUNY years IPEDS lacks (2022, 2024, 2025)
+# we use the CUNY Data Book, rescaled ("spliced") to the IPEDS definition
+# using each college's IPEDS / Data Book ratio in 2023, the year both report.
+
+# IPEDS rows: keep a year for a group if >= 90% of its colleges reported
+IPEDS_OK <- AGE_COVERAGE |>
+  filter(pct_reporting >= 0.9) |>
+  select(year, system, sector)
+
+PANEL_IPEDS <- AGE_CC |>
+  semi_join(IPEDS_OK, by = c("year", "system", "sector")) |>
+  select(institution_id, institution_name, system, sector, year,
+         total, under25, age25plus) |>
+  mutate(source = "IPEDS")
+
+# College-level ratios IPEDS / Data Book in the overlap year
+SPLICE_YEAR <- 2023
+
+SPLICE_RATIOS <- AGE_DATABOOK |>
+  filter(year == SPLICE_YEAR) |>
+  select(institution_id, db_total = total, db_u25 = under25, db_25p = age25plus) |>
+  inner_join(AGE_CC |>
+               filter(year == SPLICE_YEAR) |>
+               select(institution_id, ip_total = total, ip_u25 = under25,
+                      ip_25p = age25plus),
+             by = "institution_id") |>
+  transmute(institution_id,
+            r_total = ip_total / db_total,
+            r_u25   = ip_u25   / db_u25,
+            r_25p   = ip_25p   / db_25p)
+
+# Data Book rows only for CUNY years IPEDS does not cover
+cuny_ipeds_years <- PANEL_IPEDS |>
+  filter(system == "CUNY") |>
+  distinct(year) |>
+  pull(year)
+
+PANEL_DATABOOK <- AGE_DATABOOK |>
+  filter(!year %in% cuny_ipeds_years) |>
+  inner_join(SPLICE_RATIOS, by = "institution_id") |>
+  transmute(institution_id, institution_name, system, sector, year,
+            total     = total     * r_total,
+            under25   = under25   * r_u25,
+            age25plus = age25plus * r_25p,
+            source    = "CUNY Data Book (spliced to IPEDS)")
+
+# Final analysis table
+AGE_PANEL <- bind_rows(PANEL_IPEDS, PANEL_DATABOOK) |>
+  mutate(share_25plus = age25plus / total) |>
+  arrange(system, sector, institution_name, year)
