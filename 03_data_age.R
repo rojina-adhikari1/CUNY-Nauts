@@ -80,3 +80,22 @@ if (length(missing_years) > 0) {
 } else {
   message("IPEDS age data loaded for all years: ", paste(AGE_YEARS, collapse = ", "))
 }
+
+
+# ===== CHUNK 5: Pick the CUNY and SUNY colleges ============================
+# CONTROL 1 = public; ICLEVEL 1 = four-year, 2 = two-year.
+# Excluded: system offices (no students) and the Fashion Institute of
+# Technology (a SUNY community college by statute but four-year in IPEDS).
+NY_PUBLIC <- read_csv("data/ipeds/hd2024.csv.zip", show_col_types = FALSE,
+                      locale = locale(encoding = "utf-8")) |>
+  rename_with(toupper) |>
+  filter(STABBR == "NY", CONTROL == 1, ICLEVEL %in% c(1, 2),
+         F1SYSNAM %in% c("City University of New York",
+                         "State University of New York System")) |>
+  transmute(institution_id   = UNITID,
+            institution_name = INSTNM,
+            system = if_else(F1SYSNAM == "City University of New York",
+                             "CUNY", "SUNY"),
+            sector = if_else(ICLEVEL == 2, "Community", "Four-year")) |>
+  filter(!str_detect(institution_name, "System Office"),
+         institution_name != "Fashion Institute of Technology")
