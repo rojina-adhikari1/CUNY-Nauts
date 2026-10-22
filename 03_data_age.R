@@ -66,3 +66,17 @@ get_ipeds_age <- function(years){
 }
 
 AGE_RAW <- suppressWarnings(get_ipeds_age(AGE_YEARS))
+
+
+# ===== CHUNK 4: Missing-years warning ======================================
+missing_years <- setdiff(AGE_YEARS, unique(AGE_RAW$year))
+
+if (length(missing_years) > 0) {
+  warning(glue(
+    "No IPEDS age data for: {paste(missing_years, collapse = ', ')}. ",
+    "Fall 2025 IPEDS enrollment has not been released yet (checked Oct 2026). ",
+    "SQ3 uses the years that are available, plus the CUNY Data Book."
+  ), call. = FALSE)
+} else {
+  message("IPEDS age data loaded for all years: ", paste(AGE_YEARS, collapse = ", "))
+}
