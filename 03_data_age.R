@@ -204,3 +204,33 @@ DATABOOK_IDS <- tribble(
   "LaGuardia",              190628,
   "Queensborough",          190673
 )
+
+
+# ===== CHUNK 10: Read the Data Book files ==================================
+# Manual exports from https://insights.cuny.edu (Student Data Book >
+# Enrollment), Column Header = Age Group, Fall, undergraduate degree levels,
+# saved as data_manual/cuny_age_fall<YEAR>.csv.
+# Tableau exports these as UTF-16, tab-separated, with commas in numbers.
+read_cuny_age <- function(yy){
+  f <- file.path("data_manual", glue("cuny_age_fall{yy}.csv"))
+  if (!file.exists(f)) return(NULL)
+  
+  raw <- read.delim(f, fileEncoding = "UTF-16", header = FALSE, skip = 1,
+                    colClasses = "character", strip.white = TRUE)
+  names(raw)[1:5] <- c("databook_sector", "college", "under25", "age25plus", "total")
+  
+  raw |>
+    filter(college != "Total", databook_sector != "University Total") |>
+    mutate(across(c(under25, age25plus, total), readr::parse_number),
+           across(c(under25, age25plus, total), ~ replace_na(.x, 0)),
+           year = yy)
+}
+
+DATABOOK_RAW <- map(2015:2025, read_cuny_age) |> bind_rows()
+
+# Any Data Book school names we could not map to an IPEDS ID?
+unmapped <- setdiff(unique(DATABOOK_RAW$college), DATABOOK_IDS$college)
+if (length(unmapped) > 0) {
+  warning("Unmapped Data Book schools: ", paste(unmapped, collapse = ", "),
+          call. = FALSE)
+}
