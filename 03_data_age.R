@@ -320,3 +320,28 @@ PANEL_DATABOOK <- AGE_DATABOOK |>
 AGE_PANEL <- bind_rows(PANEL_IPEDS, PANEL_DATABOOK) |>
   mutate(share_25plus = age25plus / total) |>
   arrange(system, sector, institution_name, year)
+
+
+# ===== CHUNK 13: Final summary printout ====================================
+message("\n---- AGE_PANEL: final SQ3 analysis table ----")
+print(AGE_PANEL |>
+        count(year, system, sector, source) |>
+        mutate(group = paste(system, sector)) |>
+        select(year, group, n, source) |>
+        pivot_wider(names_from = group, values_from = n),
+      n = Inf, width = Inf)
+
+message("\nSplice ratios (IPEDS / Data Book, ", SPLICE_YEAR,
+        "): 1.00 = identical; below 1 = Data Book higher")
+print(SPLICE_RATIOS |>
+        left_join(NY_PUBLIC |> select(institution_id, institution_name),
+                  by = "institution_id") |>
+        select(institution_name, r_total, r_25p) |>
+        arrange(r_total),
+      n = Inf)
+
+message("\nYears available per system:")
+print(AGE_PANEL |>
+        group_by(system) |>
+        summarize(years = paste(sort(unique(year)), collapse = ", ")),
+      width = Inf)
