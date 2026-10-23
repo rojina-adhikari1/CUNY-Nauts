@@ -234,6 +234,28 @@ print(ENROLL_DETAIL |>
         summarize(cuny_total_2024 = sum(total)))
 
 
+# ===== CHUNK D: Shared event timeline + chart colors =====
+# Draft list — each SQ owner should confirm the events for their question.
+
+EVENTS <- tribble(
+  ~year, ~event,
+  2017,  "Travel ban",
+  2020,  "COVID-19",
+  2021,  "CUNY Comeback",
+  2022,  "CUNY Reconnect",
+  2025,  "Free community college (25-55)"
+)
+
+SYS_COLORS <- c(
+  "CUNY"               = "#1f5aa6",
+  "SUNY"               = "#c8781e",
+  "Private nonprofit"  = "#5e8c31",
+  "Private for-profit" = "#8c3b6b",
+  "Other public"       = "#7f7f7f"
+)
+
+print(EVENTS)
+
 
 # ===== CHUNK E: CUNY Fall 2025 (CUNY Student Data Book, manual exports) =====
 # Files in data_manual/ named cuny_<topic>_fall<YEAR>.csv
