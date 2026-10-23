@@ -204,6 +204,36 @@ message("Years in ENROLL_DETAIL: ",
 print(count(ENROLL_DETAIL, level, attendance))
 
 
+# ===== CHUNK C: Checks on ENROLL_DETAIL =====
+
+message("\nCheck 1: full-time + part-time = total")
+print(ENROLL_DETAIL |>
+        filter(level != "All students") |>
+        select(institution_id, year, level, attendance, total) |>
+        pivot_wider(names_from = attendance, values_from = total) |>
+        filter(!is.na(`Full-time`), !is.na(`Part-time`), !is.na(All)) |>
+        summarize(rows_checked  = n(),
+                  exact_matches = sum(`Full-time` + `Part-time` == All)))
+
+message("\nCheck 2: undergrad totals match the existing IPEDS table")
+print(ENROLL_DETAIL |>
+        filter(level == "Undergraduate", attendance == "All") |>
+        select(institution_id, year, total) |>
+        inner_join(IPEDS |>
+                     filter(level == "all undergrad") |>
+                     mutate(ipeds_total = rowSums(across(starts_with("enrollment_")))) |>
+                     select(institution_id, year, ipeds_total),
+                   by = c("institution_id", "year")) |>
+        summarize(rows_checked  = n(),
+                  exact_matches = sum(total == ipeds_total)))
+
+message("\nCheck 3: CUNY total, Fall 2024 (CUNY's own number: 237,671)")
+print(ENROLL_DETAIL |>
+        filter(system == "CUNY", year == 2024,
+               level == "All students", attendance == "All") |>
+        summarize(cuny_total_2024 = sum(total)))
+
+
 
 # ===== CHUNK E: CUNY Fall 2025 (CUNY Student Data Book, manual exports) =====
 # Files in data_manual/ named cuny_<topic>_fall<YEAR>.csv
