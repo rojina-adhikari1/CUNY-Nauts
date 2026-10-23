@@ -25,7 +25,7 @@ LEVEL_UG    <- 2   # LSTUDY: 1 = all students, 2 = undergraduate, 5 = graduate
 # (verified: with 1, four-year totals exceeded EF A
 #  undergrad totals by the size of graduate enrollment)
 
-
+# DATA ACQUISITION
 # ===== CHUNK 3: Download age data ==========================================
 # Bring in manually downloaded age files (e.g. 2024) from data_manual/
 file.copy(list.files("data_manual", pattern = "^ef\\d{4}b\\.csv\\.zip$",
@@ -81,7 +81,7 @@ if (length(missing_years) > 0) {
   message("IPEDS age data loaded for all years: ", paste(AGE_YEARS, collapse = ", "))
 }
 
-
+# DATA CLEANING AND PREPARATION
 # ===== CHUNK 5: Pick the CUNY and SUNY colleges ============================
 # CONTROL 1 = public; ICLEVEL 1 = four-year, 2 = two-year.
 # Excluded: system offices (no students) and the Fashion Institute of
@@ -123,7 +123,7 @@ CC_TOTAL <- IPEDS |>
   inner_join(NY_PUBLIC, by = "institution_id") |>
   filter(total > 0)
 
-
+#DATA QUALITY CHECKS
 # ===== CHUNK 7: Coverage by year ===========================================
 # A year is usable for a group if >= 90% of its colleges reported age that
 # year (age is optional in even years).
@@ -142,7 +142,7 @@ AGE_YEARS_OK <- AGE_COVERAGE |>
   filter(ok) |>
   pull(year)
 
-
+#DATA QUALITY CHECKS
 # ===== CHUNK 8: Checks A and B =============================================
 message("\n---- SQ3 data checks ----")
 
@@ -172,6 +172,8 @@ print(AGE_CC |>
                   exact_matches = sum(total == efa_total),
                   max_abs_diff  = max(abs(total - efa_total))))
 
+
+#Data cleaning and preparation
 # ===== CHUNK 9: Data Book name -> IPEDS ID table ===========================
 # IPEDS reports CUNY sub-schools inside a parent institution:
 # Medicine in City College; Journalism, SPS, SLU and Public Health in the
@@ -235,7 +237,7 @@ if (length(unmapped) > 0) {
           call. = FALSE)
 }
 
-
+#DATA QUALITY CHECKS
 # ===== CHUNK 11: Combine the Data Book + Check C ===========================
 # Roll sub-schools up to their IPEDS parent: one row per college x year
 AGE_DATABOOK <- DATABOOK_RAW |>
@@ -268,7 +270,7 @@ print(AGE_VALIDATION |>
         arrange(desc(abs(pct_total))),
       n = Inf, width = Inf)
 
-
+# DATA COMBINATION
 # ===== CHUNK 12: Splice and build the final table ==========================
 # IPEDS is the primary source. For CUNY years IPEDS lacks (2022, 2024, 2025)
 # we use the CUNY Data Book, rescaled ("spliced") to the IPEDS definition
