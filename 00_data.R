@@ -161,6 +161,50 @@ message("\nColleges per group (expect CUNY 7 two-year + 13 four-year; SUNY 29 + 
 print(count(NY_COLLEGES, system, sector))
 
 
+
+# ===== CHUNK B: Full-time / part-time + international (IPEDS EF A) =====
+# Same EF A files SOURCE 1 already downloaded; this time we keep the
+# full-time / part-time rows and the international (nonresident) total.
+
+EFA_LEVELS <- tribble(
+  ~EFALEVEL, ~level,          ~attendance,
+  1,         "All students",  "All",
+  2,         "Undergraduate", "All",
+  12,        "Graduate",      "All",
+  22,        "Undergraduate", "Full-time",
+  42,        "Undergraduate", "Part-time",
+  32,        "Graduate",      "Full-time",
+  52,        "Graduate",      "Part-time"
+)
+
+read_efa_detail <- function(yy) {
+  f <- file.path("data", "ipeds", glue("ef{yy}a.csv.zip"))
+  zip_files <- unzip(f, list = TRUE)$Name
+  csv_name  <- if (any(grepl("_rv", zip_files))) zip_files[grepl("_rv", zip_files)][1] else zip_files[1]
+  read_csv(unz(f, csv_name), show_col_types = FALSE) |>
+    rename_with(toupper) |>
+    filter(EFALEVEL %in% EFA_LEVELS$EFALEVEL) |>
+    transmute(institution_id = UNITID,
+              year           = yy,
+              EFALEVEL,
+              total          = EFTOTLT,   # all students
+              nonresident    = EFNRALT)   # international students
+}
+
+ENROLL_DETAIL <- map(2015:2024, read_efa_detail) |>
+  bind_rows() |>
+  left_join(EFA_LEVELS, by = "EFALEVEL") |>
+  select(-EFALEVEL) |>
+  inner_join(NY_COLLEGES, by = "institution_id") |>   # New York colleges only
+  relocate(institution_id, institution_name, system, sector,
+           year, level, attendance, total, nonresident)
+
+message("Years in ENROLL_DETAIL: ",
+        paste(sort(unique(ENROLL_DETAIL$year)), collapse = ", "))
+print(count(ENROLL_DETAIL, level, attendance))
+
+
+
 # ===== CHUNK E: CUNY Fall 2025 (CUNY Student Data Book, manual exports) =====
 # Files in data_manual/ named cuny_<topic>_fall<YEAR>.csv
 # (Tableau exports: UTF-16, tab-separated). Age files belong to SQ3 and are skipped.
