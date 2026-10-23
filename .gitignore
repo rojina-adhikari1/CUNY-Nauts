@@ -6,3 +6,5 @@
 *_cache/
 *_files/
 data/
+.DS_Store
+**/.DS_Store
