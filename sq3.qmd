@@ -1,11 +1,72 @@
-## SQ3: <question title>
+## SQ3: Institutional Recovery Programs
 
-<question in one sentence>
+**After CUNY Reconnect launched in Fall 2022, did the adult (25+) share of
+undergraduates at CUNY community colleges rise — and by more than at SUNY
+community colleges, which had no equivalent program until Fall 2025?**
+
+<!-- 2–3 sentences of motivation -->
 
 ```{r}
 #| label: sq3-setup
 #| include: false
-if (!exists("CUNY_NYOD")) source("00_data.R")
+source("03_data_age.R")
+library(scales)
+library(gt)
+
+# Program timeline: CUNY Comeback (2021), CUNY Reconnect (2022),
+# free community college for adults at CUNY and SUNY (2025)
+PROGRAMS <- tibble(
+  year  = c(2021, 2022, 2025),
+  label = c("Comeback", "Reconnect", "Free CC (CUNY + SUNY)")
+)
+
+SYS_COLORS <- c(CUNY = "#1f5aa6", SUNY = "#c8781e")
 ```
 
-### Findings
+### Exploratory analysis
+
+```{r}
+#| label: fig-sq3-adult-share
+#| fig-width: 9
+#| fig-height: 5.5
+#| fig-cap: "Share of community college undergraduates aged 25+, CUNY vs SUNY"
+
+# System-level adult share per year (community colleges only)
+CC_SHARE <- AGE_PANEL |>
+  filter(sector == "Community") |>
+  group_by(system, year) |>
+  summarize(share  = sum(age25plus) / sum(total),
+            source = first(source),
+            .groups = "drop") |>
+  mutate(source = if_else(source == "IPEDS", "IPEDS",
+                          "CUNY Data Book (spliced)"))
+
+p_share <- ggplot(CC_SHARE, aes(year, share, color = system)) +
+  geom_vline(data = PROGRAMS, aes(xintercept = year),
+             linetype = "dotted", color = "grey55") +
+  geom_text(data = PROGRAMS, aes(x = year, y = Inf, label = label),
+            inherit.aes = FALSE, angle = 90, hjust = 1.1, vjust = -0.5,
+            size = 3.2, color = "grey40") +
+  geom_line(linewidth = 1.1) +
+  geom_point(aes(shape = source), size = 3, stroke = 1.1, fill = "white") +
+  scale_color_manual(values = SYS_COLORS) +
+  scale_shape_manual(values = c("IPEDS" = 16, "CUNY Data Book (spliced)" = 21)) +
+  scale_y_continuous(labels = percent_format(accuracy = 1)) +
+  scale_x_continuous(breaks = 2015:2025) +
+  labs(title    = "Adult learners at CUNY vs SUNY community colleges",
+       subtitle = "Share of undergraduates aged 25 and over, Fall 2015–2025",
+       x = NULL, y = "Share aged 25+", color = NULL, shape = NULL,
+       caption  = paste("Sources: IPEDS Fall Enrollment Part B (EF B); CUNY Student",
+                        "Data Book (2022, 2024, 2025, spliced to IPEDS using 2023 ratios).",
+                        "\nCUNY 2018 not reported to IPEDS. SUNY 2025 pending (SUNY Fact Book).")) +
+  theme_minimal(base_size = 13) +
+  theme(legend.position = "top",
+        panel.grid.minor = element_blank(),
+        plot.caption = element_text(hjust = 0, color = "grey40"))
+
+p_share
+
+# Save a high-resolution copy for the presentation slides
+dir.create("figures", showWarnings = FALSE)
+ggsave("figures/sq3_adult_share.png", p_share,
+       width = 9, height = 5.5, dpi = 300, bg = "white")
