@@ -4,6 +4,7 @@
 # Creates: IPEDS (2015–2024, all US institutions), CUNY_IPEDS, CUNY_NYOD
 # =========================================================================
 
+library(dplyr)
 library(tidyverse)
 library(glue)
 library(janitor)
@@ -315,7 +316,7 @@ db_files <- db_files[!grepl("^cuny_age_", basename(db_files))]
 
 if (length(db_files) == 0) {
   message("No CUNY Data Book files in data_manual/ yet.")
-} else {
+  } else {
   message("CUNY Data Book files found: ",
           paste(basename(db_files), collapse = ", "))
   
@@ -360,3 +361,4 @@ if (length(db_files) == 0) {
             arrange(desc(abs(pct_diff))),
           n = Inf)
   }
+  
