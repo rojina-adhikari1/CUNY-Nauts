@@ -347,3 +347,73 @@ print(AGE_PANEL |>
         group_by(system) |>
         summarize(years = paste(sort(unique(year)), collapse = ", ")),
       width = Inf)
+
+
+```{r}
+#| label: fig-sq3-adult-share-v2
+#| fig-width: 10
+#| fig-height: 6
+#| 
+# Load SQ3 data and colors if they are not in memory yet
+if (!exists("AGE_PANEL"))  source("03_data_age.R")
+if (!exists("SYS_COLORS")) SYS_COLORS <- c(CUNY = "#1f5aa6", SUNY = "#c8781e")
+
+# Which sectors to show: "Community" only, or both (side by side)
+SECTORS_TO_SHOW <- c("Community")
+# SECTORS_TO_SHOW <- c("Community", "Four-year")
+
+# Program dates (context lines, not tested effects)
+EVENT_LINES <- tibble(
+  year  = c(2021, 2022, 2025),
+  label = c("Comeback", "Reconnect", "Free CC"),
+  hjust = c(-0.05, -0.05, 1.05)      # labels right of the line; 2025 to the left
+)
+
+# Share aged 25+ per system x sector x year
+SHARE_DATA <- AGE_PANEL |>
+  filter(sector %in% SECTORS_TO_SHOW) |>
+  group_by(system, sector, year) |>
+  summarize(share  = sum(age25plus) / sum(total),
+            source = first(source),
+            .groups = "drop") |>
+  complete(system, sector, year = 2015:2025) |>   # missing years -> NA -> line breaks
+  mutate(source = if_else(str_detect(coalesce(source, ""), "Data Book"),
+                          "CUNY Data Book (spliced)", "IPEDS"))
+
+p_share <- ggplot(SHARE_DATA, aes(year, share, color = system)) +
+  geom_vline(data = EVENT_LINES, aes(xintercept = year),
+             linetype = "dotted", color = "grey45") +
+  geom_text(data = EVENT_LINES,
+            aes(x = year, y = Inf, label = label, hjust = hjust),
+            inherit.aes = FALSE, vjust = 1.6, size = 3.6, color = "grey30") +
+  geom_line(linewidth = 1.1, na.rm = TRUE) +
+  geom_point(aes(shape = source), size = 3, stroke = 1.2,
+             fill = "white", na.rm = TRUE) +
+  scale_shape_manual(values = c("IPEDS" = 16, "CUNY Data Book (spliced)" = 21),
+                     name = NULL) +
+  scale_color_manual(values = SYS_COLORS, name = NULL) +
+  scale_y_continuous(labels = scales::percent_format(accuracy = 1),
+                     expand = expansion(mult = c(0.05, 0.18))) +  # empty band on top for labels
+  scale_x_continuous(breaks = 2015:2025) +
+  facet_wrap(~ sector, labeller = as_labeller(c(Community   = "Community colleges",
+                                                `Four-year` = "Four-year colleges"))) +
+  labs(title    = "WRITE YOUR TITLE HERE (state the main point)",
+       subtitle = "Share of undergraduates aged 25 and over, Fall 2015–2025",
+       x = NULL, y = "Share aged 25+",
+       caption  = paste0(
+         "Sources: IPEDS Fall Enrollment Part B; CUNY Student Data Book ",
+         "(2022, 2024, 2025, spliced to IPEDS using 2023 ratios).\n",
+         "Gaps = years not reported (CUNY 2018) or < 90% of colleges reporting. ",
+         "SUNY 2025 pending (SUNY Fact Book). Dotted lines mark dates, not effects.")) +
+  theme_minimal(base_size = 13) +
+  theme(legend.position  = "bottom",
+        panel.grid.minor = element_blank(),
+        plot.caption     = element_text(hjust = 0, color = "grey40", size = 9),
+        strip.text       = element_text(face = "bold"))
+
+p_share
+
+dir.create("figures", showWarnings = FALSE)
+ggsave("figures/sq3_adult_share_v2.png", p_share,
+       width = 10, height = 6, dpi = 300, bg = "white")
+```
