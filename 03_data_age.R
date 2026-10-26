@@ -397,7 +397,7 @@ p_share <- ggplot(SHARE_DATA, aes(year, share, color = system)) +
   scale_x_continuous(breaks = 2015:2025) +
   facet_wrap(~ sector, labeller = as_labeller(c(Community   = "Community colleges",
                                                 `Four-year` = "Four-year colleges"))) +
-  labs(title    = "WRITE YOUR TITLE HERE (state the main point)",
+  labs(title    = "CUNY’s Adult Enrollment Share Fell Sharply After 2021, Then Recovered",
        subtitle = "Share of undergraduates aged 25 and over, Fall 2015–2025",
        x = NULL, y = "Share aged 25+",
        caption  = paste0(
@@ -491,4 +491,115 @@ SHARE_SECTORS |>
 dir.create("figures", showWarnings = FALSE)
 ggsave("figures/sq3_adult_share_sectors.png", p_sectors,
        width = 13, height = 6, dpi = 300, bg = "white")
+```
+
+```{r}
+#| label: fig-sq3-age-counts
+#| fig-width: 12
+#| fig-height: 6
+
+# Load SQ3 data if it is not in memory yet
+if (!exists("AGE_PANEL")) source("03_data_age.R")
+
+# Program dates (context lines, not tested effects)
+EVENT_LINES_3 <- tibble(
+  year  = c(2021, 2022, 2025),
+  label = c("Comeback", "Reconnect", "Free CC"),
+  hjust = c(1.05, -0.05, 1.05)
+)
+
+# Community colleges: adults vs under 25, counts indexed to Fall 2019 = 100
+COUNT_DATA <- AGE_PANEL |>
+  filter(sector == "Community") |>
+  group_by(system, year) |>
+  summarize(n_colleges = n(),
+            age25plus  = sum(age25plus),
+            under25    = sum(under25),
+            source     = first(source),
+            .groups = "drop") |>
+  group_by(system) |>
+  filter(n_colleges == max(n_colleges)) |>   # only years where ALL colleges reported
+  ungroup() |>
+  pivot_longer(c(age25plus, under25), names_to = "group", values_to = "students") |>
+  group_by(system, group) |>
+  mutate(index = students / students[year == 2019] * 100) |>
+  ungroup() |>
+  complete(system, group, year = 2015:2025) |>   # missing years -> line breaks
+  mutate(group  = recode(group, age25plus = "Aged 25+", under25 = "Under 25"),
+         source = if_else(str_detect(coalesce(source, ""), "Data Book"),
+                          "CUNY Data Book (spliced)", "IPEDS"))
+
+p_counts <- ggplot(COUNT_DATA, aes(year, index, color = group)) +
+  geom_hline(yintercept = 100, color = "grey70") +
+  geom_vline(data = EVENT_LINES_3, aes(xintercept = year),
+             linetype = "dotted", color = "grey45") +
+  geom_text(data = EVENT_LINES_3,
+            aes(x = year, y = Inf, label = label, hjust = hjust),
+            inherit.aes = FALSE, vjust = 1.6, size = 3.4, color = "grey30") +
+  geom_line(linewidth = 1.1, na.rm = TRUE) +
+  geom_point(aes(shape = source), size = 2.8, stroke = 1.2,
+             fill = "white", na.rm = TRUE) +
+  scale_color_manual(values = c("Aged 25+" = "#7b3294", "Under 25" = "#008837"),
+                     name = NULL) +
+  scale_shape_manual(values = c("IPEDS" = 16, "CUNY Data Book (spliced)" = 21),
+                     name = NULL) +
+  scale_y_continuous(expand = expansion(mult = c(0.05, 0.18))) +
+  scale_x_continuous(breaks = seq(2015, 2025, 2)) +
+  facet_wrap(~ system,
+             labeller = as_labeller(c(CUNY = "CUNY community colleges",
+                                      SUNY = "SUNY community colleges"))) +
+  labs(title    = "Adult Enrollment Recovered More Slowly Than Younger Enrollment at Both CUNY and SUNY)",
+       subtitle = "Undergraduate enrollment by age group, indexed to Fall 2019 = 100, 2015–2025.",
+       x = NULL, y = "Index (Fall 2019 = 100)",
+       caption  = paste0(
+         "Sources: IPEDS Fall Enrollment Part B; CUNY Student Data Book ",
+         "(2022, 2024, 2025, spliced to IPEDS using 2023 ratios).\n",
+         "Only years where every community college in the system reported age. ",
+         "SUNY 2025 pending (SUNY Fact Book). Dotted lines mark dates, not effects. ",
+         "Free CC = free community college for ages 25–55 (CUNY + SUNY).")) +
+  theme_minimal(base_size = 13) +
+  theme(legend.position  = "bottom",
+        panel.grid.minor = element_blank(),
+        panel.spacing    = unit(2, "lines"),
+        plot.caption     = element_text(hjust = 0, color = "grey40", size = 9),
+        strip.text       = element_text(face = "bold", size = 13))
+
+p_counts
+
+# Numbers behind the chart
+COUNT_DATA |>
+  filter(!is.na(index), year %in% c(2019, 2021, 2022, 2023, 2024, 2025)) |>
+  mutate(index = round(index, 1)) |>
+  select(system, group, year, index) |>
+  pivot_wider(names_from = year, values_from = index) |>
+  print()
+
+dir.create("figures", showWarnings = FALSE)
+ggsave("figures/sq3_age_counts.png", p_counts,
+       width = 12, height = 6, dpi = 300, bg = "white")
+```
+
+```{r}
+#| label: fig-sq3-age-counts-full
+#| fig-width: 12
+#| fig-height: 6
+
+# Full 2015-2025 chart: dashed lines bridge years with incomplete reporting
+p_counts_full <- p_counts +
+  geom_line(data = filter(COUNT_DATA, !is.na(index)),
+            aes(year, index, color = group),
+            inherit.aes = FALSE, linetype = "dashed", linewidth = 0.5) +
+  scale_x_continuous(breaks = 2015:2025) +
+  labs(caption = paste0(
+    "Sources: IPEDS Fall Enrollment Part B; CUNY Student Data Book ",
+    "(2022, 2024, 2025, spliced to IPEDS using 2023 ratios).\n",
+    "Solid = consecutive years with every college reporting; dashed = bridges ",
+    "a missing year (not every college reported age).\n",
+    "SUNY 2025 pending (SUNY Fact Book). Dotted lines mark dates, not effects. ",
+    "Free CC = free community college for ages 25–55 (CUNY + SUNY)."))
+
+p_counts_full
+
+ggsave("figures/sq3_age_counts_full.png", p_counts_full,
+       width = 12, height = 6, dpi = 300, bg = "white")
 ```
