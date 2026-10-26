@@ -348,7 +348,7 @@ print(AGE_PANEL |>
         summarize(years = paste(sort(unique(year)), collapse = ", ")),
       width = Inf)
 
-
+## CHART showing exploratory analysis for SQ3-age share (mid-term check in)
 ```{r}
 #| label: fig-sq3-adult-share-v2
 #| fig-width: 10
@@ -492,7 +492,7 @@ dir.create("figures", showWarnings = FALSE)
 ggsave("figures/sq3_adult_share_sectors.png", p_sectors,
        width = 13, height = 6, dpi = 300, bg = "white")
 ```
-
+# CHART showing exploratory analysis for SQ3-age counts (mid-term check in)
 ```{r}
 #| label: fig-sq3-age-counts
 #| fig-width: 12
