@@ -505,9 +505,10 @@ if (!exists("AGE_PANEL")) source("03_data_age.R")
 
 # Program dates (context lines, not tested effects)
 EVENT_LINES_3 <- tibble(
-  year  = c(2021, 2022, 2025),
-  label = c("Comeback", "Reconnect", "Free CC"),
-  hjust = c(1.05, -0.05, 1.05)
+  system = c("CUNY",     "CUNY",      "CUNY",    "SUNY"),
+  year   = c(2021,       2022,        2025,      2025),
+  label  = c("Comeback", "Reconnect", "Free CC", "Free CC"),
+  hjust  = c(1.05,       -0.05,       1.05,      1.05)
 )
 
 # Community colleges: adults vs under 25, counts indexed to Fall 2019 = 100
@@ -550,7 +551,7 @@ p_counts <- ggplot(COUNT_DATA, aes(year, index, color = group)) +
   facet_wrap(~ system,
              labeller = as_labeller(c(CUNY = "CUNY community colleges",
                                       SUNY = "SUNY community colleges"))) +
-  labs(title    = "Adult Enrollment Recovered More Slowly Than Younger Enrollment at Both CUNY and SUNY)",
+  labs(title    = "Adult Enrollment Recovered More Slowly Than Younger Enrollment at Both CUNY and SUNY",
        subtitle = "Undergraduate enrollment by age group, indexed to Fall 2019 = 100, 2015–2025.",
        x = NULL, y = "Index (Fall 2019 = 100)",
        caption  = paste0(
