@@ -348,3 +348,4 @@ print(AGE_PANEL |>
         summarize(years = paste(sort(unique(year)), collapse = ", ")),
       width = Inf)
 
+
