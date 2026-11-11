@@ -79,7 +79,7 @@ p_sectors <- ggplot(SHARE_SECTORS, aes(year, share, color = system)) +
          "Sources: IPEDS Fall Enrollment Part B; CUNY Student Data Book ",
          "(2022, 2024, 2025, spliced to IPEDS using 2023 ratios).\n",
          "Gaps = years not reported or < 90% of colleges reporting. ",
-         "SUNY 2025 pending (SUNY Fact Book). Dotted lines mark dates, not effects. ",
+         "SUNY 2025 not available (IPEDS not yet released). Dotted lines mark dates, not effects. ",
          "Free CC = free community college for ages 25–55 (CUNY + SUNY).")) +
   theme_minimal(base_size = 13) +
   theme(legend.position  = "bottom",
@@ -169,7 +169,7 @@ p_counts <- ggplot(COUNT_DATA, aes(year, index, color = group)) +
          "Sources: IPEDS Fall Enrollment Part B; CUNY Student Data Book ",
          "(2022, 2024, 2025, spliced to IPEDS using 2023 ratios).\n",
          "Only years where every community college in the system reported age. ",
-         "SUNY 2025 pending (SUNY Fact Book). Dotted lines mark dates, not effects. ",
+         "SUNY 2025 not available (IPEDS not yet released). Dotted lines mark dates, not effects. ",
          "Free CC = free community college for ages 25–55 (CUNY + SUNY).")) +
   theme_minimal(base_size = 13) +
   theme(legend.position  = "bottom",
@@ -209,7 +209,7 @@ p_counts_full <- p_counts +
     "(2022, 2024, 2025, spliced to IPEDS using 2023 ratios).\n",
     "Solid = consecutive years with every college reporting; dashed = bridges ",
     "a missing year (not every college reported age).\n",
-    "SUNY 2025 pending (SUNY Fact Book). Dotted lines mark dates, not effects. ",
+    "SUNY 2025 not available (IPEDS not yet released). Dotted lines mark dates, not effects. ",
     "Free CC = free community college for ages 25–55 (CUNY + SUNY)."))
 
 p_counts_full
