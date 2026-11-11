@@ -32,6 +32,7 @@ SYS_COLORS <- c(CUNY = "#1f5aa6", SUNY = "#c8781e")
 #| label: fig-sq3-adult-share-communityVS4-yearcolleges
 #| fig-width: 13
 #| fig-height: 6
+#| code-fold: true
 
 # Load SQ3 data and colors if they are not in memory yet
 if (!exists("AGE_PANEL"))  source("03_data_age.R")
@@ -110,6 +111,7 @@ ggsave("figures/sq3_adult_share_sectors.png", p_sectors,
 #| fig-width: 12
 #| fig-height: 6
 #| include: false
+#| code-fold: true
 
 # Load SQ3 data if it is not in memory yet
 if (!exists("AGE_PANEL")) source("03_data_age.R")
@@ -197,6 +199,7 @@ ggsave("figures/sq3_age_counts.png", p_counts,
 #| label: fig-sq3-age-counts-full
 #| fig-width: 12
 #| fig-height: 6
+#| code-fold: true
 
 # Full 2015-2025 chart: dashed lines bridge years with incomplete reporting
 p_counts_full <- p_counts +
