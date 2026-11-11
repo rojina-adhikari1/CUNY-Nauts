@@ -580,9 +580,9 @@ COUNT_DATA |>
 dir.create("figures", showWarnings = FALSE)
 ggsave("figures/sq3_age_counts.png", p_counts,
        width = 12, height = 6, dpi = 300, bg = "white")
-```
 
-```{r}
+
+
 #| label: fig-sq3-age-counts-full
 #| fig-width: 12
 #| fig-height: 6
@@ -605,4 +605,4 @@ p_counts_full
 
 ggsave("figures/sq3_age_counts_full.png", p_counts_full,
        width = 12, height = 6, dpi = 300, bg = "white")
-```
+
