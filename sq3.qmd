@@ -220,3 +220,119 @@ p_counts_full
 ggsave("figures/sq3_age_counts_full.png", p_counts_full,
        width = 12, height = 6, dpi = 300, bg = "white")
 ```
+
+
+## Main analysis: event-study model
+## Did CUNY adult enrollment change faster than SUNY's after 2022?
+
+```{r}
+#| label: sq3-model
+#| code-fold: true
+#| message: false
+#| warning: false
+
+# ===== MODEL SETUP =====================================================
+# fixest is needed for the event-study models
+if (!requireNamespace("fixest", quietly = TRUE)) install.packages("fixest")
+library(fixest)
+
+if (!exists("AGE_PANEL")) source("03_data_age.R")
+
+MODEL_YEARS <- 2015:2024   # SUNY 2025 age data is not available
+
+# One row per college per year, log outcomes
+MODEL_DATA <- AGE_PANEL |>
+  filter(year %in% MODEL_YEARS, age25plus > 0, under25 > 0) |>
+  mutate(cuny       = as.integer(system == "CUNY"),
+         adult_gap  = log(age25plus) - log(under25),
+         log_adults = log(age25plus),
+         log_young  = log(under25))
+
+# ===== EXCLUDE VERY SMALL COLLEGES =====================================
+# Rule: drop any college whose adult count ever falls below 100
+# (percent changes are unstable on tiny counts)
+SMALL_COLLEGES <- MODEL_DATA |>
+  group_by(institution_id, institution_name) |>
+  summarize(min_adults = min(age25plus), .groups = "drop") |>
+  filter(min_adults < 100)
+
+MODEL_DATA_NG <- MODEL_DATA |>
+  filter(!institution_id %in% SMALL_COLLEGES$institution_id)
+
+# ===== EVENT-STUDY MODEL ===============================================
+# College + year fixed effects, CUNY x year interactions,
+# standard errors clustered by college
+run_event3 <- function(data, outcome, sector_name, base) {
+  fml <- as.formula(paste0(outcome, " ~ i(year, cuny, ref = ", base,
+                           ") | institution_id + year"))
+  feols(fml, data = filter(data, sector == sector_name),
+        cluster = ~ institution_id)
+}
+
+# Tidy table of percent differences with 95% confidence intervals
+event_table3 <- function(model, outcome, sector_name, base) {
+  ct <- coeftable(model)
+  tibble(year     = as.integer(str_extract(rownames(ct), "\\d{4}")),
+         estimate = ct[, "Estimate"],
+         se       = ct[, "Std. Error"]) |>
+    bind_rows(tibble(year = base, estimate = 0, se = 0)) |>
+    mutate(lo = estimate - 1.96 * se,
+           hi = estimate + 1.96 * se,
+           across(c(estimate, lo, hi), ~ (exp(.x) - 1) * 100),
+           outcome = outcome, sector = sector_name, baseline = base) |>
+    arrange(year)
+}
+
+# ===== RUN ALL MODELS ==================================================
+# 3 outcomes x 2 sectors x 2 baseline years = 12 models
+EVENT_FINAL <- expand_grid(outcome     = c("adult_gap", "log_adults", "log_young"),
+                           sector_name = c("Community", "Four-year"),
+                           base        = c(2019, 2021)) |>
+  pmap(function(outcome, sector_name, base)
+         suppressMessages(
+           event_table3(run_event3(MODEL_DATA_NG, outcome, sector_name, base),
+                        outcome, sector_name, base))) |>
+  bind_rows()
+```
+
+
+```{r}
+#| label: fig-sq3-event-adult-gap
+#| code-fold: true
+#| fig-width: 9
+#| fig-height: 4.5
+#| fig-cap: "WRITE YOUR CAPTION HERE"
+
+if (!exists("SYS_COLORS")) SYS_COLORS <- c(CUNY = "#1d4e89", SUNY = "#d1495b")
+
+PLOT_DATA <- EVENT_FINAL |>
+  filter(outcome == "adult_gap", baseline == 2019) |>
+  mutate(sector = factor(sector, levels = c("Community", "Four-year"),
+                         labels = c("Community colleges (main)",
+                                    "Four-year colleges (side check)")))
+
+p_event <- ggplot(PLOT_DATA, aes(x = year, y = estimate)) +
+  # zero line = "no difference from SUNY's change since 2019"
+  geom_hline(yintercept = 0, color = "grey40") +
+  # between the last pre year (2021) and the first Reconnect year (2022)
+  geom_vline(xintercept = 2021.5, linetype = "dashed", color = "grey40") +
+  annotate("text", x = 2021.6, y = 31, label = "CUNY Reconnect\n(Fall 2022)",
+           hjust = 0, vjust = 1, size = 3, color = "grey30") +
+  geom_line(color = SYS_COLORS[["CUNY"]], linewidth = 0.6) +
+  geom_pointrange(aes(ymin = lo, ymax = hi), color = SYS_COLORS[["CUNY"]],
+                  size = 0.5) +
+  facet_wrap(~ sector) +
+  scale_x_continuous(breaks = 2015:2024) +
+  scale_y_continuous(labels = scales::label_number(suffix = "%"),
+                     limits = c(-40, 32)) +
+  labs(title = "WRITE YOUR TITLE HERE",
+       x = NULL,
+       y = "CUNY minus SUNY: change in adult-to-under-25 gap\n(% vs 2019)") +
+  theme_minimal(base_size = 12) +
+  theme(panel.grid.minor = element_blank(),
+        axis.text.x = element_text(angle = 45, hjust = 1),
+        strip.text = element_text(face = "bold"))
+
+p_event
+ggsave("figures/sq3_event_adult_gap.png", p_event, width = 9, height = 4.5, dpi = 200)
+```
