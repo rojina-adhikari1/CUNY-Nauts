@@ -297,13 +297,58 @@ EVENT_FINAL <- expand_grid(outcome     = c("adult_gap", "log_adults", "log_young
 
 
 ```{r}
+#| label: sq3-event-plot-helper
+#| code-fold: true
+
+# ===== SHARED STYLE FOR BOTH EVENT-STUDY CHARTS =========================
+if (!exists("SYS_COLORS")) SYS_COLORS <- c(CUNY = "#1d4e89", SUNY = "#d1495b")
+SYS_BLUE <- SYS_COLORS[["CUNY"]]
+PRE_COL  <- "#8a99ad"          # muted colour for the before-Reconnect years
+REC_YEAR <- 2022               # first Reconnect year
+
+event_plot <- function(data, facet_col, ylim, ylab) {
+  d <- data |> mutate(period = if_else(year >= REC_YEAR, "post", "pre"))
+
+  ggplot(d, aes(year, estimate)) +
+    # shaded zone = years after Reconnect launched
+    annotate("rect", xmin = REC_YEAR - 0.5, xmax = max(d$year) + 0.5,
+             ymin = -Inf, ymax = Inf, fill = SYS_BLUE, alpha = 0.07) +
+    geom_hline(yintercept = 0, color = "grey35", linewidth = 0.5) +
+    geom_vline(xintercept = REC_YEAR - 0.5, linetype = "dashed", color = "grey35") +
+    annotate("text", x = REC_YEAR - 0.4, y = ylim[2] - 1,
+             label = "CUNY Reconnect\n(Fall 2022)", hjust = 0, vjust = 1,
+             size = 3.2, color = SYS_BLUE, fontface = "bold") +
+    geom_line(color = "grey65", linewidth = 0.5) +
+    geom_linerange(aes(ymin = lo, ymax = hi, color = period),
+                   linewidth = 1.1, alpha = 0.55) +
+    geom_point(aes(color = period), size = 3) +
+    # hollow ring = the baseline year (always 0 by construction)
+    geom_point(data = filter(d, estimate == 0, lo == 0, hi == 0),
+               shape = 21, fill = "white", color = "grey35", size = 3, stroke = 1) +
+    scale_color_manual(values = c(pre = PRE_COL, post = SYS_BLUE), guide = "none") +
+    facet_wrap(as.formula(paste("~", facet_col))) +
+    scale_x_continuous(breaks = 2015:2024) +
+    scale_y_continuous(labels = scales::label_number(suffix = "%"), limits = ylim) +
+    labs(x = NULL, y = ylab) +
+    theme_minimal(base_size = 12) +
+    theme(panel.grid.minor    = element_blank(),
+          panel.grid.major.x  = element_blank(),
+          panel.grid.major.y  = element_line(color = "grey90"),
+          panel.spacing.x     = unit(1.2, "lines"),
+          plot.title.position = "plot",
+          plot.title          = element_text(face = "bold", size = 14),
+          strip.text          = element_text(face = "bold", hjust = 0, size = 12),
+          axis.text.x         = element_text(size = 8.5),
+          axis.title.y        = element_text(size = 10, color = "grey30"))
+}
+```
+
+```{r}
 #| label: fig-sq3-event-adult-gap
 #| code-fold: true
-#| fig-width: 9
-#| fig-height: 4.5
+#| fig-width: 10
+#| fig-height: 4.8
 #| fig-cap: "WRITE YOUR CAPTION HERE"
-
-if (!exists("SYS_COLORS")) SYS_COLORS <- c(CUNY = "#1d4e89", SUNY = "#d1495b")
 
 PLOT_DATA <- EVENT_FINAL |>
   filter(outcome == "adult_gap", baseline == 2019) |>
@@ -311,28 +356,33 @@ PLOT_DATA <- EVENT_FINAL |>
                          labels = c("Community colleges (main)",
                                     "Four-year colleges (side check)")))
 
-p_event <- ggplot(PLOT_DATA, aes(x = year, y = estimate)) +
-  # zero line = "no difference from SUNY's change since 2019"
-  geom_hline(yintercept = 0, color = "grey40") +
-  # between the last pre year (2021) and the first Reconnect year (2022)
-  geom_vline(xintercept = 2021.5, linetype = "dashed", color = "grey40") +
-  annotate("text", x = 2021.6, y = 31, label = "CUNY Reconnect\n(Fall 2022)",
-           hjust = 0, vjust = 1, size = 3, color = "grey30") +
-  geom_line(color = SYS_COLORS[["CUNY"]], linewidth = 0.6) +
-  geom_pointrange(aes(ymin = lo, ymax = hi), color = SYS_COLORS[["CUNY"]],
-                  size = 0.5) +
-  facet_wrap(~ sector) +
-  scale_x_continuous(breaks = 2015:2024) +
-  scale_y_continuous(labels = scales::label_number(suffix = "%"),
-                     limits = c(-40, 32)) +
-  labs(title = "WRITE YOUR TITLE HERE",
-       x = NULL,
-       y = "CUNY minus SUNY: change in adult-to-under-25 gap\n(% vs 2019)") +
-  theme_minimal(base_size = 12) +
-  theme(panel.grid.minor = element_blank(),
-        axis.text.x = element_text(angle = 45, hjust = 1),
-        strip.text = element_text(face = "bold"))
+p_event <- event_plot(PLOT_DATA, "sector", ylim = c(-40, 32),
+                      ylab = "CUNY vs SUNY: adult-to-under-25 gap\n(% difference since 2019)") +
+  labs(title = "WRITE YOUR TITLE HERE")
 
 p_event
-ggsave("figures/sq3_event_adult_gap.png", p_event, width = 9, height = 4.5, dpi = 200)
+ggsave("figures/sq3_event_adult_gap.png", p_event, width = 10, height = 4.8, dpi = 200)
 ```
+
+```{r}
+#| label: fig-sq3-event-adults-young
+#| code-fold: true
+#| fig-width: 10
+#| fig-height: 4.8
+#| fig-cap: "WRITE YOUR CAPTION HERE"
+
+PLOT_DATA2 <- EVENT_FINAL |>
+  filter(outcome %in% c("log_adults", "log_young"),
+         sector == "Community", baseline == 2019) |>
+  mutate(outcome = factor(outcome, levels = c("log_adults", "log_young"),
+                          labels = c("Adults (25+)", "Under-25")))
+
+p_event2 <- event_plot(PLOT_DATA2, "outcome", ylim = c(-35, 32),
+                       ylab = "CUNY vs SUNY: enrollment\n(% difference since 2019)") +
+  labs(title = "WRITE YOUR TITLE HERE")
+
+p_event2
+ggsave("figures/sq3_event_adults_young.png", p_event2, width = 10, height = 4.8, dpi = 200)
+```
+
+
