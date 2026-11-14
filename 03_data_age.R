@@ -27,10 +27,9 @@ LEVEL_UG    <- 2   # LSTUDY: 1 = all students, 2 = undergraduate, 5 = graduate
 
 # DATA ACQUISITION
 # ===== CHUNK 3: Download age data ==========================================
-# Bring in manually downloaded age files (e.g. 2024) from data_manual/
-file.copy(list.files("data_manual", pattern = "^ef\\d{4}b\\.csv\\.zip$",
-                     full.names = TRUE),
-          "data/ipeds", overwrite = FALSE)
+# IPEDS keeps older files at /datacenter/data/ and newer ones (e.g. 2024)
+# at /complete-data-files/. We try both addresses for every year.
+# No manual files are needed any more.
 
 get_ipeds_age <- function(years){
   map(years, function(yy){
@@ -39,15 +38,22 @@ get_ipeds_age <- function(years){
     # Download once; skip the year if it is not available
     if (!file.exists(f)) {
       message(glue("Downloading ef{yy}b.csv.zip ..."))
-      ok <- tryCatch({
-        download.file(glue("https://nces.ed.gov/ipeds/datacenter/data/EF{yy}B.zip"),
-                      destfile = f, quiet = TRUE, mode = "wb")
-        TRUE
-      }, error = function(e) FALSE)
-      if (!ok || !file.exists(f) || file.size(f) == 0) {
-        if (file.exists(f)) file.remove(f)
-        return(NULL)
+      urls <- c(
+        glue("https://nces.ed.gov/ipeds/datacenter/data/EF{yy}B.zip"),
+        glue("https://nces.ed.gov/ipeds/complete-data-files/EF{yy}B.zip")
+      )
+      ok <- FALSE
+      for (u in urls) {
+        ok <- tryCatch({
+          suppressWarnings(
+            download.file(u, destfile = f, quiet = TRUE, mode = "wb")
+          )
+          file.exists(f) && file.size(f) > 1000
+        }, error = function(e) FALSE)
+        if (ok) break                       # found it, stop trying
+        if (file.exists(f)) file.remove(f)  # remove a bad/empty download
       }
+      if (!ok) return(NULL)                 # year not available at either address
     }
     
     # Use the revised (_rv) file inside the zip when there is one
@@ -66,6 +72,7 @@ get_ipeds_age <- function(years){
 }
 
 AGE_RAW <- suppressWarnings(get_ipeds_age(AGE_YEARS))
+
 
 
 # ===== CHUNK 4: Missing-years warning ======================================
