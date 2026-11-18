@@ -446,6 +446,17 @@ ANIM_POINTS <- ANIM_DATA |>
     period = if_else(year >= REC_YEAR, "post", "pre"),
     is_base = year == 2019
   )
+# Show the Reconnect annotation from 2022 onward
+ANIM_LABEL <- tibble::tibble(
+  frame_year = 2022:2024,
+  outcome = factor(
+    "Adults (25+)",
+    levels = levels(PLOT_DATA2$outcome)
+  ),
+  year = 2022,
+  estimate = -32,
+  label = "CUNY Reconnect\n(Fall 2022)"
+)
 # Create a separate animated version of Figure 4
 # Build animated Figure 4 from cumulative data
 p_event2_anim <- ggplot(
@@ -464,6 +475,15 @@ p_event2_anim <- ggplot(
     linetype = "dashed",
     color = "grey35"
   ) +
+  geom_text(
+  data = ANIM_LABEL,
+  aes(x = year, y = estimate, label = label),
+  inherit.aes = FALSE,
+  hjust = 0,
+  size = 3.2,
+  color = SYS_BLUE,
+  fontface = "bold"
+) +
   geom_linerange(
     aes(ymin = lo, ymax = hi, color = period),
     linewidth = 1.2,
@@ -526,8 +546,8 @@ p_event2_anim <- ggplot(
     plot.title = element_text(face = "bold", size = 17)
   ) +
   gganimate::transition_manual(
-    frame_year,
-    cumulative = FALSE
+  factor(frame_year, levels = 2015:2024),
+  cumulative = FALSE
   )
 # Preview the animation
 gganimate::animate(
