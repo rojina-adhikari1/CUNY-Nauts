@@ -515,10 +515,14 @@ p_event2_anim <- ggplot(
   theme(
     panel.grid.minor = element_blank(),
     panel.grid.major.x = element_blank(),
-    strip.text = element_text(
-      face = "bold",
-      color = "#17324D"
-    ),
+    strip.background = element_rect(fill = "grey95", color = NA),
+  strip.text = element_text(
+  face = "bold",
+  hjust = 0,
+  size = 13,
+  color = "#17324D",
+  margin = margin(6, 6, 6, 6)
+  ),
     plot.title = element_text(face = "bold", size = 17)
   ) +
   gganimate::transition_manual(
