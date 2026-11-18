@@ -440,6 +440,12 @@ ANIM_DATA <- tidyr::expand_grid(
 ) |>
   dplyr::filter(year <= frame_year)
 
+# Prepare cumulative observations for each animation frame
+ANIM_POINTS <- ANIM_DATA |>
+  dplyr::mutate(
+    period = if_else(year >= REC_YEAR, "post", "pre"),
+    is_base = year == 2019
+  )
 # Create a separate animated version of Figure 4
 p_event2_anim <- p_event2 +
   gganimate::transition_states(
