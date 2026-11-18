@@ -303,8 +303,8 @@ EVENT_FINAL <- expand_grid(outcome     = c("adult_gap", "log_adults", "log_young
 
 # ===== SHARED STYLE FOR ALL EVENT-STUDY CHARTS ==========================
 if (!exists("SYS_COLORS")) SYS_COLORS <- c(CUNY = "#1d4e89", SUNY = "#d1495b")
-SYS_BLUE <- SYS_COLORS[["CUNY"]]
-PRE_COL  <- "#8a99ad"          # muted colour for the before-Reconnect years
+SYS_BLUE <- "#168C8C"  # Teal: post-2022
+PRE_COL  <- "#AAB4BE"   # Soft grey: before 2022
 REC_YEAR <- 2022               # first Reconnect year
 
 event_plot <- function(data, facet_col, ylim, ylab) {
