@@ -485,9 +485,10 @@ p_event2_anim <- ggplot(
   fontface = "bold"
   ) +
   geom_line(
+  data = ANIM_POINTS,
   aes(group = interaction(outcome, frame_year)),
   color = "grey70",
-  linewidth = 0.6
+  linewidth = 0.8
   ) +
   geom_linerange(
     aes(ymin = lo, ymax = hi, color = period),
