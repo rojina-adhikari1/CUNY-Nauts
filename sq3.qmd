@@ -1,3 +1,10 @@
+---
+format:
+  html:
+    grid:
+      body-width: 1100px
+---
+
 ## SQ3: Institutional Recovery Programs
 
 **After CUNY Reconnect launched in Fall 2022, did adult (25+) undergraduate
@@ -371,8 +378,9 @@ event_plot <- function(data, facet_col, ylim, ylab) {
 ```{r}
 #| label: fig-sq3-event-adult-gap
 #| code-fold: true
-#| fig-width: 10
-#| fig-height: 4.8
+#| fig-width: 12
+#| fig-height: 6
+#| out-width: "100%"
 #| fig-cap: "Adult enrollment gap between CUNY and SUNY, with 95% confidence intervals."
 
 PLOT_DATA <- EVENT_FINAL |>
@@ -394,8 +402,9 @@ ggsave("figures/sq3_event_adult_gap.png", p_event, width = 10, height = 4.8, dpi
 ```{r}
 #| label: fig-sq3-event-adults-young
 #| code-fold: true
-#| fig-width: 10
-#| fig-height: 4.8
+#| fig-width: 12
+#| fig-height: 6
+#| out-width: "100%"
 #| fig-cap: "Enrollment changes by age group at CUNY relative to SUNY, with 95% confidence intervals"
 
 PLOT_DATA2 <- EVENT_FINAL |>
