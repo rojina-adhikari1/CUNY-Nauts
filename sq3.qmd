@@ -80,8 +80,8 @@ p_sectors <- ggplot(SHARE_SECTORS, aes(year, share, color = system)) +
   facet_wrap(~ sector,
              labeller = as_labeller(c(Community   = "Community colleges",
                                       `Four-year` = "Four-year colleges"))) +
-  labs(title    = "WRITE YOUR TITLE HERE (state the main point)",
-       subtitle = "Share of undergraduate students aged 25+ (Fall 2015–2025)",
+  labs(title = "Adult Enrollment Shares Differed Between CUNY and SUNY",
+  subtitle = "Undergraduates aged 25+, by college sector, Fall 2015–2025",
        x = NULL, y = "Share of adults (25+)",
        caption  = paste0(
          "Sources: IPEDS Fall Enrollment Part B; CUNY Student Data Book ",
@@ -89,13 +89,17 @@ p_sectors <- ggplot(SHARE_SECTORS, aes(year, share, color = system)) +
          "Gaps = years not reported or < 90% of colleges reporting. ",
          "SUNY 2025 not available (IPEDS not yet released). Dotted lines mark dates, not effects. ",
          "Free CC = free community college for ages 25–55 (CUNY + SUNY).")) +
-  theme_minimal(base_size = 13) +
-  theme(legend.position  = "bottom",
-        panel.grid.minor = element_blank(),
-        panel.spacing    = unit(2, "lines"),
-        plot.caption     = element_text(hjust = 0, color = "grey40", size = 9),
-        strip.text       = element_text(face = "bold", size = 13))
-
+    theme_minimal(base_size = 13) +
+  theme(
+    legend.position = "bottom",
+    panel.grid.minor = element_blank(),
+    panel.spacing = unit(2, "lines"),
+    plot.title.position = "plot",
+    plot.title = element_text(face = "bold", size = 17),
+    plot.subtitle = element_text(size = 11, color = "#64748B"),
+    plot.caption = element_text(hjust = 0, color = "grey40", size = 9),
+    strip.text = element_text(face = "bold", size = 13)
+  )
 p_sectors
 
 # Quick check: the numbers behind the chart
@@ -110,6 +114,7 @@ dir.create("figures", showWarnings = FALSE)
 ggsave("figures/sq3_adult_share_sectors.png", p_sectors,
        width = 13, height = 6, dpi = 300, bg = "white")
 ```
+
 
 ### Age counts
 ### THIS code is required to build fig-sq3-age-counts-full

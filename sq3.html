@@ -139,8 +139,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> sector,</span>
 <span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>             <span class="at">labeller =</span> <span class="fu">as_labeller</span>(<span class="fu">c</span>(<span class="at">Community   =</span> <span class="st">"Community colleges"</span>,</span>
 <span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>                                      <span class="st">`</span><span class="at">Four-year</span><span class="st">`</span> <span class="ot">=</span> <span class="st">"Four-year colleges"</span>))) <span class="sc">+</span></span>
-<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title    =</span> <span class="st">"WRITE YOUR TITLE HERE (state the main point)"</span>,</span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"Share of undergraduate students aged 25+ (Fall 2015–2025)"</span>,</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Adult Enrollment Shares Differed Between CUNY and SUNY"</span>,</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"Undergraduates aged 25+, by college sector, Fall 2015–2025"</span>,</span>
 <span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Share of adults (25+)"</span>,</span>
 <span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>       <span class="at">caption  =</span> <span class="fu">paste0</span>(</span>
 <span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>         <span class="st">"Sources: IPEDS Fall Enrollment Part B; CUNY Student Data Book "</span>,</span>
@@ -148,22 +148,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>         <span class="st">"Gaps = years not reported or &lt; 90% of colleges reporting. "</span>,</span>
 <span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>         <span class="st">"SUNY 2025 not available (IPEDS not yet released). Dotted lines mark dates, not effects. "</span>,</span>
 <span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>         <span class="st">"Free CC = free community college for ages 25–55 (CUNY + SUNY)."</span>)) <span class="sc">+</span></span>
-<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">13</span>) <span class="sc">+</span></span>
-<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position  =</span> <span class="st">"bottom"</span>,</span>
-<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>        <span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>(),</span>
-<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>        <span class="at">panel.spacing    =</span> <span class="fu">unit</span>(<span class="dv">2</span>, <span class="st">"lines"</span>),</span>
-<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>        <span class="at">plot.caption     =</span> <span class="fu">element_text</span>(<span class="at">hjust =</span> <span class="dv">0</span>, <span class="at">color =</span> <span class="st">"grey40"</span>, <span class="at">size =</span> <span class="dv">9</span>),</span>
-<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>        <span class="at">strip.text       =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>, <span class="at">size =</span> <span class="dv">13</span>))</span>
-<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>p_sectors</span>
-<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a><span class="co"># Quick check: the numbers behind the chart</span></span>
-<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>SHARE_SECTORS <span class="sc">|&gt;</span></span>
-<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(share), year <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">2019</span>, <span class="dv">2021</span>, <span class="dv">2023</span>, <span class="dv">2024</span>, <span class="dv">2025</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">share =</span> scales<span class="sc">::</span><span class="fu">percent</span>(share, <span class="at">accuracy =</span> <span class="fl">0.1</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(sector, system, year, share) <span class="sc">|&gt;</span></span>
-<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> year, <span class="at">values_from =</span> share) <span class="sc">|&gt;</span></span>
-<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">13</span>) <span class="sc">+</span></span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>    <span class="at">legend.position =</span> <span class="st">"bottom"</span>,</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>    <span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>    <span class="at">panel.spacing =</span> <span class="fu">unit</span>(<span class="dv">2</span>, <span class="st">"lines"</span>),</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.title.position =</span> <span class="st">"plot"</span>,</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>, <span class="at">size =</span> <span class="dv">17</span>),</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.subtitle =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">11</span>, <span class="at">color =</span> <span class="st">"#64748B"</span>),</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.caption =</span> <span class="fu">element_text</span>(<span class="at">hjust =</span> <span class="dv">0</span>, <span class="at">color =</span> <span class="st">"grey40"</span>, <span class="at">size =</span> <span class="dv">9</span>),</span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>    <span class="at">strip.text =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>, <span class="at">size =</span> <span class="dv">13</span>)</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>p_sectors</span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a><span class="co"># Quick check: the numbers behind the chart</span></span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>SHARE_SECTORS <span class="sc">|&gt;</span></span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(share), year <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">2019</span>, <span class="dv">2021</span>, <span class="dv">2023</span>, <span class="dv">2024</span>, <span class="dv">2025</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">share =</span> scales<span class="sc">::</span><span class="fu">percent</span>(share, <span class="at">accuracy =</span> <span class="fl">0.1</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(sector, system, year, share) <span class="sc">|&gt;</span></span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> year, <span class="at">values_from =</span> share) <span class="sc">|&gt;</span></span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 4 × 7
@@ -531,23 +535,23 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
 </figcaption>
 <div aria-describedby="tbl-sq3-community-main-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="ddpwvhliym" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#ddpwvhliym table {
+<div id="xmtrwwhtuq" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#xmtrwwhtuq table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#ddpwvhliym thead, #ddpwvhliym tbody, #ddpwvhliym tfoot, #ddpwvhliym tr, #ddpwvhliym td, #ddpwvhliym th {
+#xmtrwwhtuq thead, #xmtrwwhtuq tbody, #xmtrwwhtuq tfoot, #xmtrwwhtuq tr, #xmtrwwhtuq td, #xmtrwwhtuq th {
   border-style: none;
 }
 
-#ddpwvhliym p {
+#xmtrwwhtuq p {
   margin: 0;
   padding: 0;
 }
 
-#ddpwvhliym .gt_table {
+#xmtrwwhtuq .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -573,12 +577,12 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-left-color: #D3D3D3;
 }
 
-#ddpwvhliym .gt_caption {
+#xmtrwwhtuq .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#ddpwvhliym .gt_title {
+#xmtrwwhtuq .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -590,7 +594,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-bottom-width: 0;
 }
 
-#ddpwvhliym .gt_subtitle {
+#xmtrwwhtuq .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -602,7 +606,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-top-width: 0;
 }
 
-#ddpwvhliym .gt_heading {
+#xmtrwwhtuq .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -614,13 +618,13 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#ddpwvhliym .gt_bottom_border {
+#xmtrwwhtuq .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#ddpwvhliym .gt_col_headings {
+#xmtrwwhtuq .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -635,7 +639,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#ddpwvhliym .gt_col_heading {
+#xmtrwwhtuq .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -655,7 +659,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   overflow-x: hidden;
 }
 
-#ddpwvhliym .gt_column_spanner_outer {
+#xmtrwwhtuq .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -667,15 +671,15 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   padding-right: 4px;
 }
 
-#ddpwvhliym .gt_column_spanner_outer:first-child {
+#xmtrwwhtuq .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#ddpwvhliym .gt_column_spanner_outer:last-child {
+#xmtrwwhtuq .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#ddpwvhliym .gt_column_spanner {
+#xmtrwwhtuq .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -687,11 +691,11 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   width: 100%;
 }
 
-#ddpwvhliym .gt_spanner_row {
+#xmtrwwhtuq .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#ddpwvhliym .gt_group_heading {
+#xmtrwwhtuq .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -717,7 +721,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   text-align: left;
 }
 
-#ddpwvhliym .gt_empty_group_heading {
+#xmtrwwhtuq .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -732,15 +736,15 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   vertical-align: middle;
 }
 
-#ddpwvhliym .gt_from_md > :first-child {
+#xmtrwwhtuq .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#ddpwvhliym .gt_from_md > :last-child {
+#xmtrwwhtuq .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#ddpwvhliym .gt_row {
+#xmtrwwhtuq .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -759,7 +763,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   overflow-x: hidden;
 }
 
-#ddpwvhliym .gt_stub {
+#xmtrwwhtuq .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -772,7 +776,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#ddpwvhliym .gt_stub_row_group {
+#xmtrwwhtuq .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -786,15 +790,15 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   vertical-align: top;
 }
 
-#ddpwvhliym .gt_row_group_first td {
+#xmtrwwhtuq .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#ddpwvhliym .gt_row_group_first th {
+#xmtrwwhtuq .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#ddpwvhliym .gt_summary_row {
+#xmtrwwhtuq .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -804,16 +808,16 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#ddpwvhliym .gt_first_summary_row {
+#xmtrwwhtuq .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#ddpwvhliym .gt_first_summary_row.thick {
+#xmtrwwhtuq .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#ddpwvhliym .gt_last_summary_row {
+#xmtrwwhtuq .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -823,7 +827,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#ddpwvhliym .gt_grand_summary_row {
+#xmtrwwhtuq .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -833,7 +837,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#ddpwvhliym .gt_first_grand_summary_row {
+#xmtrwwhtuq .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -843,7 +847,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-top-color: #D3D3D3;
 }
 
-#ddpwvhliym .gt_last_grand_summary_row_top {
+#xmtrwwhtuq .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -853,11 +857,11 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#ddpwvhliym .gt_striped {
+#xmtrwwhtuq .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#ddpwvhliym .gt_table_body {
+#xmtrwwhtuq .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -866,7 +870,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#ddpwvhliym .gt_footnotes {
+#xmtrwwhtuq .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -880,7 +884,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#ddpwvhliym .gt_footnote {
+#xmtrwwhtuq .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -889,7 +893,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#ddpwvhliym .gt_sourcenotes {
+#xmtrwwhtuq .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -903,7 +907,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#ddpwvhliym .gt_sourcenote {
+#xmtrwwhtuq .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -911,72 +915,72 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#ddpwvhliym .gt_left {
+#xmtrwwhtuq .gt_left {
   text-align: left;
 }
 
-#ddpwvhliym .gt_center {
+#xmtrwwhtuq .gt_center {
   text-align: center;
 }
 
-#ddpwvhliym .gt_right {
+#xmtrwwhtuq .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#ddpwvhliym .gt_font_normal {
+#xmtrwwhtuq .gt_font_normal {
   font-weight: normal;
 }
 
-#ddpwvhliym .gt_font_bold {
+#xmtrwwhtuq .gt_font_bold {
   font-weight: bold;
 }
 
-#ddpwvhliym .gt_font_italic {
+#xmtrwwhtuq .gt_font_italic {
   font-style: italic;
 }
 
-#ddpwvhliym .gt_super {
+#xmtrwwhtuq .gt_super {
   font-size: 65%;
 }
 
-#ddpwvhliym .gt_footnote_marks {
+#xmtrwwhtuq .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#ddpwvhliym .gt_asterisk {
+#xmtrwwhtuq .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#ddpwvhliym .gt_indent_1 {
+#xmtrwwhtuq .gt_indent_1 {
   text-indent: 5px;
 }
 
-#ddpwvhliym .gt_indent_2 {
+#xmtrwwhtuq .gt_indent_2 {
   text-indent: 10px;
 }
 
-#ddpwvhliym .gt_indent_3 {
+#xmtrwwhtuq .gt_indent_3 {
   text-indent: 15px;
 }
 
-#ddpwvhliym .gt_indent_4 {
+#xmtrwwhtuq .gt_indent_4 {
   text-indent: 20px;
 }
 
-#ddpwvhliym .gt_indent_5 {
+#xmtrwwhtuq .gt_indent_5 {
   text-indent: 25px;
 }
 
-#ddpwvhliym .katex-display {
+#xmtrwwhtuq .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#ddpwvhliym div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#xmtrwwhtuq div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 
@@ -1065,23 +1069,23 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
 </figcaption>
 <div aria-describedby="tbl-sq3-community-robust-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="oofxyhkykh" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#oofxyhkykh table {
+<div id="pwcjlfcmvw" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#pwcjlfcmvw table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#oofxyhkykh thead, #oofxyhkykh tbody, #oofxyhkykh tfoot, #oofxyhkykh tr, #oofxyhkykh td, #oofxyhkykh th {
+#pwcjlfcmvw thead, #pwcjlfcmvw tbody, #pwcjlfcmvw tfoot, #pwcjlfcmvw tr, #pwcjlfcmvw td, #pwcjlfcmvw th {
   border-style: none;
 }
 
-#oofxyhkykh p {
+#pwcjlfcmvw p {
   margin: 0;
   padding: 0;
 }
 
-#oofxyhkykh .gt_table {
+#pwcjlfcmvw .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1107,12 +1111,12 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-left-color: #D3D3D3;
 }
 
-#oofxyhkykh .gt_caption {
+#pwcjlfcmvw .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#oofxyhkykh .gt_title {
+#pwcjlfcmvw .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1124,7 +1128,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-bottom-width: 0;
 }
 
-#oofxyhkykh .gt_subtitle {
+#pwcjlfcmvw .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1136,7 +1140,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-top-width: 0;
 }
 
-#oofxyhkykh .gt_heading {
+#pwcjlfcmvw .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1148,13 +1152,13 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#oofxyhkykh .gt_bottom_border {
+#pwcjlfcmvw .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#oofxyhkykh .gt_col_headings {
+#pwcjlfcmvw .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1169,7 +1173,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#oofxyhkykh .gt_col_heading {
+#pwcjlfcmvw .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1189,7 +1193,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   overflow-x: hidden;
 }
 
-#oofxyhkykh .gt_column_spanner_outer {
+#pwcjlfcmvw .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1201,15 +1205,15 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   padding-right: 4px;
 }
 
-#oofxyhkykh .gt_column_spanner_outer:first-child {
+#pwcjlfcmvw .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#oofxyhkykh .gt_column_spanner_outer:last-child {
+#pwcjlfcmvw .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#oofxyhkykh .gt_column_spanner {
+#pwcjlfcmvw .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1221,11 +1225,11 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   width: 100%;
 }
 
-#oofxyhkykh .gt_spanner_row {
+#pwcjlfcmvw .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#oofxyhkykh .gt_group_heading {
+#pwcjlfcmvw .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1251,7 +1255,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   text-align: left;
 }
 
-#oofxyhkykh .gt_empty_group_heading {
+#pwcjlfcmvw .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1266,15 +1270,15 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   vertical-align: middle;
 }
 
-#oofxyhkykh .gt_from_md > :first-child {
+#pwcjlfcmvw .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#oofxyhkykh .gt_from_md > :last-child {
+#pwcjlfcmvw .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#oofxyhkykh .gt_row {
+#pwcjlfcmvw .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1293,7 +1297,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   overflow-x: hidden;
 }
 
-#oofxyhkykh .gt_stub {
+#pwcjlfcmvw .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1306,7 +1310,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#oofxyhkykh .gt_stub_row_group {
+#pwcjlfcmvw .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1320,15 +1324,15 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   vertical-align: top;
 }
 
-#oofxyhkykh .gt_row_group_first td {
+#pwcjlfcmvw .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#oofxyhkykh .gt_row_group_first th {
+#pwcjlfcmvw .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#oofxyhkykh .gt_summary_row {
+#pwcjlfcmvw .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1338,16 +1342,16 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#oofxyhkykh .gt_first_summary_row {
+#pwcjlfcmvw .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#oofxyhkykh .gt_first_summary_row.thick {
+#pwcjlfcmvw .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#oofxyhkykh .gt_last_summary_row {
+#pwcjlfcmvw .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1357,7 +1361,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#oofxyhkykh .gt_grand_summary_row {
+#pwcjlfcmvw .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1367,7 +1371,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#oofxyhkykh .gt_first_grand_summary_row {
+#pwcjlfcmvw .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1377,7 +1381,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-top-color: #D3D3D3;
 }
 
-#oofxyhkykh .gt_last_grand_summary_row_top {
+#pwcjlfcmvw .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1387,11 +1391,11 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#oofxyhkykh .gt_striped {
+#pwcjlfcmvw .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#oofxyhkykh .gt_table_body {
+#pwcjlfcmvw .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1400,7 +1404,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#oofxyhkykh .gt_footnotes {
+#pwcjlfcmvw .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1414,7 +1418,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#oofxyhkykh .gt_footnote {
+#pwcjlfcmvw .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1423,7 +1427,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#oofxyhkykh .gt_sourcenotes {
+#pwcjlfcmvw .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1437,7 +1441,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#oofxyhkykh .gt_sourcenote {
+#pwcjlfcmvw .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1445,72 +1449,72 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#oofxyhkykh .gt_left {
+#pwcjlfcmvw .gt_left {
   text-align: left;
 }
 
-#oofxyhkykh .gt_center {
+#pwcjlfcmvw .gt_center {
   text-align: center;
 }
 
-#oofxyhkykh .gt_right {
+#pwcjlfcmvw .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#oofxyhkykh .gt_font_normal {
+#pwcjlfcmvw .gt_font_normal {
   font-weight: normal;
 }
 
-#oofxyhkykh .gt_font_bold {
+#pwcjlfcmvw .gt_font_bold {
   font-weight: bold;
 }
 
-#oofxyhkykh .gt_font_italic {
+#pwcjlfcmvw .gt_font_italic {
   font-style: italic;
 }
 
-#oofxyhkykh .gt_super {
+#pwcjlfcmvw .gt_super {
   font-size: 65%;
 }
 
-#oofxyhkykh .gt_footnote_marks {
+#pwcjlfcmvw .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#oofxyhkykh .gt_asterisk {
+#pwcjlfcmvw .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#oofxyhkykh .gt_indent_1 {
+#pwcjlfcmvw .gt_indent_1 {
   text-indent: 5px;
 }
 
-#oofxyhkykh .gt_indent_2 {
+#pwcjlfcmvw .gt_indent_2 {
   text-indent: 10px;
 }
 
-#oofxyhkykh .gt_indent_3 {
+#pwcjlfcmvw .gt_indent_3 {
   text-indent: 15px;
 }
 
-#oofxyhkykh .gt_indent_4 {
+#pwcjlfcmvw .gt_indent_4 {
   text-indent: 20px;
 }
 
-#oofxyhkykh .gt_indent_5 {
+#pwcjlfcmvw .gt_indent_5 {
   text-indent: 25px;
 }
 
-#oofxyhkykh .katex-display {
+#pwcjlfcmvw .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#oofxyhkykh div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#pwcjlfcmvw div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 
@@ -1599,23 +1603,23 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
 </figcaption>
 <div aria-describedby="tbl-sq3-fouryear-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="yskpnxqcwd" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#yskpnxqcwd table {
+<div id="ellcbgbodo" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ellcbgbodo table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#yskpnxqcwd thead, #yskpnxqcwd tbody, #yskpnxqcwd tfoot, #yskpnxqcwd tr, #yskpnxqcwd td, #yskpnxqcwd th {
+#ellcbgbodo thead, #ellcbgbodo tbody, #ellcbgbodo tfoot, #ellcbgbodo tr, #ellcbgbodo td, #ellcbgbodo th {
   border-style: none;
 }
 
-#yskpnxqcwd p {
+#ellcbgbodo p {
   margin: 0;
   padding: 0;
 }
 
-#yskpnxqcwd .gt_table {
+#ellcbgbodo .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1641,12 +1645,12 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-left-color: #D3D3D3;
 }
 
-#yskpnxqcwd .gt_caption {
+#ellcbgbodo .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#yskpnxqcwd .gt_title {
+#ellcbgbodo .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1658,7 +1662,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-bottom-width: 0;
 }
 
-#yskpnxqcwd .gt_subtitle {
+#ellcbgbodo .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1670,7 +1674,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-top-width: 0;
 }
 
-#yskpnxqcwd .gt_heading {
+#ellcbgbodo .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1682,13 +1686,13 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#yskpnxqcwd .gt_bottom_border {
+#ellcbgbodo .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#yskpnxqcwd .gt_col_headings {
+#ellcbgbodo .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1703,7 +1707,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#yskpnxqcwd .gt_col_heading {
+#ellcbgbodo .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1723,7 +1727,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   overflow-x: hidden;
 }
 
-#yskpnxqcwd .gt_column_spanner_outer {
+#ellcbgbodo .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1735,15 +1739,15 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   padding-right: 4px;
 }
 
-#yskpnxqcwd .gt_column_spanner_outer:first-child {
+#ellcbgbodo .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#yskpnxqcwd .gt_column_spanner_outer:last-child {
+#ellcbgbodo .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#yskpnxqcwd .gt_column_spanner {
+#ellcbgbodo .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1755,11 +1759,11 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   width: 100%;
 }
 
-#yskpnxqcwd .gt_spanner_row {
+#ellcbgbodo .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#yskpnxqcwd .gt_group_heading {
+#ellcbgbodo .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1785,7 +1789,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   text-align: left;
 }
 
-#yskpnxqcwd .gt_empty_group_heading {
+#ellcbgbodo .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1800,15 +1804,15 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   vertical-align: middle;
 }
 
-#yskpnxqcwd .gt_from_md > :first-child {
+#ellcbgbodo .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#yskpnxqcwd .gt_from_md > :last-child {
+#ellcbgbodo .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#yskpnxqcwd .gt_row {
+#ellcbgbodo .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1827,7 +1831,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   overflow-x: hidden;
 }
 
-#yskpnxqcwd .gt_stub {
+#ellcbgbodo .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1840,7 +1844,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#yskpnxqcwd .gt_stub_row_group {
+#ellcbgbodo .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1854,15 +1858,15 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   vertical-align: top;
 }
 
-#yskpnxqcwd .gt_row_group_first td {
+#ellcbgbodo .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#yskpnxqcwd .gt_row_group_first th {
+#ellcbgbodo .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#yskpnxqcwd .gt_summary_row {
+#ellcbgbodo .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1872,16 +1876,16 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#yskpnxqcwd .gt_first_summary_row {
+#ellcbgbodo .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#yskpnxqcwd .gt_first_summary_row.thick {
+#ellcbgbodo .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#yskpnxqcwd .gt_last_summary_row {
+#ellcbgbodo .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1891,7 +1895,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#yskpnxqcwd .gt_grand_summary_row {
+#ellcbgbodo .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1901,7 +1905,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#yskpnxqcwd .gt_first_grand_summary_row {
+#ellcbgbodo .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1911,7 +1915,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-top-color: #D3D3D3;
 }
 
-#yskpnxqcwd .gt_last_grand_summary_row_top {
+#ellcbgbodo .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1921,11 +1925,11 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#yskpnxqcwd .gt_striped {
+#ellcbgbodo .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#yskpnxqcwd .gt_table_body {
+#ellcbgbodo .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1934,7 +1938,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#yskpnxqcwd .gt_footnotes {
+#ellcbgbodo .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1948,7 +1952,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#yskpnxqcwd .gt_footnote {
+#ellcbgbodo .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1957,7 +1961,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#yskpnxqcwd .gt_sourcenotes {
+#ellcbgbodo .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1971,7 +1975,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#yskpnxqcwd .gt_sourcenote {
+#ellcbgbodo .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1979,72 +1983,72 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#yskpnxqcwd .gt_left {
+#ellcbgbodo .gt_left {
   text-align: left;
 }
 
-#yskpnxqcwd .gt_center {
+#ellcbgbodo .gt_center {
   text-align: center;
 }
 
-#yskpnxqcwd .gt_right {
+#ellcbgbodo .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#yskpnxqcwd .gt_font_normal {
+#ellcbgbodo .gt_font_normal {
   font-weight: normal;
 }
 
-#yskpnxqcwd .gt_font_bold {
+#ellcbgbodo .gt_font_bold {
   font-weight: bold;
 }
 
-#yskpnxqcwd .gt_font_italic {
+#ellcbgbodo .gt_font_italic {
   font-style: italic;
 }
 
-#yskpnxqcwd .gt_super {
+#ellcbgbodo .gt_super {
   font-size: 65%;
 }
 
-#yskpnxqcwd .gt_footnote_marks {
+#ellcbgbodo .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#yskpnxqcwd .gt_asterisk {
+#ellcbgbodo .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#yskpnxqcwd .gt_indent_1 {
+#ellcbgbodo .gt_indent_1 {
   text-indent: 5px;
 }
 
-#yskpnxqcwd .gt_indent_2 {
+#ellcbgbodo .gt_indent_2 {
   text-indent: 10px;
 }
 
-#yskpnxqcwd .gt_indent_3 {
+#ellcbgbodo .gt_indent_3 {
   text-indent: 15px;
 }
 
-#yskpnxqcwd .gt_indent_4 {
+#ellcbgbodo .gt_indent_4 {
   text-indent: 20px;
 }
 
-#yskpnxqcwd .gt_indent_5 {
+#ellcbgbodo .gt_indent_5 {
   text-indent: 25px;
 }
 
-#yskpnxqcwd .katex-display {
+#ellcbgbodo .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#yskpnxqcwd div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#ellcbgbodo div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 
