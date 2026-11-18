@@ -190,9 +190,20 @@ p_counts <- ggplot(COUNT_DATA, aes(year, index, color = group)) +
         panel.grid.minor = element_blank(),
         panel.spacing    = unit(2, "lines"),
         plot.caption     = element_text(hjust = 0, color = "grey40", size = 9),
-        strip.text       = element_text(face = "bold", size = 13))
+        strip.text = element_text(
+        face = "bold",
+        hjust = 0,
+        size = 13,
+        color = "#17324D",
+        margin = margin(6, 6, 6, 6)
+        ),
+        strip.background = element_rect(
+        fill = "#F3F4F6",
+        color = NA
+        )
+      )
 
-p_counts
+  p_counts
 
 # Numbers behind the chart
 COUNT_DATA |>
