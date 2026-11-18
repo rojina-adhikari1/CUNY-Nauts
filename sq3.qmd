@@ -561,7 +561,13 @@ gganimate::animate(
 )
 ```
 
+::: {.callout-note title="Animated Figure 4: Enrollment Changes Over Time" collapse="true"}
 
+The animation reveals each year's estimates and 95% confidence intervals, using 2019 as the reference year.
+
+![](figures/sq3_figure4_final_corrected.gif){width=100%}
+
+:::
 
 
 
