@@ -447,15 +447,71 @@ ANIM_POINTS <- ANIM_DATA |>
     is_base = year == 2019
   )
 # Create a separate animated version of Figure 4
-p_event2_anim <- p_event2 +
-  gganimate::transition_states(
-  year,
-  transition_length = 0,
-  state_length = 1,
-  wrap = FALSE
+# Build animated Figure 4 from cumulative data
+p_event2_anim <- ggplot(
+  ANIM_POINTS,
+  aes(x = year, y = estimate)
 ) +
-  ggplot2::labs(
-    subtitle = "Enrollment changes relative to SUNY and 2019 | Through {round(as.numeric(current_frame))}"
+  annotate(
+    "rect",
+    xmin = 2021.5, xmax = 2024.5,
+    ymin = -Inf, ymax = Inf,
+    fill = SYS_BLUE, alpha = 0.07
+  ) +
+  geom_hline(yintercept = 0, color = "#64748B") +
+  geom_vline(
+    xintercept = 2021.5,
+    linetype = "dashed",
+    color = "grey35"
+  ) +
+  geom_linerange(
+    aes(ymin = lo, ymax = hi, color = period),
+    linewidth = 1.2,
+    alpha = 0.45
+  ) +
+  geom_point(
+    aes(color = period),
+    size = 3.6
+  ) +
+  geom_point(
+    data = dplyr::filter(ANIM_POINTS, is_base),
+    shape = 21,
+    fill = "white",
+    color = "grey35",
+    size = 3.6,
+    stroke = 1.2
+  ) +
+  scale_color_manual(
+    values = c(pre = PRE_COL, post = SYS_BLUE),
+    breaks = c("pre", "post"),
+    labels = c("Before Reconnect", "After Reconnect"),
+    name = NULL
+  ) +
+  facet_wrap(~ outcome) +
+  scale_x_continuous(breaks = 2015:2024) +
+  scale_y_continuous(
+    limits = c(-35, 32),
+    labels = scales::label_number(suffix = "%")
+  ) +
+  labs(
+    title = "CUNY Adult Enrollment Lagged Behind SUNY After 2022",
+    subtitle = "Enrollment changes relative to SUNY and 2019 | Through {current_frame}",
+    x = NULL,
+    y = "CUNY vs SUNY: enrollment\n(% difference since 2019)"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    panel.grid.minor = element_blank(),
+    panel.grid.major.x = element_blank(),
+    strip.text = element_text(
+      face = "bold",
+      color = "#17324D"
+    ),
+    plot.title = element_text(face = "bold", size = 17)
+  ) +
+  gganimate::transition_manual(
+    frame_year,
+    cumulative = FALSE
   )
 # Preview the animation
 gganimate::animate(
