@@ -464,6 +464,16 @@ p_event2_anim <- ggplot(
     linetype = "dashed",
     color = "grey35"
   ) +
+  annotate(
+  "text",
+  x = 2022,
+  y = -32,
+  label = "CUNY Reconnect\n(Fall 2022)",
+  hjust = 0,
+  size = 3.2,
+  color = SYS_BLUE,
+  fontface = "bold"
+  ) +
   geom_linerange(
     aes(ymin = lo, ymax = hi, color = period),
     linewidth = 1.2,
