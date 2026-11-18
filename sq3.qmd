@@ -481,6 +481,18 @@ p_event2_anim <- ggplot(
     size = 3.6,
     stroke = 1.2
   ) +
+  geom_text(
+  data = dplyr::filter(ANIM_POINTS, period == "post"),
+  aes(
+    y = hi,
+    label = sprintf("%+.0f%%", estimate),
+    color = period
+  ),
+  vjust = -0.7,
+  size = 3.3,
+  fontface = "bold",
+  show.legend = FALSE
+) +
   scale_color_manual(
     values = c(pre = PRE_COL, post = SYS_BLUE),
     breaks = c("pre", "post"),
