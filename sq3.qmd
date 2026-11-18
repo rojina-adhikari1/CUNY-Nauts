@@ -432,7 +432,7 @@ PLOT_DATA2 <- EVENT_FINAL |>
   filter(outcome %in% c("log_adults", "log_young"),
          sector == "Community", baseline == 2019) |>
   mutate(outcome = factor(outcome, levels = c("log_adults", "log_young"),
-                          labels = c("Adults (25+)", "Under-25")))
+                          labels = c("Adults (25+)", "Under 25")))
 
 p_event2 <- event_plot(PLOT_DATA2, "outcome", ylim = c(-35, 32),
                        ylab = "CUNY vs SUNY: enrollment\n(% difference since 2019)") +
