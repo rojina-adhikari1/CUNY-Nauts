@@ -368,10 +368,11 @@ event_plot <- function(data, facet_col, ylim, ylab) {
           plot.title = element_text(face = "bold", size = 17),
           plot.subtitle = element_text(size = 11, color = "#475569"),
           strip.background    = element_rect(fill = "grey95", color = NA),
-          strip.text          = element_text(face = "bold", hjust = 0, size = 12,
-                                             margin = margin(6, 6, 6, 6)),
+          strip.text = element_text(face = "bold", hjust = 0, size = 13,
+                          color = "#17324D",
+                          margin = margin(6, 6, 6, 6)),
           axis.text.x         = element_text(size = 8.5),
-          axis.title.y        = element_text(size = 10, color = "grey30"))
+         axis.title.y = element_text(size = 12, color = "#475569"))
 }
 ```
 
