@@ -111,7 +111,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">hjust =</span> <span class="fu">c</span>(<span class="fl">1.05</span>, <span class="sc">-</span><span class="fl">0.05</span>, <span class="fl">1.05</span>)</span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Share aged 25+ per system x sector x year, both sectors</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Share of adults (25+) per system x sector x year</span></span>
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>SHARE_SECTORS <span class="ot">&lt;-</span> AGE_PANEL <span class="sc">|&gt;</span></span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(system, sector, year) <span class="sc">|&gt;</span></span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">share  =</span> <span class="fu">sum</span>(age25plus) <span class="sc">/</span> <span class="fu">sum</span>(total),</span>
@@ -140,8 +140,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>             <span class="at">labeller =</span> <span class="fu">as_labeller</span>(<span class="fu">c</span>(<span class="at">Community   =</span> <span class="st">"Community colleges"</span>,</span>
 <span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>                                      <span class="st">`</span><span class="at">Four-year</span><span class="st">`</span> <span class="ot">=</span> <span class="st">"Four-year colleges"</span>))) <span class="sc">+</span></span>
 <span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title    =</span> <span class="st">"WRITE YOUR TITLE HERE (state the main point)"</span>,</span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"Share of undergraduates aged 25 and over, Fall 2015–2025"</span>,</span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Share aged 25+"</span>,</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"Share of undergraduate students aged 25+ (Fall 2015–2025)"</span>,</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Share of adults (25+)"</span>,</span>
 <span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>       <span class="at">caption  =</span> <span class="fu">paste0</span>(</span>
 <span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>         <span class="st">"Sources: IPEDS Fall Enrollment Part B; CUNY Student Data Book "</span>,</span>
 <span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>         <span class="st">"(2022, 2024, 2025, spliced to IPEDS using 2023 ratios).</span><span class="sc">\n</span><span class="st">"</span>,</span>
@@ -345,16 +345,16 @@ Figure&nbsp;2
 <span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>    <span class="co"># shaded zone = years after Reconnect launched</span></span>
 <span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>    <span class="fu">annotate</span>(<span class="st">"rect"</span>, <span class="at">xmin =</span> REC_YEAR <span class="sc">-</span> <span class="fl">0.5</span>, <span class="at">xmax =</span> <span class="fu">max</span>(d<span class="sc">$</span>year) <span class="sc">+</span> <span class="fl">0.5</span>,</span>
 <span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>             <span class="at">ymin =</span> <span class="sc">-</span><span class="cn">Inf</span>, <span class="at">ymax =</span> <span class="cn">Inf</span>, <span class="at">fill =</span> SYS_BLUE, <span class="at">alpha =</span> <span class="fl">0.07</span>) <span class="sc">+</span></span>
-<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">color =</span> <span class="st">"grey35"</span>, <span class="at">linewidth =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a>   <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">color =</span> <span class="st">"#64748B"</span>, <span class="at">linewidth =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
 <span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> REC_YEAR <span class="sc">-</span> <span class="fl">0.5</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"grey35"</span>) <span class="sc">+</span></span>
 <span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_text</span>(<span class="at">data =</span> lab, <span class="fu">aes</span>(<span class="at">label =</span> txt), <span class="at">hjust =</span> <span class="dv">0</span>, <span class="at">vjust =</span> <span class="dv">0</span>, <span class="at">size =</span> <span class="fl">3.2</span>,</span>
 <span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a>              <span class="at">color =</span> SYS_BLUE, <span class="at">fontface =</span> <span class="st">"bold"</span>, <span class="at">lineheight =</span> <span class="fl">0.9</span>) <span class="sc">+</span></span>
 <span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">"grey70"</span>, <span class="at">linewidth =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
 <span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_linerange</span>(<span class="fu">aes</span>(<span class="at">ymin =</span> lo, <span class="at">ymax =</span> hi, <span class="at">color =</span> period),</span>
 <span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a>                   <span class="at">linewidth =</span> <span class="fl">1.2</span>, <span class="at">alpha =</span> <span class="fl">0.45</span>) <span class="sc">+</span></span>
-<span id="cb8-35"><a href="#cb8-35" aria-hidden="true" tabindex="-1"></a>    <span class="co"># filled dot = interval excludes 0; hollow dot = interval includes 0</span></span>
-<span id="cb8-36"><a href="#cb8-36" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">color =</span> period, <span class="at">fill =</span> pt_fill), <span class="at">shape =</span> <span class="dv">21</span>,</span>
-<span id="cb8-37"><a href="#cb8-37" aria-hidden="true" tabindex="-1"></a>               <span class="at">size =</span> <span class="fl">3.6</span>, <span class="at">stroke =</span> <span class="fl">1.2</span>) <span class="sc">+</span></span>
+<span id="cb8-35"><a href="#cb8-35" aria-hidden="true" tabindex="-1"></a>   <span class="co"># Solid points for all estimates; color indicates period</span></span>
+<span id="cb8-36"><a href="#cb8-36" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">color =</span> period), <span class="at">shape =</span> <span class="dv">16</span>,</span>
+<span id="cb8-37"><a href="#cb8-37" aria-hidden="true" tabindex="-1"></a>           <span class="at">size =</span> <span class="fl">3.6</span>) <span class="sc">+</span></span>
 <span id="cb8-38"><a href="#cb8-38" aria-hidden="true" tabindex="-1"></a>    <span class="co"># ring = the baseline year (always 0 by construction)</span></span>
 <span id="cb8-39"><a href="#cb8-39" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>(<span class="at">data =</span> <span class="fu">filter</span>(d, is_base), <span class="at">shape =</span> <span class="dv">21</span>, <span class="at">fill =</span> <span class="st">"white"</span>,</span>
 <span id="cb8-40"><a href="#cb8-40" aria-hidden="true" tabindex="-1"></a>               <span class="at">color =</span> <span class="st">"grey35"</span>, <span class="at">size =</span> <span class="fl">3.6</span>, <span class="at">stroke =</span> <span class="fl">1.2</span>) <span class="sc">+</span></span>
@@ -362,28 +362,32 @@ Figure&nbsp;2
 <span id="cb8-42"><a href="#cb8-42" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_text</span>(<span class="at">data =</span> <span class="fu">filter</span>(d, period <span class="sc">==</span> <span class="st">"post"</span>),</span>
 <span id="cb8-43"><a href="#cb8-43" aria-hidden="true" tabindex="-1"></a>              <span class="fu">aes</span>(<span class="at">y =</span> hi, <span class="at">label =</span> <span class="fu">sprintf</span>(<span class="st">"%+.0f%%"</span>, estimate), <span class="at">color =</span> period),</span>
 <span id="cb8-44"><a href="#cb8-44" aria-hidden="true" tabindex="-1"></a>              <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.7</span>, <span class="at">size =</span> <span class="fl">3.3</span>, <span class="at">fontface =</span> <span class="st">"bold"</span>, <span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb8-45"><a href="#cb8-45" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="at">pre =</span> PRE_COL, <span class="at">post =</span> SYS_BLUE), <span class="at">guide =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
-<span id="cb8-46"><a href="#cb8-46" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_fill_identity</span>() <span class="sc">+</span></span>
-<span id="cb8-47"><a href="#cb8-47" aria-hidden="true" tabindex="-1"></a>    <span class="fu">facet_wrap</span>(<span class="fu">as.formula</span>(<span class="fu">paste</span>(<span class="st">"~"</span>, facet_col))) <span class="sc">+</span></span>
-<span id="cb8-48"><a href="#cb8-48" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="dv">2015</span><span class="sc">:</span><span class="dv">2024</span>, <span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">add =</span> <span class="fl">0.5</span>)) <span class="sc">+</span></span>
-<span id="cb8-49"><a href="#cb8-49" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">suffix =</span> <span class="st">"%"</span>), <span class="at">limits =</span> ylim) <span class="sc">+</span></span>
-<span id="cb8-50"><a href="#cb8-50" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> ylab) <span class="sc">+</span></span>
-<span id="cb8-51"><a href="#cb8-51" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">12</span>) <span class="sc">+</span></span>
-<span id="cb8-52"><a href="#cb8-52" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">panel.grid.minor    =</span> <span class="fu">element_blank</span>(),</span>
-<span id="cb8-53"><a href="#cb8-53" aria-hidden="true" tabindex="-1"></a>          <span class="at">panel.grid.major.x  =</span> <span class="fu">element_blank</span>(),</span>
-<span id="cb8-54"><a href="#cb8-54" aria-hidden="true" tabindex="-1"></a>          <span class="at">panel.grid.major.y  =</span> <span class="fu">element_line</span>(<span class="at">color =</span> <span class="st">"grey90"</span>),</span>
-<span id="cb8-55"><a href="#cb8-55" aria-hidden="true" tabindex="-1"></a>          <span class="at">panel.spacing.x     =</span> <span class="fu">unit</span>(<span class="fl">1.2</span>, <span class="st">"lines"</span>),</span>
-<span id="cb8-56"><a href="#cb8-56" aria-hidden="true" tabindex="-1"></a>          <span class="at">plot.margin         =</span> <span class="fu">margin</span>(<span class="dv">12</span>, <span class="dv">16</span>, <span class="dv">8</span>, <span class="dv">12</span>),</span>
-<span id="cb8-57"><a href="#cb8-57" aria-hidden="true" tabindex="-1"></a>          <span class="at">plot.title.position =</span> <span class="st">"plot"</span>,</span>
-<span id="cb8-58"><a href="#cb8-58" aria-hidden="true" tabindex="-1"></a>          <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>, <span class="at">size =</span> <span class="dv">17</span>),</span>
-<span id="cb8-59"><a href="#cb8-59" aria-hidden="true" tabindex="-1"></a>          <span class="at">plot.subtitle =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">11</span>, <span class="at">color =</span> <span class="st">"#475569"</span>),</span>
-<span id="cb8-60"><a href="#cb8-60" aria-hidden="true" tabindex="-1"></a>          <span class="at">strip.background    =</span> <span class="fu">element_rect</span>(<span class="at">fill =</span> <span class="st">"grey95"</span>, <span class="at">color =</span> <span class="cn">NA</span>),</span>
-<span id="cb8-61"><a href="#cb8-61" aria-hidden="true" tabindex="-1"></a>          <span class="at">strip.text =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>, <span class="at">hjust =</span> <span class="dv">0</span>, <span class="at">size =</span> <span class="dv">13</span>,</span>
-<span id="cb8-62"><a href="#cb8-62" aria-hidden="true" tabindex="-1"></a>                          <span class="at">color =</span> <span class="st">"#17324D"</span>,</span>
-<span id="cb8-63"><a href="#cb8-63" aria-hidden="true" tabindex="-1"></a>                          <span class="at">margin =</span> <span class="fu">margin</span>(<span class="dv">6</span>, <span class="dv">6</span>, <span class="dv">6</span>, <span class="dv">6</span>)),</span>
-<span id="cb8-64"><a href="#cb8-64" aria-hidden="true" tabindex="-1"></a>          <span class="at">axis.text.x         =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="fl">8.5</span>),</span>
-<span id="cb8-65"><a href="#cb8-65" aria-hidden="true" tabindex="-1"></a>         <span class="at">axis.title.y =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">12</span>, <span class="at">color =</span> <span class="st">"#475569"</span>))</span>
-<span id="cb8-66"><a href="#cb8-66" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-45"><a href="#cb8-45" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_color_manual</span>(</span>
+<span id="cb8-46"><a href="#cb8-46" aria-hidden="true" tabindex="-1"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="at">pre =</span> PRE_COL, <span class="at">post =</span> SYS_BLUE),</span>
+<span id="cb8-47"><a href="#cb8-47" aria-hidden="true" tabindex="-1"></a>    <span class="at">breaks =</span> <span class="fu">c</span>(<span class="st">"pre"</span>, <span class="st">"post"</span>),</span>
+<span id="cb8-48"><a href="#cb8-48" aria-hidden="true" tabindex="-1"></a>    <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Before Reconnect"</span>, <span class="st">"After Reconnect"</span>),</span>
+<span id="cb8-49"><a href="#cb8-49" aria-hidden="true" tabindex="-1"></a>    <span class="at">name =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb8-50"><a href="#cb8-50" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_fill_identity</span>() <span class="sc">+</span></span>
+<span id="cb8-51"><a href="#cb8-51" aria-hidden="true" tabindex="-1"></a>    <span class="fu">facet_wrap</span>(<span class="fu">as.formula</span>(<span class="fu">paste</span>(<span class="st">"~"</span>, facet_col))) <span class="sc">+</span></span>
+<span id="cb8-52"><a href="#cb8-52" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="dv">2015</span><span class="sc">:</span><span class="dv">2024</span>, <span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">add =</span> <span class="fl">0.5</span>)) <span class="sc">+</span></span>
+<span id="cb8-53"><a href="#cb8-53" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">suffix =</span> <span class="st">"%"</span>), <span class="at">limits =</span> ylim) <span class="sc">+</span></span>
+<span id="cb8-54"><a href="#cb8-54" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> ylab) <span class="sc">+</span></span>
+<span id="cb8-55"><a href="#cb8-55" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">12</span>) <span class="sc">+</span></span>
+<span id="cb8-56"><a href="#cb8-56" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">panel.grid.minor    =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb8-57"><a href="#cb8-57" aria-hidden="true" tabindex="-1"></a>          <span class="at">panel.grid.major.x  =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb8-58"><a href="#cb8-58" aria-hidden="true" tabindex="-1"></a>          <span class="at">panel.grid.major.y  =</span> <span class="fu">element_line</span>(<span class="at">color =</span> <span class="st">"grey90"</span>),</span>
+<span id="cb8-59"><a href="#cb8-59" aria-hidden="true" tabindex="-1"></a>          <span class="at">panel.spacing.x     =</span> <span class="fu">unit</span>(<span class="fl">1.2</span>, <span class="st">"lines"</span>),</span>
+<span id="cb8-60"><a href="#cb8-60" aria-hidden="true" tabindex="-1"></a>          <span class="at">plot.margin         =</span> <span class="fu">margin</span>(<span class="dv">12</span>, <span class="dv">16</span>, <span class="dv">8</span>, <span class="dv">12</span>),</span>
+<span id="cb8-61"><a href="#cb8-61" aria-hidden="true" tabindex="-1"></a>          <span class="at">plot.title.position =</span> <span class="st">"plot"</span>,</span>
+<span id="cb8-62"><a href="#cb8-62" aria-hidden="true" tabindex="-1"></a>          <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>, <span class="at">size =</span> <span class="dv">17</span>),</span>
+<span id="cb8-63"><a href="#cb8-63" aria-hidden="true" tabindex="-1"></a>          <span class="at">plot.subtitle =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">11</span>, <span class="at">color =</span> <span class="st">"#475569"</span>),</span>
+<span id="cb8-64"><a href="#cb8-64" aria-hidden="true" tabindex="-1"></a>          <span class="at">strip.background    =</span> <span class="fu">element_rect</span>(<span class="at">fill =</span> <span class="st">"grey95"</span>, <span class="at">color =</span> <span class="cn">NA</span>),</span>
+<span id="cb8-65"><a href="#cb8-65" aria-hidden="true" tabindex="-1"></a>          <span class="at">strip.text =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>, <span class="at">hjust =</span> <span class="dv">0</span>, <span class="at">size =</span> <span class="dv">13</span>,</span>
+<span id="cb8-66"><a href="#cb8-66" aria-hidden="true" tabindex="-1"></a>                          <span class="at">color =</span> <span class="st">"#17324D"</span>,</span>
+<span id="cb8-67"><a href="#cb8-67" aria-hidden="true" tabindex="-1"></a>                          <span class="at">margin =</span> <span class="fu">margin</span>(<span class="dv">6</span>, <span class="dv">6</span>, <span class="dv">6</span>, <span class="dv">6</span>)),</span>
+<span id="cb8-68"><a href="#cb8-68" aria-hidden="true" tabindex="-1"></a>          <span class="at">axis.text.x         =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="fl">8.5</span>),</span>
+<span id="cb8-69"><a href="#cb8-69" aria-hidden="true" tabindex="-1"></a>         <span class="at">axis.title.y =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">12</span>, <span class="at">color =</span> <span class="st">"#475569"</span>))</span>
+<span id="cb8-70"><a href="#cb8-70" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div class="cell">
@@ -527,23 +531,23 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
 </figcaption>
 <div aria-describedby="tbl-sq3-community-main-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="gjfcxzvowb" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#gjfcxzvowb table {
+<div id="ddpwvhliym" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ddpwvhliym table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#gjfcxzvowb thead, #gjfcxzvowb tbody, #gjfcxzvowb tfoot, #gjfcxzvowb tr, #gjfcxzvowb td, #gjfcxzvowb th {
+#ddpwvhliym thead, #ddpwvhliym tbody, #ddpwvhliym tfoot, #ddpwvhliym tr, #ddpwvhliym td, #ddpwvhliym th {
   border-style: none;
 }
 
-#gjfcxzvowb p {
+#ddpwvhliym p {
   margin: 0;
   padding: 0;
 }
 
-#gjfcxzvowb .gt_table {
+#ddpwvhliym .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -569,12 +573,12 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-left-color: #D3D3D3;
 }
 
-#gjfcxzvowb .gt_caption {
+#ddpwvhliym .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#gjfcxzvowb .gt_title {
+#ddpwvhliym .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -586,7 +590,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-bottom-width: 0;
 }
 
-#gjfcxzvowb .gt_subtitle {
+#ddpwvhliym .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -598,7 +602,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-top-width: 0;
 }
 
-#gjfcxzvowb .gt_heading {
+#ddpwvhliym .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -610,13 +614,13 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#gjfcxzvowb .gt_bottom_border {
+#ddpwvhliym .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#gjfcxzvowb .gt_col_headings {
+#ddpwvhliym .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -631,7 +635,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#gjfcxzvowb .gt_col_heading {
+#ddpwvhliym .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -651,7 +655,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   overflow-x: hidden;
 }
 
-#gjfcxzvowb .gt_column_spanner_outer {
+#ddpwvhliym .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -663,15 +667,15 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   padding-right: 4px;
 }
 
-#gjfcxzvowb .gt_column_spanner_outer:first-child {
+#ddpwvhliym .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#gjfcxzvowb .gt_column_spanner_outer:last-child {
+#ddpwvhliym .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#gjfcxzvowb .gt_column_spanner {
+#ddpwvhliym .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -683,11 +687,11 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   width: 100%;
 }
 
-#gjfcxzvowb .gt_spanner_row {
+#ddpwvhliym .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#gjfcxzvowb .gt_group_heading {
+#ddpwvhliym .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -713,7 +717,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   text-align: left;
 }
 
-#gjfcxzvowb .gt_empty_group_heading {
+#ddpwvhliym .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -728,15 +732,15 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   vertical-align: middle;
 }
 
-#gjfcxzvowb .gt_from_md > :first-child {
+#ddpwvhliym .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#gjfcxzvowb .gt_from_md > :last-child {
+#ddpwvhliym .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#gjfcxzvowb .gt_row {
+#ddpwvhliym .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -755,7 +759,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   overflow-x: hidden;
 }
 
-#gjfcxzvowb .gt_stub {
+#ddpwvhliym .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -768,7 +772,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#gjfcxzvowb .gt_stub_row_group {
+#ddpwvhliym .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -782,15 +786,15 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   vertical-align: top;
 }
 
-#gjfcxzvowb .gt_row_group_first td {
+#ddpwvhliym .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#gjfcxzvowb .gt_row_group_first th {
+#ddpwvhliym .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#gjfcxzvowb .gt_summary_row {
+#ddpwvhliym .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -800,16 +804,16 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#gjfcxzvowb .gt_first_summary_row {
+#ddpwvhliym .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#gjfcxzvowb .gt_first_summary_row.thick {
+#ddpwvhliym .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#gjfcxzvowb .gt_last_summary_row {
+#ddpwvhliym .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -819,7 +823,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#gjfcxzvowb .gt_grand_summary_row {
+#ddpwvhliym .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -829,7 +833,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#gjfcxzvowb .gt_first_grand_summary_row {
+#ddpwvhliym .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -839,7 +843,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-top-color: #D3D3D3;
 }
 
-#gjfcxzvowb .gt_last_grand_summary_row_top {
+#ddpwvhliym .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -849,11 +853,11 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#gjfcxzvowb .gt_striped {
+#ddpwvhliym .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#gjfcxzvowb .gt_table_body {
+#ddpwvhliym .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -862,7 +866,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#gjfcxzvowb .gt_footnotes {
+#ddpwvhliym .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -876,7 +880,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#gjfcxzvowb .gt_footnote {
+#ddpwvhliym .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -885,7 +889,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#gjfcxzvowb .gt_sourcenotes {
+#ddpwvhliym .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -899,7 +903,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#gjfcxzvowb .gt_sourcenote {
+#ddpwvhliym .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -907,72 +911,72 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#gjfcxzvowb .gt_left {
+#ddpwvhliym .gt_left {
   text-align: left;
 }
 
-#gjfcxzvowb .gt_center {
+#ddpwvhliym .gt_center {
   text-align: center;
 }
 
-#gjfcxzvowb .gt_right {
+#ddpwvhliym .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#gjfcxzvowb .gt_font_normal {
+#ddpwvhliym .gt_font_normal {
   font-weight: normal;
 }
 
-#gjfcxzvowb .gt_font_bold {
+#ddpwvhliym .gt_font_bold {
   font-weight: bold;
 }
 
-#gjfcxzvowb .gt_font_italic {
+#ddpwvhliym .gt_font_italic {
   font-style: italic;
 }
 
-#gjfcxzvowb .gt_super {
+#ddpwvhliym .gt_super {
   font-size: 65%;
 }
 
-#gjfcxzvowb .gt_footnote_marks {
+#ddpwvhliym .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#gjfcxzvowb .gt_asterisk {
+#ddpwvhliym .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#gjfcxzvowb .gt_indent_1 {
+#ddpwvhliym .gt_indent_1 {
   text-indent: 5px;
 }
 
-#gjfcxzvowb .gt_indent_2 {
+#ddpwvhliym .gt_indent_2 {
   text-indent: 10px;
 }
 
-#gjfcxzvowb .gt_indent_3 {
+#ddpwvhliym .gt_indent_3 {
   text-indent: 15px;
 }
 
-#gjfcxzvowb .gt_indent_4 {
+#ddpwvhliym .gt_indent_4 {
   text-indent: 20px;
 }
 
-#gjfcxzvowb .gt_indent_5 {
+#ddpwvhliym .gt_indent_5 {
   text-indent: 25px;
 }
 
-#gjfcxzvowb .katex-display {
+#ddpwvhliym .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#gjfcxzvowb div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#ddpwvhliym div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 
@@ -1061,23 +1065,23 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
 </figcaption>
 <div aria-describedby="tbl-sq3-community-robust-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="ogvkbusurx" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#ogvkbusurx table {
+<div id="oofxyhkykh" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#oofxyhkykh table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#ogvkbusurx thead, #ogvkbusurx tbody, #ogvkbusurx tfoot, #ogvkbusurx tr, #ogvkbusurx td, #ogvkbusurx th {
+#oofxyhkykh thead, #oofxyhkykh tbody, #oofxyhkykh tfoot, #oofxyhkykh tr, #oofxyhkykh td, #oofxyhkykh th {
   border-style: none;
 }
 
-#ogvkbusurx p {
+#oofxyhkykh p {
   margin: 0;
   padding: 0;
 }
 
-#ogvkbusurx .gt_table {
+#oofxyhkykh .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1103,12 +1107,12 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-left-color: #D3D3D3;
 }
 
-#ogvkbusurx .gt_caption {
+#oofxyhkykh .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#ogvkbusurx .gt_title {
+#oofxyhkykh .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1120,7 +1124,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-bottom-width: 0;
 }
 
-#ogvkbusurx .gt_subtitle {
+#oofxyhkykh .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1132,7 +1136,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-top-width: 0;
 }
 
-#ogvkbusurx .gt_heading {
+#oofxyhkykh .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1144,13 +1148,13 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#ogvkbusurx .gt_bottom_border {
+#oofxyhkykh .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#ogvkbusurx .gt_col_headings {
+#oofxyhkykh .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1165,7 +1169,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#ogvkbusurx .gt_col_heading {
+#oofxyhkykh .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1185,7 +1189,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   overflow-x: hidden;
 }
 
-#ogvkbusurx .gt_column_spanner_outer {
+#oofxyhkykh .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1197,15 +1201,15 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   padding-right: 4px;
 }
 
-#ogvkbusurx .gt_column_spanner_outer:first-child {
+#oofxyhkykh .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#ogvkbusurx .gt_column_spanner_outer:last-child {
+#oofxyhkykh .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#ogvkbusurx .gt_column_spanner {
+#oofxyhkykh .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1217,11 +1221,11 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   width: 100%;
 }
 
-#ogvkbusurx .gt_spanner_row {
+#oofxyhkykh .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#ogvkbusurx .gt_group_heading {
+#oofxyhkykh .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1247,7 +1251,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   text-align: left;
 }
 
-#ogvkbusurx .gt_empty_group_heading {
+#oofxyhkykh .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1262,15 +1266,15 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   vertical-align: middle;
 }
 
-#ogvkbusurx .gt_from_md > :first-child {
+#oofxyhkykh .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#ogvkbusurx .gt_from_md > :last-child {
+#oofxyhkykh .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#ogvkbusurx .gt_row {
+#oofxyhkykh .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1289,7 +1293,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   overflow-x: hidden;
 }
 
-#ogvkbusurx .gt_stub {
+#oofxyhkykh .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1302,7 +1306,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#ogvkbusurx .gt_stub_row_group {
+#oofxyhkykh .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1316,15 +1320,15 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   vertical-align: top;
 }
 
-#ogvkbusurx .gt_row_group_first td {
+#oofxyhkykh .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#ogvkbusurx .gt_row_group_first th {
+#oofxyhkykh .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#ogvkbusurx .gt_summary_row {
+#oofxyhkykh .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1334,16 +1338,16 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#ogvkbusurx .gt_first_summary_row {
+#oofxyhkykh .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#ogvkbusurx .gt_first_summary_row.thick {
+#oofxyhkykh .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#ogvkbusurx .gt_last_summary_row {
+#oofxyhkykh .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1353,7 +1357,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#ogvkbusurx .gt_grand_summary_row {
+#oofxyhkykh .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1363,7 +1367,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#ogvkbusurx .gt_first_grand_summary_row {
+#oofxyhkykh .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1373,7 +1377,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-top-color: #D3D3D3;
 }
 
-#ogvkbusurx .gt_last_grand_summary_row_top {
+#oofxyhkykh .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1383,11 +1387,11 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#ogvkbusurx .gt_striped {
+#oofxyhkykh .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#ogvkbusurx .gt_table_body {
+#oofxyhkykh .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1396,7 +1400,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#ogvkbusurx .gt_footnotes {
+#oofxyhkykh .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1410,7 +1414,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#ogvkbusurx .gt_footnote {
+#oofxyhkykh .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1419,7 +1423,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#ogvkbusurx .gt_sourcenotes {
+#oofxyhkykh .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1433,7 +1437,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#ogvkbusurx .gt_sourcenote {
+#oofxyhkykh .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1441,72 +1445,72 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#ogvkbusurx .gt_left {
+#oofxyhkykh .gt_left {
   text-align: left;
 }
 
-#ogvkbusurx .gt_center {
+#oofxyhkykh .gt_center {
   text-align: center;
 }
 
-#ogvkbusurx .gt_right {
+#oofxyhkykh .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#ogvkbusurx .gt_font_normal {
+#oofxyhkykh .gt_font_normal {
   font-weight: normal;
 }
 
-#ogvkbusurx .gt_font_bold {
+#oofxyhkykh .gt_font_bold {
   font-weight: bold;
 }
 
-#ogvkbusurx .gt_font_italic {
+#oofxyhkykh .gt_font_italic {
   font-style: italic;
 }
 
-#ogvkbusurx .gt_super {
+#oofxyhkykh .gt_super {
   font-size: 65%;
 }
 
-#ogvkbusurx .gt_footnote_marks {
+#oofxyhkykh .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#ogvkbusurx .gt_asterisk {
+#oofxyhkykh .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#ogvkbusurx .gt_indent_1 {
+#oofxyhkykh .gt_indent_1 {
   text-indent: 5px;
 }
 
-#ogvkbusurx .gt_indent_2 {
+#oofxyhkykh .gt_indent_2 {
   text-indent: 10px;
 }
 
-#ogvkbusurx .gt_indent_3 {
+#oofxyhkykh .gt_indent_3 {
   text-indent: 15px;
 }
 
-#ogvkbusurx .gt_indent_4 {
+#oofxyhkykh .gt_indent_4 {
   text-indent: 20px;
 }
 
-#ogvkbusurx .gt_indent_5 {
+#oofxyhkykh .gt_indent_5 {
   text-indent: 25px;
 }
 
-#ogvkbusurx .katex-display {
+#oofxyhkykh .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#ogvkbusurx div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#oofxyhkykh div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 
@@ -1595,23 +1599,23 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
 </figcaption>
 <div aria-describedby="tbl-sq3-fouryear-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="tnjmsqdnlg" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#tnjmsqdnlg table {
+<div id="yskpnxqcwd" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#yskpnxqcwd table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#tnjmsqdnlg thead, #tnjmsqdnlg tbody, #tnjmsqdnlg tfoot, #tnjmsqdnlg tr, #tnjmsqdnlg td, #tnjmsqdnlg th {
+#yskpnxqcwd thead, #yskpnxqcwd tbody, #yskpnxqcwd tfoot, #yskpnxqcwd tr, #yskpnxqcwd td, #yskpnxqcwd th {
   border-style: none;
 }
 
-#tnjmsqdnlg p {
+#yskpnxqcwd p {
   margin: 0;
   padding: 0;
 }
 
-#tnjmsqdnlg .gt_table {
+#yskpnxqcwd .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1637,12 +1641,12 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-left-color: #D3D3D3;
 }
 
-#tnjmsqdnlg .gt_caption {
+#yskpnxqcwd .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#tnjmsqdnlg .gt_title {
+#yskpnxqcwd .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1654,7 +1658,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-bottom-width: 0;
 }
 
-#tnjmsqdnlg .gt_subtitle {
+#yskpnxqcwd .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1666,7 +1670,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-top-width: 0;
 }
 
-#tnjmsqdnlg .gt_heading {
+#yskpnxqcwd .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1678,13 +1682,13 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#tnjmsqdnlg .gt_bottom_border {
+#yskpnxqcwd .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#tnjmsqdnlg .gt_col_headings {
+#yskpnxqcwd .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1699,7 +1703,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#tnjmsqdnlg .gt_col_heading {
+#yskpnxqcwd .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1719,7 +1723,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   overflow-x: hidden;
 }
 
-#tnjmsqdnlg .gt_column_spanner_outer {
+#yskpnxqcwd .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1731,15 +1735,15 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   padding-right: 4px;
 }
 
-#tnjmsqdnlg .gt_column_spanner_outer:first-child {
+#yskpnxqcwd .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#tnjmsqdnlg .gt_column_spanner_outer:last-child {
+#yskpnxqcwd .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#tnjmsqdnlg .gt_column_spanner {
+#yskpnxqcwd .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1751,11 +1755,11 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   width: 100%;
 }
 
-#tnjmsqdnlg .gt_spanner_row {
+#yskpnxqcwd .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#tnjmsqdnlg .gt_group_heading {
+#yskpnxqcwd .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1781,7 +1785,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   text-align: left;
 }
 
-#tnjmsqdnlg .gt_empty_group_heading {
+#yskpnxqcwd .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1796,15 +1800,15 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   vertical-align: middle;
 }
 
-#tnjmsqdnlg .gt_from_md > :first-child {
+#yskpnxqcwd .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#tnjmsqdnlg .gt_from_md > :last-child {
+#yskpnxqcwd .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#tnjmsqdnlg .gt_row {
+#yskpnxqcwd .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1823,7 +1827,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   overflow-x: hidden;
 }
 
-#tnjmsqdnlg .gt_stub {
+#yskpnxqcwd .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1836,7 +1840,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#tnjmsqdnlg .gt_stub_row_group {
+#yskpnxqcwd .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1850,15 +1854,15 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   vertical-align: top;
 }
 
-#tnjmsqdnlg .gt_row_group_first td {
+#yskpnxqcwd .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#tnjmsqdnlg .gt_row_group_first th {
+#yskpnxqcwd .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#tnjmsqdnlg .gt_summary_row {
+#yskpnxqcwd .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1868,16 +1872,16 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#tnjmsqdnlg .gt_first_summary_row {
+#yskpnxqcwd .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#tnjmsqdnlg .gt_first_summary_row.thick {
+#yskpnxqcwd .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#tnjmsqdnlg .gt_last_summary_row {
+#yskpnxqcwd .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1887,7 +1891,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#tnjmsqdnlg .gt_grand_summary_row {
+#yskpnxqcwd .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1897,7 +1901,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#tnjmsqdnlg .gt_first_grand_summary_row {
+#yskpnxqcwd .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1907,7 +1911,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-top-color: #D3D3D3;
 }
 
-#tnjmsqdnlg .gt_last_grand_summary_row_top {
+#yskpnxqcwd .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1917,11 +1921,11 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#tnjmsqdnlg .gt_striped {
+#yskpnxqcwd .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#tnjmsqdnlg .gt_table_body {
+#yskpnxqcwd .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1930,7 +1934,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#tnjmsqdnlg .gt_footnotes {
+#yskpnxqcwd .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1944,7 +1948,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#tnjmsqdnlg .gt_footnote {
+#yskpnxqcwd .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1953,7 +1957,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#tnjmsqdnlg .gt_sourcenotes {
+#yskpnxqcwd .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1967,7 +1971,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#tnjmsqdnlg .gt_sourcenote {
+#yskpnxqcwd .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1975,72 +1979,72 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#tnjmsqdnlg .gt_left {
+#yskpnxqcwd .gt_left {
   text-align: left;
 }
 
-#tnjmsqdnlg .gt_center {
+#yskpnxqcwd .gt_center {
   text-align: center;
 }
 
-#tnjmsqdnlg .gt_right {
+#yskpnxqcwd .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#tnjmsqdnlg .gt_font_normal {
+#yskpnxqcwd .gt_font_normal {
   font-weight: normal;
 }
 
-#tnjmsqdnlg .gt_font_bold {
+#yskpnxqcwd .gt_font_bold {
   font-weight: bold;
 }
 
-#tnjmsqdnlg .gt_font_italic {
+#yskpnxqcwd .gt_font_italic {
   font-style: italic;
 }
 
-#tnjmsqdnlg .gt_super {
+#yskpnxqcwd .gt_super {
   font-size: 65%;
 }
 
-#tnjmsqdnlg .gt_footnote_marks {
+#yskpnxqcwd .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#tnjmsqdnlg .gt_asterisk {
+#yskpnxqcwd .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#tnjmsqdnlg .gt_indent_1 {
+#yskpnxqcwd .gt_indent_1 {
   text-indent: 5px;
 }
 
-#tnjmsqdnlg .gt_indent_2 {
+#yskpnxqcwd .gt_indent_2 {
   text-indent: 10px;
 }
 
-#tnjmsqdnlg .gt_indent_3 {
+#yskpnxqcwd .gt_indent_3 {
   text-indent: 15px;
 }
 
-#tnjmsqdnlg .gt_indent_4 {
+#yskpnxqcwd .gt_indent_4 {
   text-indent: 20px;
 }
 
-#tnjmsqdnlg .gt_indent_5 {
+#yskpnxqcwd .gt_indent_5 {
   text-indent: 25px;
 }
 
-#tnjmsqdnlg .katex-display {
+#yskpnxqcwd .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#tnjmsqdnlg div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#yskpnxqcwd div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 

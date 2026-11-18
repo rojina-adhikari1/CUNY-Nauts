@@ -52,7 +52,7 @@ EVENT_LINES_2 <- tibble(
   hjust = c(1.05, -0.05, 1.05)
 )
 
-# Share aged 25+ per system x sector x year, both sectors
+# Share of adults (25+) per system x sector x year
 SHARE_SECTORS <- AGE_PANEL |>
   group_by(system, sector, year) |>
   summarize(share  = sum(age25plus) / sum(total),
@@ -81,8 +81,8 @@ p_sectors <- ggplot(SHARE_SECTORS, aes(year, share, color = system)) +
              labeller = as_labeller(c(Community   = "Community colleges",
                                       `Four-year` = "Four-year colleges"))) +
   labs(title    = "WRITE YOUR TITLE HERE (state the main point)",
-       subtitle = "Share of undergraduates aged 25 and over, Fall 2015–2025",
-       x = NULL, y = "Share aged 25+",
+       subtitle = "Share of undergraduate students aged 25+ (Fall 2015–2025)",
+       x = NULL, y = "Share of adults (25+)",
        caption  = paste0(
          "Sources: IPEDS Fall Enrollment Part B; CUNY Student Data Book ",
          "(2022, 2024, 2025, spliced to IPEDS using 2023 ratios).\n",
@@ -148,7 +148,7 @@ COUNT_DATA <- AGE_PANEL |>
   mutate(index = students / students[year == 2019] * 100) |>
   ungroup() |>
   complete(system, group, year = 2015:2025) |>   # missing years -> line breaks
-  mutate(group  = recode(group, age25plus = "Aged 25+", under25 = "Under 25"),
+  mutate(group  = recode(group, age25plus = "Adults (25+)", under25 = "Under 25"),
          source = if_else(str_detect(coalesce(source, ""), "Data Book"),
                           "CUNY Data Book (spliced)", "IPEDS"))
 
@@ -162,7 +162,7 @@ p_counts <- ggplot(COUNT_DATA, aes(year, index, color = group)) +
   geom_line(linewidth = 1.1, na.rm = TRUE) +
   geom_point(aes(shape = source), size = 2.8, stroke = 1.2,
              fill = "white", na.rm = TRUE) +
-  scale_color_manual(values = c("Aged 25+" = "#7b3294", "Under 25" = "#008837"),
+  scale_color_manual(values = c("Adults (25+)" = "#7b3294", "Under 25" = "#008837"),
                      name = NULL) +
   scale_shape_manual(values = c("IPEDS" = 16, "CUNY Data Book (spliced)" = 21),
                      name = NULL) +
@@ -335,16 +335,16 @@ event_plot <- function(data, facet_col, ylim, ylab) {
     # shaded zone = years after Reconnect launched
     annotate("rect", xmin = REC_YEAR - 0.5, xmax = max(d$year) + 0.5,
              ymin = -Inf, ymax = Inf, fill = SYS_BLUE, alpha = 0.07) +
-    geom_hline(yintercept = 0, color = "grey35", linewidth = 0.5) +
+   geom_hline(yintercept = 0, color = "#64748B", linewidth = 0.6) +
     geom_vline(xintercept = REC_YEAR - 0.5, linetype = "dashed", color = "grey35") +
     geom_text(data = lab, aes(label = txt), hjust = 0, vjust = 0, size = 3.2,
               color = SYS_BLUE, fontface = "bold", lineheight = 0.9) +
     geom_line(color = "grey70", linewidth = 0.5) +
     geom_linerange(aes(ymin = lo, ymax = hi, color = period),
                    linewidth = 1.2, alpha = 0.45) +
-    # filled dot = interval excludes 0; hollow dot = interval includes 0
-    geom_point(aes(color = period, fill = pt_fill), shape = 21,
-               size = 3.6, stroke = 1.2) +
+   # Solid points for all estimates; color indicates period
+    geom_point(aes(color = period), shape = 16,
+           size = 3.6) +
     # ring = the baseline year (always 0 by construction)
     geom_point(data = filter(d, is_base), shape = 21, fill = "white",
                color = "grey35", size = 3.6, stroke = 1.2) +
@@ -352,7 +352,11 @@ event_plot <- function(data, facet_col, ylim, ylab) {
     geom_text(data = filter(d, period == "post"),
               aes(y = hi, label = sprintf("%+.0f%%", estimate), color = period),
               vjust = -0.7, size = 3.3, fontface = "bold", show.legend = FALSE) +
-    scale_color_manual(values = c(pre = PRE_COL, post = SYS_BLUE), guide = "none") +
+    scale_color_manual(
+    values = c(pre = PRE_COL, post = SYS_BLUE),
+    breaks = c("pre", "post"),
+    labels = c("Before Reconnect", "After Reconnect"),
+    name = NULL) +
     scale_fill_identity() +
     facet_wrap(as.formula(paste("~", facet_col))) +
     scale_x_continuous(breaks = 2015:2024, expand = expansion(add = 0.5)) +
