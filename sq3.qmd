@@ -533,7 +533,7 @@ p_event2_anim <- ggplot(
   ) +
   labs(
     title = "CUNY Adult Enrollment Lagged Behind SUNY After 2022",
-    subtitle = "Enrollment changes relative to SUNY and 2019 | Through {current_frame}",
+    subtitle = "CUNY–SUNY enrollment differences by age, relative to 2019 | Through {current_frame}",
     x = NULL,
     y = "CUNY vs SUNY: enrollment\n(% difference since 2019)"
   ) +
@@ -549,7 +549,8 @@ p_event2_anim <- ggplot(
     color = "#17324D",
     margin = margin(6, 6, 6, 6)
     ),
-    plot.title = element_text(face = "bold", size = 17)
+    plot.title = element_text(face = "bold", size = 17),
+    plot.margin = margin(15, 20, 15, 35)
   ) +
   gganimate::transition_manual(
   factor(frame_year, levels = 2015:2024),
