@@ -439,7 +439,18 @@ p_event2_anim <- p_event2 +
   gganimate::labs(
     subtitle = "Enrollment changes relative to SUNY and 2019 | Through {current_frame}"
   )
+# Preview the animation
+gganimate::animate(
+  p_event2_anim,
+  nframes = 40,
+  fps = 5,
+  width = 1000,
+  height = 500,
+  renderer = gganimate::gifski_renderer()
+)
 ```
+
+
 
 
 
