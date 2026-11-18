@@ -483,7 +483,12 @@ p_event2_anim <- ggplot(
   size = 3.2,
   color = SYS_BLUE,
   fontface = "bold"
-) +
+  ) +
+  geom_line(
+  aes(group = interaction(outcome, frame_year)),
+  color = "grey70",
+  linewidth = 0.6
+  ) +
   geom_linerange(
     aes(ymin = lo, ymax = hi, color = period),
     linewidth = 1.2,
