@@ -420,29 +420,22 @@ p_event
 ggsave("figures/sq3_event_adult_gap.png", p_event, width = 10, height = 4.8, dpi = 200)
 ```
 
+
+
 ```{r}
-#| label: fig-sq3-event-adults-young
+#| label: fig-sq3-event-animation
 #| code-fold: true
-#| fig-width: 12
-#| fig-height: 6
-#| out-width: "100%"
-#| fig-cap: "Enrollment changes by age group at CUNY relative to SUNY, with 95% confidence intervals"
+#| message: false
+#| warning: false
+#| echo: false
+#| eval: false
 
-PLOT_DATA2 <- EVENT_FINAL |>
-  filter(outcome %in% c("log_adults", "log_young"),
-         sector == "Community", baseline == 2019) |>
-  mutate(outcome = factor(outcome, levels = c("log_adults", "log_young"),
-                          labels = c("Adults (25+)", "Under 25")))
+library(gganimate)
+library(gifski)
 
-p_event2 <- event_plot(PLOT_DATA2, "outcome", ylim = c(-35, 32),
-                       ylab = "CUNY vs SUNY: enrollment\n(% difference since 2019)") +
-  labs(
-  title = "CUNY Adult Enrollment Lagged Behind SUNY After 2022",
-  subtitle = "Enrollment changes by age group, relative to SUNY and the 2019 baseline"
-)
-p_event2
-ggsave("figures/sq3_event_adults_young.png", p_event2, width = 10, height = 4.8, dpi = 200)
+# Animation will be added here.
 ```
+
 
 
 ```{r}
