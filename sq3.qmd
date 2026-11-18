@@ -435,9 +435,14 @@ library(gifski)
 
 # Create a separate animated version of Figure 4
 p_event2_anim <- p_event2 +
-  gganimate::transition_manual(year, cumulative = TRUE) +
-  gganimate::labs(
-    subtitle = "Enrollment changes relative to SUNY and 2019 | Through {current_frame}"
+  gganimate::transition_states(
+  year,
+  transition_length = 0,
+  state_length = 1,
+  wrap = FALSE
+) +
+  ggplot2::labs(
+    subtitle = "Enrollment changes relative to SUNY and 2019 | Through {round(as.numeric(current_frame))}"
   )
 # Preview the animation
 gganimate::animate(
