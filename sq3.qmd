@@ -535,7 +535,7 @@ p_event2_anim <- ggplot(
     title = "CUNY Adult Enrollment Lagged Behind SUNY After 2022",
     subtitle = "CUNY–SUNY enrollment differences by age, relative to 2019 | Through {current_frame}",
     x = NULL,
-    y = "CUNY vs SUNY: enrollment\n(% difference since 2019)"
+    y = "CUNY–SUNY enrollment change\n(percentage points)"
   ) +
   theme_minimal(base_size = 12) +
   theme(
