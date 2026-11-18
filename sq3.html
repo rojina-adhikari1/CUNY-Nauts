@@ -427,10 +427,12 @@ Figure&nbsp;3: WRITE YOUR CAPTION HERE
 <span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>p_event2 <span class="ot">&lt;-</span> <span class="fu">event_plot</span>(PLOT_DATA2, <span class="st">"outcome"</span>, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">35</span>, <span class="dv">32</span>),</span>
 <span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>                       <span class="at">ylab =</span> <span class="st">"CUNY vs SUNY: enrollment</span><span class="sc">\n</span><span class="st">(% difference since 2019)"</span>) <span class="sc">+</span></span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"WRITE YOUR TITLE HERE"</span>)</span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>p_event2</span>
-<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"figures/sq3_event_adults_young.png"</span>, p_event2, <span class="at">width =</span> <span class="dv">10</span>, <span class="at">height =</span> <span class="fl">4.8</span>, <span class="at">dpi =</span> <span class="dv">200</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">title =</span> <span class="st">"CUNY Adult Enrollment Lagged Behind SUNY After 2022"</span>,</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"Enrollment changes by age group, relative to SUNY and the 2019 baseline"</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>p_event2</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"figures/sq3_event_adults_young.png"</span>, p_event2, <span class="at">width =</span> <span class="dv">10</span>, <span class="at">height =</span> <span class="fl">4.8</span>, <span class="at">dpi =</span> <span class="dv">200</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div id="fig-sq3-event-adults-young" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -524,23 +526,23 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
 </figcaption>
 <div aria-describedby="tbl-sq3-community-main-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="rvjszljxge" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#rvjszljxge table {
+<div id="fwdapyffcy" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#fwdapyffcy table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#rvjszljxge thead, #rvjszljxge tbody, #rvjszljxge tfoot, #rvjszljxge tr, #rvjszljxge td, #rvjszljxge th {
+#fwdapyffcy thead, #fwdapyffcy tbody, #fwdapyffcy tfoot, #fwdapyffcy tr, #fwdapyffcy td, #fwdapyffcy th {
   border-style: none;
 }
 
-#rvjszljxge p {
+#fwdapyffcy p {
   margin: 0;
   padding: 0;
 }
 
-#rvjszljxge .gt_table {
+#fwdapyffcy .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -566,12 +568,12 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-left-color: #D3D3D3;
 }
 
-#rvjszljxge .gt_caption {
+#fwdapyffcy .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#rvjszljxge .gt_title {
+#fwdapyffcy .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -583,7 +585,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-bottom-width: 0;
 }
 
-#rvjszljxge .gt_subtitle {
+#fwdapyffcy .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -595,7 +597,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-top-width: 0;
 }
 
-#rvjszljxge .gt_heading {
+#fwdapyffcy .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -607,13 +609,13 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#rvjszljxge .gt_bottom_border {
+#fwdapyffcy .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#rvjszljxge .gt_col_headings {
+#fwdapyffcy .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -628,7 +630,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#rvjszljxge .gt_col_heading {
+#fwdapyffcy .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -648,7 +650,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   overflow-x: hidden;
 }
 
-#rvjszljxge .gt_column_spanner_outer {
+#fwdapyffcy .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -660,15 +662,15 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   padding-right: 4px;
 }
 
-#rvjszljxge .gt_column_spanner_outer:first-child {
+#fwdapyffcy .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#rvjszljxge .gt_column_spanner_outer:last-child {
+#fwdapyffcy .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#rvjszljxge .gt_column_spanner {
+#fwdapyffcy .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -680,11 +682,11 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   width: 100%;
 }
 
-#rvjszljxge .gt_spanner_row {
+#fwdapyffcy .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#rvjszljxge .gt_group_heading {
+#fwdapyffcy .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -710,7 +712,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   text-align: left;
 }
 
-#rvjszljxge .gt_empty_group_heading {
+#fwdapyffcy .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -725,15 +727,15 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   vertical-align: middle;
 }
 
-#rvjszljxge .gt_from_md > :first-child {
+#fwdapyffcy .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#rvjszljxge .gt_from_md > :last-child {
+#fwdapyffcy .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#rvjszljxge .gt_row {
+#fwdapyffcy .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -752,7 +754,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   overflow-x: hidden;
 }
 
-#rvjszljxge .gt_stub {
+#fwdapyffcy .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -765,7 +767,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#rvjszljxge .gt_stub_row_group {
+#fwdapyffcy .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -779,15 +781,15 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   vertical-align: top;
 }
 
-#rvjszljxge .gt_row_group_first td {
+#fwdapyffcy .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#rvjszljxge .gt_row_group_first th {
+#fwdapyffcy .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#rvjszljxge .gt_summary_row {
+#fwdapyffcy .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -797,16 +799,16 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#rvjszljxge .gt_first_summary_row {
+#fwdapyffcy .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#rvjszljxge .gt_first_summary_row.thick {
+#fwdapyffcy .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#rvjszljxge .gt_last_summary_row {
+#fwdapyffcy .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -816,7 +818,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#rvjszljxge .gt_grand_summary_row {
+#fwdapyffcy .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -826,7 +828,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#rvjszljxge .gt_first_grand_summary_row {
+#fwdapyffcy .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -836,7 +838,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-top-color: #D3D3D3;
 }
 
-#rvjszljxge .gt_last_grand_summary_row_top {
+#fwdapyffcy .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -846,11 +848,11 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#rvjszljxge .gt_striped {
+#fwdapyffcy .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#rvjszljxge .gt_table_body {
+#fwdapyffcy .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -859,7 +861,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#rvjszljxge .gt_footnotes {
+#fwdapyffcy .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -873,7 +875,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#rvjszljxge .gt_footnote {
+#fwdapyffcy .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -882,7 +884,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#rvjszljxge .gt_sourcenotes {
+#fwdapyffcy .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -896,7 +898,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#rvjszljxge .gt_sourcenote {
+#fwdapyffcy .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -904,72 +906,72 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#rvjszljxge .gt_left {
+#fwdapyffcy .gt_left {
   text-align: left;
 }
 
-#rvjszljxge .gt_center {
+#fwdapyffcy .gt_center {
   text-align: center;
 }
 
-#rvjszljxge .gt_right {
+#fwdapyffcy .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#rvjszljxge .gt_font_normal {
+#fwdapyffcy .gt_font_normal {
   font-weight: normal;
 }
 
-#rvjszljxge .gt_font_bold {
+#fwdapyffcy .gt_font_bold {
   font-weight: bold;
 }
 
-#rvjszljxge .gt_font_italic {
+#fwdapyffcy .gt_font_italic {
   font-style: italic;
 }
 
-#rvjszljxge .gt_super {
+#fwdapyffcy .gt_super {
   font-size: 65%;
 }
 
-#rvjszljxge .gt_footnote_marks {
+#fwdapyffcy .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#rvjszljxge .gt_asterisk {
+#fwdapyffcy .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#rvjszljxge .gt_indent_1 {
+#fwdapyffcy .gt_indent_1 {
   text-indent: 5px;
 }
 
-#rvjszljxge .gt_indent_2 {
+#fwdapyffcy .gt_indent_2 {
   text-indent: 10px;
 }
 
-#rvjszljxge .gt_indent_3 {
+#fwdapyffcy .gt_indent_3 {
   text-indent: 15px;
 }
 
-#rvjszljxge .gt_indent_4 {
+#fwdapyffcy .gt_indent_4 {
   text-indent: 20px;
 }
 
-#rvjszljxge .gt_indent_5 {
+#fwdapyffcy .gt_indent_5 {
   text-indent: 25px;
 }
 
-#rvjszljxge .katex-display {
+#fwdapyffcy .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#rvjszljxge div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#fwdapyffcy div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 
@@ -1058,23 +1060,23 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
 </figcaption>
 <div aria-describedby="tbl-sq3-community-robust-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="eniostzgoz" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#eniostzgoz table {
+<div id="ztkgkxuwsv" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ztkgkxuwsv table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#eniostzgoz thead, #eniostzgoz tbody, #eniostzgoz tfoot, #eniostzgoz tr, #eniostzgoz td, #eniostzgoz th {
+#ztkgkxuwsv thead, #ztkgkxuwsv tbody, #ztkgkxuwsv tfoot, #ztkgkxuwsv tr, #ztkgkxuwsv td, #ztkgkxuwsv th {
   border-style: none;
 }
 
-#eniostzgoz p {
+#ztkgkxuwsv p {
   margin: 0;
   padding: 0;
 }
 
-#eniostzgoz .gt_table {
+#ztkgkxuwsv .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1100,12 +1102,12 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-left-color: #D3D3D3;
 }
 
-#eniostzgoz .gt_caption {
+#ztkgkxuwsv .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#eniostzgoz .gt_title {
+#ztkgkxuwsv .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1117,7 +1119,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-bottom-width: 0;
 }
 
-#eniostzgoz .gt_subtitle {
+#ztkgkxuwsv .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1129,7 +1131,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-top-width: 0;
 }
 
-#eniostzgoz .gt_heading {
+#ztkgkxuwsv .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1141,13 +1143,13 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#eniostzgoz .gt_bottom_border {
+#ztkgkxuwsv .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#eniostzgoz .gt_col_headings {
+#ztkgkxuwsv .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1162,7 +1164,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#eniostzgoz .gt_col_heading {
+#ztkgkxuwsv .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1182,7 +1184,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   overflow-x: hidden;
 }
 
-#eniostzgoz .gt_column_spanner_outer {
+#ztkgkxuwsv .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1194,15 +1196,15 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   padding-right: 4px;
 }
 
-#eniostzgoz .gt_column_spanner_outer:first-child {
+#ztkgkxuwsv .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#eniostzgoz .gt_column_spanner_outer:last-child {
+#ztkgkxuwsv .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#eniostzgoz .gt_column_spanner {
+#ztkgkxuwsv .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1214,11 +1216,11 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   width: 100%;
 }
 
-#eniostzgoz .gt_spanner_row {
+#ztkgkxuwsv .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#eniostzgoz .gt_group_heading {
+#ztkgkxuwsv .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1244,7 +1246,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   text-align: left;
 }
 
-#eniostzgoz .gt_empty_group_heading {
+#ztkgkxuwsv .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1259,15 +1261,15 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   vertical-align: middle;
 }
 
-#eniostzgoz .gt_from_md > :first-child {
+#ztkgkxuwsv .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#eniostzgoz .gt_from_md > :last-child {
+#ztkgkxuwsv .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#eniostzgoz .gt_row {
+#ztkgkxuwsv .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1286,7 +1288,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   overflow-x: hidden;
 }
 
-#eniostzgoz .gt_stub {
+#ztkgkxuwsv .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1299,7 +1301,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#eniostzgoz .gt_stub_row_group {
+#ztkgkxuwsv .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1313,15 +1315,15 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   vertical-align: top;
 }
 
-#eniostzgoz .gt_row_group_first td {
+#ztkgkxuwsv .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#eniostzgoz .gt_row_group_first th {
+#ztkgkxuwsv .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#eniostzgoz .gt_summary_row {
+#ztkgkxuwsv .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1331,16 +1333,16 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#eniostzgoz .gt_first_summary_row {
+#ztkgkxuwsv .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#eniostzgoz .gt_first_summary_row.thick {
+#ztkgkxuwsv .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#eniostzgoz .gt_last_summary_row {
+#ztkgkxuwsv .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1350,7 +1352,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#eniostzgoz .gt_grand_summary_row {
+#ztkgkxuwsv .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1360,7 +1362,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#eniostzgoz .gt_first_grand_summary_row {
+#ztkgkxuwsv .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1370,7 +1372,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-top-color: #D3D3D3;
 }
 
-#eniostzgoz .gt_last_grand_summary_row_top {
+#ztkgkxuwsv .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1380,11 +1382,11 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#eniostzgoz .gt_striped {
+#ztkgkxuwsv .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#eniostzgoz .gt_table_body {
+#ztkgkxuwsv .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1393,7 +1395,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#eniostzgoz .gt_footnotes {
+#ztkgkxuwsv .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1407,7 +1409,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#eniostzgoz .gt_footnote {
+#ztkgkxuwsv .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1416,7 +1418,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#eniostzgoz .gt_sourcenotes {
+#ztkgkxuwsv .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1430,7 +1432,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#eniostzgoz .gt_sourcenote {
+#ztkgkxuwsv .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1438,72 +1440,72 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#eniostzgoz .gt_left {
+#ztkgkxuwsv .gt_left {
   text-align: left;
 }
 
-#eniostzgoz .gt_center {
+#ztkgkxuwsv .gt_center {
   text-align: center;
 }
 
-#eniostzgoz .gt_right {
+#ztkgkxuwsv .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#eniostzgoz .gt_font_normal {
+#ztkgkxuwsv .gt_font_normal {
   font-weight: normal;
 }
 
-#eniostzgoz .gt_font_bold {
+#ztkgkxuwsv .gt_font_bold {
   font-weight: bold;
 }
 
-#eniostzgoz .gt_font_italic {
+#ztkgkxuwsv .gt_font_italic {
   font-style: italic;
 }
 
-#eniostzgoz .gt_super {
+#ztkgkxuwsv .gt_super {
   font-size: 65%;
 }
 
-#eniostzgoz .gt_footnote_marks {
+#ztkgkxuwsv .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#eniostzgoz .gt_asterisk {
+#ztkgkxuwsv .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#eniostzgoz .gt_indent_1 {
+#ztkgkxuwsv .gt_indent_1 {
   text-indent: 5px;
 }
 
-#eniostzgoz .gt_indent_2 {
+#ztkgkxuwsv .gt_indent_2 {
   text-indent: 10px;
 }
 
-#eniostzgoz .gt_indent_3 {
+#ztkgkxuwsv .gt_indent_3 {
   text-indent: 15px;
 }
 
-#eniostzgoz .gt_indent_4 {
+#ztkgkxuwsv .gt_indent_4 {
   text-indent: 20px;
 }
 
-#eniostzgoz .gt_indent_5 {
+#ztkgkxuwsv .gt_indent_5 {
   text-indent: 25px;
 }
 
-#eniostzgoz .katex-display {
+#ztkgkxuwsv .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#eniostzgoz div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#ztkgkxuwsv div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 
@@ -1592,23 +1594,23 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
 </figcaption>
 <div aria-describedby="tbl-sq3-fouryear-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="swkmkpwosn" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#swkmkpwosn table {
+<div id="oxwymzjxyi" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#oxwymzjxyi table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#swkmkpwosn thead, #swkmkpwosn tbody, #swkmkpwosn tfoot, #swkmkpwosn tr, #swkmkpwosn td, #swkmkpwosn th {
+#oxwymzjxyi thead, #oxwymzjxyi tbody, #oxwymzjxyi tfoot, #oxwymzjxyi tr, #oxwymzjxyi td, #oxwymzjxyi th {
   border-style: none;
 }
 
-#swkmkpwosn p {
+#oxwymzjxyi p {
   margin: 0;
   padding: 0;
 }
 
-#swkmkpwosn .gt_table {
+#oxwymzjxyi .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1634,12 +1636,12 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-left-color: #D3D3D3;
 }
 
-#swkmkpwosn .gt_caption {
+#oxwymzjxyi .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#swkmkpwosn .gt_title {
+#oxwymzjxyi .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1651,7 +1653,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-bottom-width: 0;
 }
 
-#swkmkpwosn .gt_subtitle {
+#oxwymzjxyi .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1663,7 +1665,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-top-width: 0;
 }
 
-#swkmkpwosn .gt_heading {
+#oxwymzjxyi .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1675,13 +1677,13 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#swkmkpwosn .gt_bottom_border {
+#oxwymzjxyi .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#swkmkpwosn .gt_col_headings {
+#oxwymzjxyi .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1696,7 +1698,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#swkmkpwosn .gt_col_heading {
+#oxwymzjxyi .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1716,7 +1718,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   overflow-x: hidden;
 }
 
-#swkmkpwosn .gt_column_spanner_outer {
+#oxwymzjxyi .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1728,15 +1730,15 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   padding-right: 4px;
 }
 
-#swkmkpwosn .gt_column_spanner_outer:first-child {
+#oxwymzjxyi .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#swkmkpwosn .gt_column_spanner_outer:last-child {
+#oxwymzjxyi .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#swkmkpwosn .gt_column_spanner {
+#oxwymzjxyi .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1748,11 +1750,11 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   width: 100%;
 }
 
-#swkmkpwosn .gt_spanner_row {
+#oxwymzjxyi .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#swkmkpwosn .gt_group_heading {
+#oxwymzjxyi .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1778,7 +1780,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   text-align: left;
 }
 
-#swkmkpwosn .gt_empty_group_heading {
+#oxwymzjxyi .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1793,15 +1795,15 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   vertical-align: middle;
 }
 
-#swkmkpwosn .gt_from_md > :first-child {
+#oxwymzjxyi .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#swkmkpwosn .gt_from_md > :last-child {
+#oxwymzjxyi .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#swkmkpwosn .gt_row {
+#oxwymzjxyi .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1820,7 +1822,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   overflow-x: hidden;
 }
 
-#swkmkpwosn .gt_stub {
+#oxwymzjxyi .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1833,7 +1835,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#swkmkpwosn .gt_stub_row_group {
+#oxwymzjxyi .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1847,15 +1849,15 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   vertical-align: top;
 }
 
-#swkmkpwosn .gt_row_group_first td {
+#oxwymzjxyi .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#swkmkpwosn .gt_row_group_first th {
+#oxwymzjxyi .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#swkmkpwosn .gt_summary_row {
+#oxwymzjxyi .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1865,16 +1867,16 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#swkmkpwosn .gt_first_summary_row {
+#oxwymzjxyi .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#swkmkpwosn .gt_first_summary_row.thick {
+#oxwymzjxyi .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#swkmkpwosn .gt_last_summary_row {
+#oxwymzjxyi .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1884,7 +1886,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#swkmkpwosn .gt_grand_summary_row {
+#oxwymzjxyi .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1894,7 +1896,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#swkmkpwosn .gt_first_grand_summary_row {
+#oxwymzjxyi .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1904,7 +1906,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-top-color: #D3D3D3;
 }
 
-#swkmkpwosn .gt_last_grand_summary_row_top {
+#oxwymzjxyi .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1914,11 +1916,11 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#swkmkpwosn .gt_striped {
+#oxwymzjxyi .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#swkmkpwosn .gt_table_body {
+#oxwymzjxyi .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1927,7 +1929,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#swkmkpwosn .gt_footnotes {
+#oxwymzjxyi .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1941,7 +1943,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#swkmkpwosn .gt_footnote {
+#oxwymzjxyi .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1950,7 +1952,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#swkmkpwosn .gt_sourcenotes {
+#oxwymzjxyi .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1964,7 +1966,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#swkmkpwosn .gt_sourcenote {
+#oxwymzjxyi .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1972,72 +1974,72 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#swkmkpwosn .gt_left {
+#oxwymzjxyi .gt_left {
   text-align: left;
 }
 
-#swkmkpwosn .gt_center {
+#oxwymzjxyi .gt_center {
   text-align: center;
 }
 
-#swkmkpwosn .gt_right {
+#oxwymzjxyi .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#swkmkpwosn .gt_font_normal {
+#oxwymzjxyi .gt_font_normal {
   font-weight: normal;
 }
 
-#swkmkpwosn .gt_font_bold {
+#oxwymzjxyi .gt_font_bold {
   font-weight: bold;
 }
 
-#swkmkpwosn .gt_font_italic {
+#oxwymzjxyi .gt_font_italic {
   font-style: italic;
 }
 
-#swkmkpwosn .gt_super {
+#oxwymzjxyi .gt_super {
   font-size: 65%;
 }
 
-#swkmkpwosn .gt_footnote_marks {
+#oxwymzjxyi .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#swkmkpwosn .gt_asterisk {
+#oxwymzjxyi .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#swkmkpwosn .gt_indent_1 {
+#oxwymzjxyi .gt_indent_1 {
   text-indent: 5px;
 }
 
-#swkmkpwosn .gt_indent_2 {
+#oxwymzjxyi .gt_indent_2 {
   text-indent: 10px;
 }
 
-#swkmkpwosn .gt_indent_3 {
+#oxwymzjxyi .gt_indent_3 {
   text-indent: 15px;
 }
 
-#swkmkpwosn .gt_indent_4 {
+#oxwymzjxyi .gt_indent_4 {
   text-indent: 20px;
 }
 
-#swkmkpwosn .gt_indent_5 {
+#oxwymzjxyi .gt_indent_5 {
   text-indent: 25px;
 }
 
-#swkmkpwosn .katex-display {
+#oxwymzjxyi .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#swkmkpwosn div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#oxwymzjxyi div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 

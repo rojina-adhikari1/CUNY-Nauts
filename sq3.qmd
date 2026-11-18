@@ -406,8 +406,10 @@ PLOT_DATA2 <- EVENT_FINAL |>
 
 p_event2 <- event_plot(PLOT_DATA2, "outcome", ylim = c(-35, 32),
                        ylab = "CUNY vs SUNY: enrollment\n(% difference since 2019)") +
-  labs(title = "WRITE YOUR TITLE HERE")
-
+  labs(
+  title = "CUNY Adult Enrollment Lagged Behind SUNY After 2022",
+  subtitle = "Enrollment changes by age group, relative to SUNY and the 2019 baseline"
+)
 p_event2
 ggsave("figures/sq3_event_adults_young.png", p_event2, width = 10, height = 4.8, dpi = 200)
 ```
