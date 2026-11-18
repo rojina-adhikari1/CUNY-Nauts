@@ -544,6 +544,7 @@ gganimate::animate(
   p_event2_anim,
   nframes = 40,
   fps = 5,
+  end_pause = 15,
   width = 1000,
   height = 500,
   renderer = gganimate::gifski_renderer()
