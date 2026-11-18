@@ -382,8 +382,10 @@ PLOT_DATA <- EVENT_FINAL |>
 
 p_event <- event_plot(PLOT_DATA, "sector", ylim = c(-40, 32),
                       ylab = "CUNY vs SUNY: adult-to-under-25 gap\n(% difference since 2019)") +
-  labs(title = "WRITE YOUR TITLE HERE")
-
+    labs(
+    title = "No Clear Change in CUNY's Adult Enrollment Gap After Reconnect",
+    subtitle = "Community colleges are the main comparison; four-year colleges are a side check"
+  )
 p_event
 ggsave("figures/sq3_event_adult_gap.png", p_event, width = 10, height = 4.8, dpi = 200)
 ```
