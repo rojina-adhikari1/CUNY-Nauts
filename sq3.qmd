@@ -330,7 +330,7 @@ EVENT_FINAL <- expand_grid(outcome     = c("adult_gap", "log_adults", "log_young
 # ===== SHARED STYLE FOR ALL EVENT-STUDY CHARTS ==========================
 if (!exists("SYS_COLORS")) SYS_COLORS <- c(CUNY = "#1d4e89", SUNY = "#d1495b")
 SYS_BLUE <- "#008F8C"  # Post-Reconnect
-PRE_COL  <- "#718096"  # Pre-Reconnect
+PRE_COL <- "#C46A45"  # Before Reconnect: burnt orange  
 REC_YEAR <- 2022               # first Reconnect year
 
 event_plot <- function(data, facet_col, ylim, ylab) {
@@ -358,7 +358,7 @@ event_plot <- function(data, facet_col, ylim, ylab) {
     geom_vline(xintercept = REC_YEAR - 0.5, linetype = "dashed", color = "grey35") +
     geom_text(data = lab, aes(label = txt), hjust = 0, vjust = 0, size = 3.2,
               color = SYS_BLUE, fontface = "bold", lineheight = 0.9) +
-    geom_line(color = "grey70", linewidth = 0.5) +
+    geom_line(color = "#17324D", linewidth = 0.7) +
     geom_linerange(aes(ymin = lo, ymax = hi, color = period),
                    linewidth = 1.2, alpha = 0.45) +
    # Solid points for all estimates; color indicates period
