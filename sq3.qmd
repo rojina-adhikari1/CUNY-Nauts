@@ -416,7 +416,7 @@ PLOT_DATA <- EVENT_FINAL |>
 p_event <- event_plot(PLOT_DATA, "sector", ylim = c(-40, 32),
                       ylab = "CUNY vs SUNY: adult-to-under-25 gap\n(% difference since 2019)") +
     labs(
-    title = "Adult Enrollment Gap Shows Different Patterns Across College Types",,
+    title = "Adult Enrollment Gap Shows Different Patterns Across College Types",
     subtitle = "Community colleges are the main comparison; four-year colleges are a side check"
   )
 p_event
@@ -457,7 +457,7 @@ ANIM_LABEL <- tibble::tibble(
     levels = levels(PLOT_DATA2$outcome)
   ),
   year = 2022,
-  estimate = -32,
+  estimate = 27,
   label = "CUNY Reconnect\n(Fall 2022)"
 )
 # Create a separate animated version of Figure 4
@@ -490,7 +490,7 @@ p_event2_anim <- ggplot(
   geom_line(
   data = ANIM_POINTS,
   aes(group = interaction(outcome, frame_year)),
-  color = "grey70",
+  color = "#17324D",
   linewidth = 0.8
   ) +
   geom_linerange(
@@ -531,39 +531,46 @@ p_event2_anim <- ggplot(
   facet_wrap(~ outcome) +
   scale_x_continuous(breaks = 2015:2024) +
   scale_y_continuous(
-    limits = c(-35, 32),
-    labels = scales::label_number(suffix = "%")
-  ) +
+  labels = scales::label_number(suffix = "%")
+) +
+coord_cartesian(ylim = c(-35, 32)) +
   labs(
-  title = "CUNY Adult Enrollment Lagged Behind SUNY After 2022",
-  subtitle = "CUNY–SUNY enrollment differences by age, relative to 2019 | Through {current_frame}",
+  title = "Adult Enrollment Recovery Differs Between CUNY and SUNY",
+    subtitle = "Community colleges: adults (25+) and under-25 enrollment relative to 2019 | Through {current_frame}",
   x = NULL,
   y = "CUNY–SUNY relative enrollment\ndifference (%)",
   caption = paste(
-    "Hollow circles: 2019 reference year (zero by construction).",
-    "Vertical bars: 95% confidence intervals.",
-    "Grey lines connect available yearly estimates.",
-    sep = "\n"
-  )
+  "Burnt orange: before Reconnect | Teal: after Reconnect.",
+  "Vertical bars: 95% confidence intervals; navy lines connect estimates.",
+  "Hollow circles: 2019 baseline. No estimates for 2016 or 2018.",
+  sep = "\n"
+    )
   ) +
   theme_minimal(base_size = 12) +
   theme(
     panel.grid.minor = element_blank(),
     panel.grid.major.x = element_blank(),
+    panel.spacing.x = unit(1.2, "lines"),
     strip.background = element_rect(fill = "grey95", color = NA),
     strip.text = element_text(
+    axis.text.x = element_text(size = 12),
+    axis.text.y = element_text(size = 12),
     face = "bold",
     hjust = 0,
-    size = 13,
+    size = 16,
     color = "#17324D",
     margin = margin(6, 6, 6, 6)
     ),
     plot.title.position = "plot",
     plot.title = element_text(
     face = "bold",
-    size = 27
-),
-plot.caption = element_text(
+    size = 24
+    ),
+    plot.subtitle = element_text(
+    size = 15,
+    color = "#475569"
+    ),
+  plot.caption = element_text(
   hjust = 0,
   size = 10,
   color = "#475569",
@@ -576,8 +583,10 @@ plot.margin = margin(15, 20, 25, 35)
   factor(frame_year, levels = 2015:2024),
   cumulative = FALSE
   )
-# Preview the animation
-gganimate::animate(
+# Generate and save the updated Figure 4 animation
+dir.create("figures", showWarnings = FALSE)
+
+fig4_gif <- gganimate::animate(
   p_event2_anim,
   nframes = 40,
   fps = 5,
@@ -585,6 +594,11 @@ gganimate::animate(
   width = 1000,
   height = 500,
   renderer = gganimate::gifski_renderer()
+)
+
+gganimate::anim_save(
+  "figures/sq3_figure4_final_corrected.gif",
+  animation = fig4_gif
 )
 ```
 
