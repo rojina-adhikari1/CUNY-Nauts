@@ -555,7 +555,11 @@ p_event2_anim <- ggplot(
     color = "#17324D",
     margin = margin(6, 6, 6, 6)
     ),
-    plot.title = element_text(face = "bold", size = 17),
+    plot.title.position = "plot",
+    plot.title = element_text(
+    face = "bold",
+    size = 32
+),
 plot.caption = element_text(
   hjust = 0,
   size = 10,
