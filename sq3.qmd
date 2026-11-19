@@ -558,7 +558,7 @@ p_event2_anim <- ggplot(
     plot.title.position = "plot",
     plot.title = element_text(
     face = "bold",
-    size = 32
+    size = 27
 ),
 plot.caption = element_text(
   hjust = 0,
