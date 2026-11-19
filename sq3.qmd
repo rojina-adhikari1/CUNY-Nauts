@@ -532,10 +532,16 @@ p_event2_anim <- ggplot(
     labels = scales::label_number(suffix = "%")
   ) +
   labs(
-    title = "CUNY Adult Enrollment Lagged Behind SUNY After 2022",
-    subtitle = "CUNY–SUNY enrollment differences by age, relative to 2019 | Through {current_frame}",
-    x = NULL,
-    y = "CUNY–SUNY relative enrollment\ndifference (%)"
+  title = "CUNY Adult Enrollment Lagged Behind SUNY After 2022",
+  subtitle = "CUNY–SUNY enrollment differences by age, relative to 2019 | Through {current_frame}",
+  x = NULL,
+  y = "CUNY–SUNY relative enrollment\ndifference (%)",
+  caption = paste(
+    "Hollow circles: 2019 reference year (zero by construction).",
+    "Vertical bars: 95% confidence intervals.",
+    "Grey lines connect available yearly estimates.",
+    sep = "\n"
+  )
   ) +
   theme_minimal(base_size = 12) +
   theme(
@@ -550,7 +556,14 @@ p_event2_anim <- ggplot(
     margin = margin(6, 6, 6, 6)
     ),
     plot.title = element_text(face = "bold", size = 17),
-    plot.margin = margin(15, 20, 15, 35)
+plot.caption = element_text(
+  hjust = 0,
+  size = 10,
+  color = "#475569",
+  margin = margin(t = 30)
+),
+plot.caption.position = "plot",
+plot.margin = margin(15, 20, 25, 35)
   ) +
   gganimate::transition_manual(
   factor(frame_year, levels = 2015:2024),
