@@ -346,8 +346,8 @@ event_plot <- function(data, facet_col, ylim, ylab) {
 
   # Reconnect label: drawn once, in the first panel only
   lvls <- levels(factor(d[[facet_col]]))
-  lab  <- tibble(year = REC_YEAR - 0.4, estimate = ylim[1] + 1,
-                 txt  = "CUNY Reconnect\n(Fall 2022)")
+  lab <- tibble(year = REC_YEAR - 0.4, estimate = ylim[2] - 4,
+              txt = "CUNY Reconnect\n(Fall 2022)")
   lab[[facet_col]] <- factor(lvls[1], levels = lvls)
 
   ggplot(d, aes(year, estimate)) +

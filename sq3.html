@@ -335,8 +335,8 @@ Figure&nbsp;2
 <span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Reconnect label: drawn once, in the first panel only</span></span>
 <span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>  lvls <span class="ot">&lt;-</span> <span class="fu">levels</span>(<span class="fu">factor</span>(d[[facet_col]]))</span>
-<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>  lab  <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">year =</span> REC_YEAR <span class="sc">-</span> <span class="fl">0.4</span>, <span class="at">estimate =</span> ylim[<span class="dv">1</span>] <span class="sc">+</span> <span class="dv">1</span>,</span>
-<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>                 <span class="at">txt  =</span> <span class="st">"CUNY Reconnect</span><span class="sc">\n</span><span class="st">(Fall 2022)"</span>)</span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>  lab <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">year =</span> REC_YEAR <span class="sc">-</span> <span class="fl">0.4</span>, <span class="at">estimate =</span> ylim[<span class="dv">2</span>] <span class="sc">-</span> <span class="dv">4</span>,</span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>              <span class="at">txt =</span> <span class="st">"CUNY Reconnect</span><span class="sc">\n</span><span class="st">(Fall 2022)"</span>)</span>
 <span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>  lab[[facet_col]] <span class="ot">&lt;-</span> <span class="fu">factor</span>(lvls[<span class="dv">1</span>], <span class="at">levels =</span> lvls)</span>
 <span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(d, <span class="fu">aes</span>(year, estimate)) <span class="sc">+</span></span>
@@ -400,7 +400,7 @@ Figure&nbsp;2
 <span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>p_event <span class="ot">&lt;-</span> <span class="fu">event_plot</span>(PLOT_DATA, <span class="st">"sector"</span>, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">40</span>, <span class="dv">32</span>),</span>
 <span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>                      <span class="at">ylab =</span> <span class="st">"CUNY vs SUNY: adult-to-under-25 gap</span><span class="sc">\n</span><span class="st">(% difference since 2019)"</span>) <span class="sc">+</span></span>
 <span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(</span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"No Clear Change in CUNY's Adult Enrollment Gap After Reconnect"</span>,</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Adult Enrollment Gap Shows Different Patterns Across College Types"</span>,,</span>
 <span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Community colleges are the main comparison; four-year colleges are a side check"</span></span>
 <span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>  )</span>
 <span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>p_event</span>
@@ -515,23 +515,23 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
 </figcaption>
 <div aria-describedby="tbl-sq3-community-main-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="xrxmlzektl" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#xrxmlzektl table {
+<div id="vufhazlumi" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#vufhazlumi table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#xrxmlzektl thead, #xrxmlzektl tbody, #xrxmlzektl tfoot, #xrxmlzektl tr, #xrxmlzektl td, #xrxmlzektl th {
+#vufhazlumi thead, #vufhazlumi tbody, #vufhazlumi tfoot, #vufhazlumi tr, #vufhazlumi td, #vufhazlumi th {
   border-style: none;
 }
 
-#xrxmlzektl p {
+#vufhazlumi p {
   margin: 0;
   padding: 0;
 }
 
-#xrxmlzektl .gt_table {
+#vufhazlumi .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -557,12 +557,12 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-left-color: #D3D3D3;
 }
 
-#xrxmlzektl .gt_caption {
+#vufhazlumi .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#xrxmlzektl .gt_title {
+#vufhazlumi .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -574,7 +574,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-bottom-width: 0;
 }
 
-#xrxmlzektl .gt_subtitle {
+#vufhazlumi .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -586,7 +586,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-top-width: 0;
 }
 
-#xrxmlzektl .gt_heading {
+#vufhazlumi .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -598,13 +598,13 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#xrxmlzektl .gt_bottom_border {
+#vufhazlumi .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#xrxmlzektl .gt_col_headings {
+#vufhazlumi .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -619,7 +619,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#xrxmlzektl .gt_col_heading {
+#vufhazlumi .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -639,7 +639,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   overflow-x: hidden;
 }
 
-#xrxmlzektl .gt_column_spanner_outer {
+#vufhazlumi .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -651,15 +651,15 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   padding-right: 4px;
 }
 
-#xrxmlzektl .gt_column_spanner_outer:first-child {
+#vufhazlumi .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#xrxmlzektl .gt_column_spanner_outer:last-child {
+#vufhazlumi .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#xrxmlzektl .gt_column_spanner {
+#vufhazlumi .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -671,11 +671,11 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   width: 100%;
 }
 
-#xrxmlzektl .gt_spanner_row {
+#vufhazlumi .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#xrxmlzektl .gt_group_heading {
+#vufhazlumi .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -701,7 +701,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   text-align: left;
 }
 
-#xrxmlzektl .gt_empty_group_heading {
+#vufhazlumi .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -716,15 +716,15 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   vertical-align: middle;
 }
 
-#xrxmlzektl .gt_from_md > :first-child {
+#vufhazlumi .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#xrxmlzektl .gt_from_md > :last-child {
+#vufhazlumi .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#xrxmlzektl .gt_row {
+#vufhazlumi .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -743,7 +743,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   overflow-x: hidden;
 }
 
-#xrxmlzektl .gt_stub {
+#vufhazlumi .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -756,7 +756,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#xrxmlzektl .gt_stub_row_group {
+#vufhazlumi .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -770,15 +770,15 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   vertical-align: top;
 }
 
-#xrxmlzektl .gt_row_group_first td {
+#vufhazlumi .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#xrxmlzektl .gt_row_group_first th {
+#vufhazlumi .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#xrxmlzektl .gt_summary_row {
+#vufhazlumi .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -788,16 +788,16 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#xrxmlzektl .gt_first_summary_row {
+#vufhazlumi .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#xrxmlzektl .gt_first_summary_row.thick {
+#vufhazlumi .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#xrxmlzektl .gt_last_summary_row {
+#vufhazlumi .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -807,7 +807,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#xrxmlzektl .gt_grand_summary_row {
+#vufhazlumi .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -817,7 +817,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#xrxmlzektl .gt_first_grand_summary_row {
+#vufhazlumi .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -827,7 +827,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-top-color: #D3D3D3;
 }
 
-#xrxmlzektl .gt_last_grand_summary_row_top {
+#vufhazlumi .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -837,11 +837,11 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#xrxmlzektl .gt_striped {
+#vufhazlumi .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#xrxmlzektl .gt_table_body {
+#vufhazlumi .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -850,7 +850,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#xrxmlzektl .gt_footnotes {
+#vufhazlumi .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -864,7 +864,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#xrxmlzektl .gt_footnote {
+#vufhazlumi .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -873,7 +873,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#xrxmlzektl .gt_sourcenotes {
+#vufhazlumi .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -887,7 +887,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#xrxmlzektl .gt_sourcenote {
+#vufhazlumi .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -895,72 +895,72 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#xrxmlzektl .gt_left {
+#vufhazlumi .gt_left {
   text-align: left;
 }
 
-#xrxmlzektl .gt_center {
+#vufhazlumi .gt_center {
   text-align: center;
 }
 
-#xrxmlzektl .gt_right {
+#vufhazlumi .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#xrxmlzektl .gt_font_normal {
+#vufhazlumi .gt_font_normal {
   font-weight: normal;
 }
 
-#xrxmlzektl .gt_font_bold {
+#vufhazlumi .gt_font_bold {
   font-weight: bold;
 }
 
-#xrxmlzektl .gt_font_italic {
+#vufhazlumi .gt_font_italic {
   font-style: italic;
 }
 
-#xrxmlzektl .gt_super {
+#vufhazlumi .gt_super {
   font-size: 65%;
 }
 
-#xrxmlzektl .gt_footnote_marks {
+#vufhazlumi .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#xrxmlzektl .gt_asterisk {
+#vufhazlumi .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#xrxmlzektl .gt_indent_1 {
+#vufhazlumi .gt_indent_1 {
   text-indent: 5px;
 }
 
-#xrxmlzektl .gt_indent_2 {
+#vufhazlumi .gt_indent_2 {
   text-indent: 10px;
 }
 
-#xrxmlzektl .gt_indent_3 {
+#vufhazlumi .gt_indent_3 {
   text-indent: 15px;
 }
 
-#xrxmlzektl .gt_indent_4 {
+#vufhazlumi .gt_indent_4 {
   text-indent: 20px;
 }
 
-#xrxmlzektl .gt_indent_5 {
+#vufhazlumi .gt_indent_5 {
   text-indent: 25px;
 }
 
-#xrxmlzektl .katex-display {
+#vufhazlumi .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#xrxmlzektl div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#vufhazlumi div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 
@@ -1049,23 +1049,23 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
 </figcaption>
 <div aria-describedby="tbl-sq3-community-robust-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="ycyjfmhjrb" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#ycyjfmhjrb table {
+<div id="gbutfdjmto" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#gbutfdjmto table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#ycyjfmhjrb thead, #ycyjfmhjrb tbody, #ycyjfmhjrb tfoot, #ycyjfmhjrb tr, #ycyjfmhjrb td, #ycyjfmhjrb th {
+#gbutfdjmto thead, #gbutfdjmto tbody, #gbutfdjmto tfoot, #gbutfdjmto tr, #gbutfdjmto td, #gbutfdjmto th {
   border-style: none;
 }
 
-#ycyjfmhjrb p {
+#gbutfdjmto p {
   margin: 0;
   padding: 0;
 }
 
-#ycyjfmhjrb .gt_table {
+#gbutfdjmto .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1091,12 +1091,12 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-left-color: #D3D3D3;
 }
 
-#ycyjfmhjrb .gt_caption {
+#gbutfdjmto .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#ycyjfmhjrb .gt_title {
+#gbutfdjmto .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1108,7 +1108,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-bottom-width: 0;
 }
 
-#ycyjfmhjrb .gt_subtitle {
+#gbutfdjmto .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1120,7 +1120,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-top-width: 0;
 }
 
-#ycyjfmhjrb .gt_heading {
+#gbutfdjmto .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1132,13 +1132,13 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#ycyjfmhjrb .gt_bottom_border {
+#gbutfdjmto .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#ycyjfmhjrb .gt_col_headings {
+#gbutfdjmto .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1153,7 +1153,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#ycyjfmhjrb .gt_col_heading {
+#gbutfdjmto .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1173,7 +1173,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   overflow-x: hidden;
 }
 
-#ycyjfmhjrb .gt_column_spanner_outer {
+#gbutfdjmto .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1185,15 +1185,15 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   padding-right: 4px;
 }
 
-#ycyjfmhjrb .gt_column_spanner_outer:first-child {
+#gbutfdjmto .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#ycyjfmhjrb .gt_column_spanner_outer:last-child {
+#gbutfdjmto .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#ycyjfmhjrb .gt_column_spanner {
+#gbutfdjmto .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1205,11 +1205,11 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   width: 100%;
 }
 
-#ycyjfmhjrb .gt_spanner_row {
+#gbutfdjmto .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#ycyjfmhjrb .gt_group_heading {
+#gbutfdjmto .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1235,7 +1235,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   text-align: left;
 }
 
-#ycyjfmhjrb .gt_empty_group_heading {
+#gbutfdjmto .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1250,15 +1250,15 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   vertical-align: middle;
 }
 
-#ycyjfmhjrb .gt_from_md > :first-child {
+#gbutfdjmto .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#ycyjfmhjrb .gt_from_md > :last-child {
+#gbutfdjmto .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#ycyjfmhjrb .gt_row {
+#gbutfdjmto .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1277,7 +1277,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   overflow-x: hidden;
 }
 
-#ycyjfmhjrb .gt_stub {
+#gbutfdjmto .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1290,7 +1290,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#ycyjfmhjrb .gt_stub_row_group {
+#gbutfdjmto .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1304,15 +1304,15 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   vertical-align: top;
 }
 
-#ycyjfmhjrb .gt_row_group_first td {
+#gbutfdjmto .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#ycyjfmhjrb .gt_row_group_first th {
+#gbutfdjmto .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#ycyjfmhjrb .gt_summary_row {
+#gbutfdjmto .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1322,16 +1322,16 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#ycyjfmhjrb .gt_first_summary_row {
+#gbutfdjmto .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#ycyjfmhjrb .gt_first_summary_row.thick {
+#gbutfdjmto .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#ycyjfmhjrb .gt_last_summary_row {
+#gbutfdjmto .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1341,7 +1341,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#ycyjfmhjrb .gt_grand_summary_row {
+#gbutfdjmto .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1351,7 +1351,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#ycyjfmhjrb .gt_first_grand_summary_row {
+#gbutfdjmto .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1361,7 +1361,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-top-color: #D3D3D3;
 }
 
-#ycyjfmhjrb .gt_last_grand_summary_row_top {
+#gbutfdjmto .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1371,11 +1371,11 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#ycyjfmhjrb .gt_striped {
+#gbutfdjmto .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#ycyjfmhjrb .gt_table_body {
+#gbutfdjmto .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1384,7 +1384,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#ycyjfmhjrb .gt_footnotes {
+#gbutfdjmto .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1398,7 +1398,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#ycyjfmhjrb .gt_footnote {
+#gbutfdjmto .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1407,7 +1407,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#ycyjfmhjrb .gt_sourcenotes {
+#gbutfdjmto .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1421,7 +1421,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#ycyjfmhjrb .gt_sourcenote {
+#gbutfdjmto .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1429,72 +1429,72 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#ycyjfmhjrb .gt_left {
+#gbutfdjmto .gt_left {
   text-align: left;
 }
 
-#ycyjfmhjrb .gt_center {
+#gbutfdjmto .gt_center {
   text-align: center;
 }
 
-#ycyjfmhjrb .gt_right {
+#gbutfdjmto .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#ycyjfmhjrb .gt_font_normal {
+#gbutfdjmto .gt_font_normal {
   font-weight: normal;
 }
 
-#ycyjfmhjrb .gt_font_bold {
+#gbutfdjmto .gt_font_bold {
   font-weight: bold;
 }
 
-#ycyjfmhjrb .gt_font_italic {
+#gbutfdjmto .gt_font_italic {
   font-style: italic;
 }
 
-#ycyjfmhjrb .gt_super {
+#gbutfdjmto .gt_super {
   font-size: 65%;
 }
 
-#ycyjfmhjrb .gt_footnote_marks {
+#gbutfdjmto .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#ycyjfmhjrb .gt_asterisk {
+#gbutfdjmto .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#ycyjfmhjrb .gt_indent_1 {
+#gbutfdjmto .gt_indent_1 {
   text-indent: 5px;
 }
 
-#ycyjfmhjrb .gt_indent_2 {
+#gbutfdjmto .gt_indent_2 {
   text-indent: 10px;
 }
 
-#ycyjfmhjrb .gt_indent_3 {
+#gbutfdjmto .gt_indent_3 {
   text-indent: 15px;
 }
 
-#ycyjfmhjrb .gt_indent_4 {
+#gbutfdjmto .gt_indent_4 {
   text-indent: 20px;
 }
 
-#ycyjfmhjrb .gt_indent_5 {
+#gbutfdjmto .gt_indent_5 {
   text-indent: 25px;
 }
 
-#ycyjfmhjrb .katex-display {
+#gbutfdjmto .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#ycyjfmhjrb div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#gbutfdjmto div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 
@@ -1583,23 +1583,23 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
 </figcaption>
 <div aria-describedby="tbl-sq3-fouryear-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="xwnagalmtj" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#xwnagalmtj table {
+<div id="yqvtemjurf" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#yqvtemjurf table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#xwnagalmtj thead, #xwnagalmtj tbody, #xwnagalmtj tfoot, #xwnagalmtj tr, #xwnagalmtj td, #xwnagalmtj th {
+#yqvtemjurf thead, #yqvtemjurf tbody, #yqvtemjurf tfoot, #yqvtemjurf tr, #yqvtemjurf td, #yqvtemjurf th {
   border-style: none;
 }
 
-#xwnagalmtj p {
+#yqvtemjurf p {
   margin: 0;
   padding: 0;
 }
 
-#xwnagalmtj .gt_table {
+#yqvtemjurf .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1625,12 +1625,12 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-left-color: #D3D3D3;
 }
 
-#xwnagalmtj .gt_caption {
+#yqvtemjurf .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#xwnagalmtj .gt_title {
+#yqvtemjurf .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1642,7 +1642,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-bottom-width: 0;
 }
 
-#xwnagalmtj .gt_subtitle {
+#yqvtemjurf .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1654,7 +1654,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-top-width: 0;
 }
 
-#xwnagalmtj .gt_heading {
+#yqvtemjurf .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1666,13 +1666,13 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#xwnagalmtj .gt_bottom_border {
+#yqvtemjurf .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#xwnagalmtj .gt_col_headings {
+#yqvtemjurf .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1687,7 +1687,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#xwnagalmtj .gt_col_heading {
+#yqvtemjurf .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1707,7 +1707,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   overflow-x: hidden;
 }
 
-#xwnagalmtj .gt_column_spanner_outer {
+#yqvtemjurf .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1719,15 +1719,15 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   padding-right: 4px;
 }
 
-#xwnagalmtj .gt_column_spanner_outer:first-child {
+#yqvtemjurf .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#xwnagalmtj .gt_column_spanner_outer:last-child {
+#yqvtemjurf .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#xwnagalmtj .gt_column_spanner {
+#yqvtemjurf .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1739,11 +1739,11 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   width: 100%;
 }
 
-#xwnagalmtj .gt_spanner_row {
+#yqvtemjurf .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#xwnagalmtj .gt_group_heading {
+#yqvtemjurf .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1769,7 +1769,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   text-align: left;
 }
 
-#xwnagalmtj .gt_empty_group_heading {
+#yqvtemjurf .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1784,15 +1784,15 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   vertical-align: middle;
 }
 
-#xwnagalmtj .gt_from_md > :first-child {
+#yqvtemjurf .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#xwnagalmtj .gt_from_md > :last-child {
+#yqvtemjurf .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#xwnagalmtj .gt_row {
+#yqvtemjurf .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1811,7 +1811,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   overflow-x: hidden;
 }
 
-#xwnagalmtj .gt_stub {
+#yqvtemjurf .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1824,7 +1824,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#xwnagalmtj .gt_stub_row_group {
+#yqvtemjurf .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1838,15 +1838,15 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   vertical-align: top;
 }
 
-#xwnagalmtj .gt_row_group_first td {
+#yqvtemjurf .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#xwnagalmtj .gt_row_group_first th {
+#yqvtemjurf .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#xwnagalmtj .gt_summary_row {
+#yqvtemjurf .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1856,16 +1856,16 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#xwnagalmtj .gt_first_summary_row {
+#yqvtemjurf .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#xwnagalmtj .gt_first_summary_row.thick {
+#yqvtemjurf .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#xwnagalmtj .gt_last_summary_row {
+#yqvtemjurf .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1875,7 +1875,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#xwnagalmtj .gt_grand_summary_row {
+#yqvtemjurf .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1885,7 +1885,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#xwnagalmtj .gt_first_grand_summary_row {
+#yqvtemjurf .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1895,7 +1895,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-top-color: #D3D3D3;
 }
 
-#xwnagalmtj .gt_last_grand_summary_row_top {
+#yqvtemjurf .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1905,11 +1905,11 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#xwnagalmtj .gt_striped {
+#yqvtemjurf .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#xwnagalmtj .gt_table_body {
+#yqvtemjurf .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1918,7 +1918,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#xwnagalmtj .gt_footnotes {
+#yqvtemjurf .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1932,7 +1932,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#xwnagalmtj .gt_footnote {
+#yqvtemjurf .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1941,7 +1941,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#xwnagalmtj .gt_sourcenotes {
+#yqvtemjurf .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1955,7 +1955,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#xwnagalmtj .gt_sourcenote {
+#yqvtemjurf .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1963,72 +1963,72 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#xwnagalmtj .gt_left {
+#yqvtemjurf .gt_left {
   text-align: left;
 }
 
-#xwnagalmtj .gt_center {
+#yqvtemjurf .gt_center {
   text-align: center;
 }
 
-#xwnagalmtj .gt_right {
+#yqvtemjurf .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#xwnagalmtj .gt_font_normal {
+#yqvtemjurf .gt_font_normal {
   font-weight: normal;
 }
 
-#xwnagalmtj .gt_font_bold {
+#yqvtemjurf .gt_font_bold {
   font-weight: bold;
 }
 
-#xwnagalmtj .gt_font_italic {
+#yqvtemjurf .gt_font_italic {
   font-style: italic;
 }
 
-#xwnagalmtj .gt_super {
+#yqvtemjurf .gt_super {
   font-size: 65%;
 }
 
-#xwnagalmtj .gt_footnote_marks {
+#yqvtemjurf .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#xwnagalmtj .gt_asterisk {
+#yqvtemjurf .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#xwnagalmtj .gt_indent_1 {
+#yqvtemjurf .gt_indent_1 {
   text-indent: 5px;
 }
 
-#xwnagalmtj .gt_indent_2 {
+#yqvtemjurf .gt_indent_2 {
   text-indent: 10px;
 }
 
-#xwnagalmtj .gt_indent_3 {
+#yqvtemjurf .gt_indent_3 {
   text-indent: 15px;
 }
 
-#xwnagalmtj .gt_indent_4 {
+#yqvtemjurf .gt_indent_4 {
   text-indent: 20px;
 }
 
-#xwnagalmtj .gt_indent_5 {
+#yqvtemjurf .gt_indent_5 {
   text-indent: 25px;
 }
 
-#xwnagalmtj .katex-display {
+#yqvtemjurf .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#xwnagalmtj div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#yqvtemjurf div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 
