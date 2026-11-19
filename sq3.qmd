@@ -405,7 +405,7 @@ event_plot <- function(data, facet_col, ylim, ylab) {
 #| fig-width: 12
 #| fig-height: 6
 #| out-width: "100%"
-#| fig-cap: "Adult enrollment gap between CUNY and SUNY, with 95% confidence intervals."
+#| fig-cap: "CUNY–SUNY differences in the adult (25+) vs. under 25 enrollment gap since 2019. Lines show 95% confidence intervals; hollow circles mark the baseline. No estimates for 2016 or 2018."
 
 PLOT_DATA <- EVENT_FINAL |>
   filter(outcome == "adult_gap", baseline == 2019) |>
