@@ -302,8 +302,8 @@ event_table3 <- function(model, outcome, sector_name, base) {
          estimate = ct[, "Estimate"],
          se       = ct[, "Std. Error"]) |>
     bind_rows(tibble(year = base, estimate = 0, se = 0)) |>
-    mutate(lo = estimate - 1.96 * se,
-           hi = estimate + 1.96 * se,
+    mutate(lo = estimate - qt(0.975, df = fixest::degrees_freedom(model, "t")) * se,
+          hi = estimate + qt(0.975, df = fixest::degrees_freedom(model, "t")) * se,
            across(c(estimate, lo, hi), ~ (exp(.x) - 1) * 100),
            outcome = outcome, sector = sector_name, baseline = base) |>
     arrange(year)
@@ -379,7 +379,7 @@ event_plot <- function(data, facet_col, ylim, ylab) {
     scale_fill_identity() +
     facet_wrap(as.formula(paste("~", facet_col))) +
     scale_x_continuous(breaks = 2015:2024, expand = expansion(add = 0.5)) +
-    scale_y_continuous(labels = scales::label_number(suffix = "%"), limits = ylim) +
+    scale_y_continuous(labels = scales::label_number(suffix = "%")) + coord_cartesian(ylim = ylim) +
     labs(x = NULL, y = ylab) +
     theme_minimal(base_size = 12) +
     theme(panel.grid.minor    = element_blank(),
@@ -416,7 +416,7 @@ PLOT_DATA <- EVENT_FINAL |>
 p_event <- event_plot(PLOT_DATA, "sector", ylim = c(-40, 32),
                       ylab = "CUNY vs SUNY: adult-to-under-25 gap\n(% difference since 2019)") +
     labs(
-    title = "No Clear Change in CUNY's Adult Enrollment Gap After Reconnect",
+    title = "Adult Enrollment Gap Shows Different Patterns Across College Types",,
     subtitle = "Community colleges are the main comparison; four-year colleges are a side check"
   )
 p_event

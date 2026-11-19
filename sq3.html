@@ -293,8 +293,8 @@ Figure&nbsp;2
 <span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a>         <span class="at">estimate =</span> ct[, <span class="st">"Estimate"</span>],</span>
 <span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a>         <span class="at">se       =</span> ct[, <span class="st">"Std. Error"</span>]) <span class="sc">|&gt;</span></span>
 <span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a>    <span class="fu">bind_rows</span>(<span class="fu">tibble</span>(<span class="at">year =</span> base, <span class="at">estimate =</span> <span class="dv">0</span>, <span class="at">se =</span> <span class="dv">0</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">lo =</span> estimate <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> se,</span>
-<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a>           <span class="at">hi =</span> estimate <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> se,</span>
+<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">lo =</span> estimate <span class="sc">-</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> fixest<span class="sc">::</span><span class="fu">degrees_freedom</span>(model, <span class="st">"t"</span>)) <span class="sc">*</span> se,</span>
+<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a>          <span class="at">hi =</span> estimate <span class="sc">+</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> fixest<span class="sc">::</span><span class="fu">degrees_freedom</span>(model, <span class="st">"t"</span>)) <span class="sc">*</span> se,</span>
 <span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a>           <span class="fu">across</span>(<span class="fu">c</span>(estimate, lo, hi), <span class="sc">~</span> (<span class="fu">exp</span>(.x) <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> <span class="dv">100</span>),</span>
 <span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a>           <span class="at">outcome =</span> outcome, <span class="at">sector =</span> sector_name, <span class="at">baseline =</span> base) <span class="sc">|&gt;</span></span>
 <span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a>    <span class="fu">arrange</span>(year)</span>
@@ -368,7 +368,7 @@ Figure&nbsp;2
 <span id="cb6-50"><a href="#cb6-50" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_fill_identity</span>() <span class="sc">+</span></span>
 <span id="cb6-51"><a href="#cb6-51" aria-hidden="true" tabindex="-1"></a>    <span class="fu">facet_wrap</span>(<span class="fu">as.formula</span>(<span class="fu">paste</span>(<span class="st">"~"</span>, facet_col))) <span class="sc">+</span></span>
 <span id="cb6-52"><a href="#cb6-52" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="dv">2015</span><span class="sc">:</span><span class="dv">2024</span>, <span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">add =</span> <span class="fl">0.5</span>)) <span class="sc">+</span></span>
-<span id="cb6-53"><a href="#cb6-53" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">suffix =</span> <span class="st">"%"</span>), <span class="at">limits =</span> ylim) <span class="sc">+</span></span>
+<span id="cb6-53"><a href="#cb6-53" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">suffix =</span> <span class="st">"%"</span>)) <span class="sc">+</span> <span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> ylim) <span class="sc">+</span></span>
 <span id="cb6-54"><a href="#cb6-54" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> ylab) <span class="sc">+</span></span>
 <span id="cb6-55"><a href="#cb6-55" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">12</span>) <span class="sc">+</span></span>
 <span id="cb6-56"><a href="#cb6-56" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">panel.grid.minor    =</span> <span class="fu">element_blank</span>(),</span>
@@ -515,23 +515,23 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
 </figcaption>
 <div aria-describedby="tbl-sq3-community-main-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="thqsawqkgw" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#thqsawqkgw table {
+<div id="xrxmlzektl" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#xrxmlzektl table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#thqsawqkgw thead, #thqsawqkgw tbody, #thqsawqkgw tfoot, #thqsawqkgw tr, #thqsawqkgw td, #thqsawqkgw th {
+#xrxmlzektl thead, #xrxmlzektl tbody, #xrxmlzektl tfoot, #xrxmlzektl tr, #xrxmlzektl td, #xrxmlzektl th {
   border-style: none;
 }
 
-#thqsawqkgw p {
+#xrxmlzektl p {
   margin: 0;
   padding: 0;
 }
 
-#thqsawqkgw .gt_table {
+#xrxmlzektl .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -557,12 +557,12 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-left-color: #D3D3D3;
 }
 
-#thqsawqkgw .gt_caption {
+#xrxmlzektl .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#thqsawqkgw .gt_title {
+#xrxmlzektl .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -574,7 +574,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-bottom-width: 0;
 }
 
-#thqsawqkgw .gt_subtitle {
+#xrxmlzektl .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -586,7 +586,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-top-width: 0;
 }
 
-#thqsawqkgw .gt_heading {
+#xrxmlzektl .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -598,13 +598,13 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#thqsawqkgw .gt_bottom_border {
+#xrxmlzektl .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#thqsawqkgw .gt_col_headings {
+#xrxmlzektl .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -619,7 +619,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#thqsawqkgw .gt_col_heading {
+#xrxmlzektl .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -639,7 +639,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   overflow-x: hidden;
 }
 
-#thqsawqkgw .gt_column_spanner_outer {
+#xrxmlzektl .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -651,15 +651,15 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   padding-right: 4px;
 }
 
-#thqsawqkgw .gt_column_spanner_outer:first-child {
+#xrxmlzektl .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#thqsawqkgw .gt_column_spanner_outer:last-child {
+#xrxmlzektl .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#thqsawqkgw .gt_column_spanner {
+#xrxmlzektl .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -671,11 +671,11 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   width: 100%;
 }
 
-#thqsawqkgw .gt_spanner_row {
+#xrxmlzektl .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#thqsawqkgw .gt_group_heading {
+#xrxmlzektl .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -701,7 +701,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   text-align: left;
 }
 
-#thqsawqkgw .gt_empty_group_heading {
+#xrxmlzektl .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -716,15 +716,15 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   vertical-align: middle;
 }
 
-#thqsawqkgw .gt_from_md > :first-child {
+#xrxmlzektl .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#thqsawqkgw .gt_from_md > :last-child {
+#xrxmlzektl .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#thqsawqkgw .gt_row {
+#xrxmlzektl .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -743,7 +743,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   overflow-x: hidden;
 }
 
-#thqsawqkgw .gt_stub {
+#xrxmlzektl .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -756,7 +756,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#thqsawqkgw .gt_stub_row_group {
+#xrxmlzektl .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -770,15 +770,15 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   vertical-align: top;
 }
 
-#thqsawqkgw .gt_row_group_first td {
+#xrxmlzektl .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#thqsawqkgw .gt_row_group_first th {
+#xrxmlzektl .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#thqsawqkgw .gt_summary_row {
+#xrxmlzektl .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -788,16 +788,16 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#thqsawqkgw .gt_first_summary_row {
+#xrxmlzektl .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#thqsawqkgw .gt_first_summary_row.thick {
+#xrxmlzektl .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#thqsawqkgw .gt_last_summary_row {
+#xrxmlzektl .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -807,7 +807,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#thqsawqkgw .gt_grand_summary_row {
+#xrxmlzektl .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -817,7 +817,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#thqsawqkgw .gt_first_grand_summary_row {
+#xrxmlzektl .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -827,7 +827,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-top-color: #D3D3D3;
 }
 
-#thqsawqkgw .gt_last_grand_summary_row_top {
+#xrxmlzektl .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -837,11 +837,11 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#thqsawqkgw .gt_striped {
+#xrxmlzektl .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#thqsawqkgw .gt_table_body {
+#xrxmlzektl .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -850,7 +850,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#thqsawqkgw .gt_footnotes {
+#xrxmlzektl .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -864,7 +864,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#thqsawqkgw .gt_footnote {
+#xrxmlzektl .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -873,7 +873,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#thqsawqkgw .gt_sourcenotes {
+#xrxmlzektl .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -887,7 +887,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#thqsawqkgw .gt_sourcenote {
+#xrxmlzektl .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -895,72 +895,72 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#thqsawqkgw .gt_left {
+#xrxmlzektl .gt_left {
   text-align: left;
 }
 
-#thqsawqkgw .gt_center {
+#xrxmlzektl .gt_center {
   text-align: center;
 }
 
-#thqsawqkgw .gt_right {
+#xrxmlzektl .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#thqsawqkgw .gt_font_normal {
+#xrxmlzektl .gt_font_normal {
   font-weight: normal;
 }
 
-#thqsawqkgw .gt_font_bold {
+#xrxmlzektl .gt_font_bold {
   font-weight: bold;
 }
 
-#thqsawqkgw .gt_font_italic {
+#xrxmlzektl .gt_font_italic {
   font-style: italic;
 }
 
-#thqsawqkgw .gt_super {
+#xrxmlzektl .gt_super {
   font-size: 65%;
 }
 
-#thqsawqkgw .gt_footnote_marks {
+#xrxmlzektl .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#thqsawqkgw .gt_asterisk {
+#xrxmlzektl .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#thqsawqkgw .gt_indent_1 {
+#xrxmlzektl .gt_indent_1 {
   text-indent: 5px;
 }
 
-#thqsawqkgw .gt_indent_2 {
+#xrxmlzektl .gt_indent_2 {
   text-indent: 10px;
 }
 
-#thqsawqkgw .gt_indent_3 {
+#xrxmlzektl .gt_indent_3 {
   text-indent: 15px;
 }
 
-#thqsawqkgw .gt_indent_4 {
+#xrxmlzektl .gt_indent_4 {
   text-indent: 20px;
 }
 
-#thqsawqkgw .gt_indent_5 {
+#xrxmlzektl .gt_indent_5 {
   text-indent: 25px;
 }
 
-#thqsawqkgw .katex-display {
+#xrxmlzektl .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#thqsawqkgw div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#xrxmlzektl div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 
@@ -981,15 +981,15 @@ table.gt_table tbody tr > * {
 <tbody class="gt_table_body">
 <tr class="odd">
 <td class="gt_row gt_right" headers="year" style="background-color: #FFFFFF">2015</td>
-<td class="gt_row gt_center" headers="Adults" style="background-color: #FFFFFF; font-weight: bold">-20.2 [-27.8, -11.9]</td>
-<td class="gt_row gt_center" headers="Under25" style="background-color: #FFFFFF">-0.9 [-6.0, 4.5]</td>
-<td class="gt_row gt_center" headers="AdultGap" style="background-color: #FFFFFF; font-weight: bold">-19.5 [-28.5, -9.4]</td>
+<td class="gt_row gt_center" headers="Adults" style="background-color: #FFFFFF; font-weight: bold">-20.2 [-28.0, -11.6]</td>
+<td class="gt_row gt_center" headers="Under25" style="background-color: #FFFFFF">-0.9 [-6.1, 4.7]</td>
+<td class="gt_row gt_center" headers="AdultGap" style="background-color: #FFFFFF; font-weight: bold">-19.5 [-28.8, -9.0]</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_right" headers="year" style="background-color: #FFFFFF">2017</td>
-<td class="gt_row gt_center" headers="Adults" style="background-color: #FFFFFF; font-weight: bold">-6.8 [-12.6, -0.7]</td>
-<td class="gt_row gt_center" headers="Under25" style="background-color: #FFFFFF">-3.4 [-8.9, 2.6]</td>
-<td class="gt_row gt_center" headers="AdultGap" style="background-color: #FFFFFF">-3.6 [-12.2, 5.8]</td>
+<td class="gt_row gt_center" headers="Adults" style="background-color: #FFFFFF; font-weight: bold">-6.8 [-12.8, -0.5]</td>
+<td class="gt_row gt_center" headers="Under25" style="background-color: #FFFFFF">-3.4 [-9.1, 2.8]</td>
+<td class="gt_row gt_center" headers="AdultGap" style="background-color: #FFFFFF">-3.6 [-12.5, 6.2]</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_right" headers="year" style="background-color: #FFFFFF; color: #7F7F7F; font-style: italic">2019</td>
@@ -999,33 +999,33 @@ table.gt_table tbody tr > * {
 </tr>
 <tr class="even">
 <td class="gt_row gt_right" headers="year" style="background-color: #FFFFFF">2020</td>
-<td class="gt_row gt_center" headers="Adults" style="background-color: #FFFFFF">0.7 [-4.3, 6.0]</td>
-<td class="gt_row gt_center" headers="Under25" style="background-color: #FFFFFF">-3.8 [-12.9, 6.3]</td>
-<td class="gt_row gt_center" headers="AdultGap" style="background-color: #FFFFFF">4.7 [-5.8, 16.5]</td>
+<td class="gt_row gt_center" headers="Adults" style="background-color: #FFFFFF">0.7 [-4.4, 6.2]</td>
+<td class="gt_row gt_center" headers="Under25" style="background-color: #FFFFFF">-3.8 [-13.3, 6.7]</td>
+<td class="gt_row gt_center" headers="AdultGap" style="background-color: #FFFFFF">4.7 [-6.2, 16.9]</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_right" headers="year" style="background-color: #FFFFFF">2021</td>
-<td class="gt_row gt_center" headers="Adults" style="background-color: #FFFFFF">2.6 [-3.7, 9.3]</td>
-<td class="gt_row gt_center" headers="Under25" style="background-color: #FFFFFF">-8.8 [-19.7, 3.7]</td>
-<td class="gt_row gt_center" headers="AdultGap" style="background-color: #FFFFFF">12.4 [-0.5, 27.1]</td>
+<td class="gt_row gt_center" headers="Adults" style="background-color: #FFFFFF">2.6 [-3.9, 9.5]</td>
+<td class="gt_row gt_center" headers="Under25" style="background-color: #FFFFFF">-8.8 [-20.1, 4.2]</td>
+<td class="gt_row gt_center" headers="AdultGap" style="background-color: #FFFFFF">12.4 [-1.0, 27.7]</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_right" headers="year" style="background-color: #EEF1F8">2022</td>
-<td class="gt_row gt_center" headers="Adults" style="background-color: #EEF1F8; font-weight: bold">-12.1 [-17.9, -5.9]</td>
-<td class="gt_row gt_center" headers="Under25" style="background-color: #EEF1F8; font-weight: bold">-14.8 [-27.0, -0.5]</td>
-<td class="gt_row gt_center" headers="AdultGap" style="background-color: #EEF1F8">3.2 [-11.4, 20.2]</td>
+<td class="gt_row gt_center" headers="Adults" style="background-color: #EEF1F8; font-weight: bold">-12.1 [-18.1, -5.7]</td>
+<td class="gt_row gt_center" headers="Under25" style="background-color: #EEF1F8">-14.8 [-27.5, 0.1]</td>
+<td class="gt_row gt_center" headers="AdultGap" style="background-color: #EEF1F8">3.2 [-11.9, 20.8]</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_right" headers="year" style="background-color: #EEF1F8">2023</td>
-<td class="gt_row gt_center" headers="Adults" style="background-color: #EEF1F8; font-weight: bold">-12.1 [-18.9, -4.8]</td>
-<td class="gt_row gt_center" headers="Under25" style="background-color: #EEF1F8">-7.6 [-25.9, 15.1]</td>
-<td class="gt_row gt_center" headers="AdultGap" style="background-color: #EEF1F8">-4.9 [-21.7, 15.6]</td>
+<td class="gt_row gt_center" headers="Adults" style="background-color: #EEF1F8; font-weight: bold">-12.1 [-19.1, -4.6]</td>
+<td class="gt_row gt_center" headers="Under25" style="background-color: #EEF1F8">-7.6 [-26.5, 16.1]</td>
+<td class="gt_row gt_center" headers="AdultGap" style="background-color: #EEF1F8">-4.9 [-22.3, 16.5]</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_right" headers="year" style="background-color: #EEF1F8">2024</td>
-<td class="gt_row gt_center" headers="Adults" style="background-color: #EEF1F8; font-weight: bold">-10.6 [-17.5, -3.1]</td>
-<td class="gt_row gt_center" headers="Under25" style="background-color: #EEF1F8">-7.7 [-24.3, 12.5]</td>
-<td class="gt_row gt_center" headers="AdultGap" style="background-color: #EEF1F8">-3.2 [-20.1, 17.3]</td>
+<td class="gt_row gt_center" headers="Adults" style="background-color: #EEF1F8; font-weight: bold">-10.6 [-17.7, -2.9]</td>
+<td class="gt_row gt_center" headers="Under25" style="background-color: #EEF1F8">-7.7 [-24.8, 13.3]</td>
+<td class="gt_row gt_center" headers="AdultGap" style="background-color: #EEF1F8">-3.2 [-20.6, 18.2]</td>
 </tr>
 </tbody>
 </table>
@@ -1049,23 +1049,23 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
 </figcaption>
 <div aria-describedby="tbl-sq3-community-robust-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="ctgjhbkrbx" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#ctgjhbkrbx table {
+<div id="ycyjfmhjrb" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ycyjfmhjrb table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#ctgjhbkrbx thead, #ctgjhbkrbx tbody, #ctgjhbkrbx tfoot, #ctgjhbkrbx tr, #ctgjhbkrbx td, #ctgjhbkrbx th {
+#ycyjfmhjrb thead, #ycyjfmhjrb tbody, #ycyjfmhjrb tfoot, #ycyjfmhjrb tr, #ycyjfmhjrb td, #ycyjfmhjrb th {
   border-style: none;
 }
 
-#ctgjhbkrbx p {
+#ycyjfmhjrb p {
   margin: 0;
   padding: 0;
 }
 
-#ctgjhbkrbx .gt_table {
+#ycyjfmhjrb .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1091,12 +1091,12 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-left-color: #D3D3D3;
 }
 
-#ctgjhbkrbx .gt_caption {
+#ycyjfmhjrb .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#ctgjhbkrbx .gt_title {
+#ycyjfmhjrb .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1108,7 +1108,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-bottom-width: 0;
 }
 
-#ctgjhbkrbx .gt_subtitle {
+#ycyjfmhjrb .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1120,7 +1120,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-top-width: 0;
 }
 
-#ctgjhbkrbx .gt_heading {
+#ycyjfmhjrb .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1132,13 +1132,13 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#ctgjhbkrbx .gt_bottom_border {
+#ycyjfmhjrb .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#ctgjhbkrbx .gt_col_headings {
+#ycyjfmhjrb .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1153,7 +1153,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#ctgjhbkrbx .gt_col_heading {
+#ycyjfmhjrb .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1173,7 +1173,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   overflow-x: hidden;
 }
 
-#ctgjhbkrbx .gt_column_spanner_outer {
+#ycyjfmhjrb .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1185,15 +1185,15 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   padding-right: 4px;
 }
 
-#ctgjhbkrbx .gt_column_spanner_outer:first-child {
+#ycyjfmhjrb .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#ctgjhbkrbx .gt_column_spanner_outer:last-child {
+#ycyjfmhjrb .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#ctgjhbkrbx .gt_column_spanner {
+#ycyjfmhjrb .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1205,11 +1205,11 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   width: 100%;
 }
 
-#ctgjhbkrbx .gt_spanner_row {
+#ycyjfmhjrb .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#ctgjhbkrbx .gt_group_heading {
+#ycyjfmhjrb .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1235,7 +1235,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   text-align: left;
 }
 
-#ctgjhbkrbx .gt_empty_group_heading {
+#ycyjfmhjrb .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1250,15 +1250,15 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   vertical-align: middle;
 }
 
-#ctgjhbkrbx .gt_from_md > :first-child {
+#ycyjfmhjrb .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#ctgjhbkrbx .gt_from_md > :last-child {
+#ycyjfmhjrb .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#ctgjhbkrbx .gt_row {
+#ycyjfmhjrb .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1277,7 +1277,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   overflow-x: hidden;
 }
 
-#ctgjhbkrbx .gt_stub {
+#ycyjfmhjrb .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1290,7 +1290,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#ctgjhbkrbx .gt_stub_row_group {
+#ycyjfmhjrb .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1304,15 +1304,15 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   vertical-align: top;
 }
 
-#ctgjhbkrbx .gt_row_group_first td {
+#ycyjfmhjrb .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#ctgjhbkrbx .gt_row_group_first th {
+#ycyjfmhjrb .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#ctgjhbkrbx .gt_summary_row {
+#ycyjfmhjrb .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1322,16 +1322,16 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#ctgjhbkrbx .gt_first_summary_row {
+#ycyjfmhjrb .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#ctgjhbkrbx .gt_first_summary_row.thick {
+#ycyjfmhjrb .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#ctgjhbkrbx .gt_last_summary_row {
+#ycyjfmhjrb .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1341,7 +1341,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#ctgjhbkrbx .gt_grand_summary_row {
+#ycyjfmhjrb .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1351,7 +1351,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#ctgjhbkrbx .gt_first_grand_summary_row {
+#ycyjfmhjrb .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1361,7 +1361,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-top-color: #D3D3D3;
 }
 
-#ctgjhbkrbx .gt_last_grand_summary_row_top {
+#ycyjfmhjrb .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1371,11 +1371,11 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#ctgjhbkrbx .gt_striped {
+#ycyjfmhjrb .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#ctgjhbkrbx .gt_table_body {
+#ycyjfmhjrb .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1384,7 +1384,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#ctgjhbkrbx .gt_footnotes {
+#ycyjfmhjrb .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1398,7 +1398,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#ctgjhbkrbx .gt_footnote {
+#ycyjfmhjrb .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1407,7 +1407,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#ctgjhbkrbx .gt_sourcenotes {
+#ycyjfmhjrb .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1421,7 +1421,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#ctgjhbkrbx .gt_sourcenote {
+#ycyjfmhjrb .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1429,72 +1429,72 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#ctgjhbkrbx .gt_left {
+#ycyjfmhjrb .gt_left {
   text-align: left;
 }
 
-#ctgjhbkrbx .gt_center {
+#ycyjfmhjrb .gt_center {
   text-align: center;
 }
 
-#ctgjhbkrbx .gt_right {
+#ycyjfmhjrb .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#ctgjhbkrbx .gt_font_normal {
+#ycyjfmhjrb .gt_font_normal {
   font-weight: normal;
 }
 
-#ctgjhbkrbx .gt_font_bold {
+#ycyjfmhjrb .gt_font_bold {
   font-weight: bold;
 }
 
-#ctgjhbkrbx .gt_font_italic {
+#ycyjfmhjrb .gt_font_italic {
   font-style: italic;
 }
 
-#ctgjhbkrbx .gt_super {
+#ycyjfmhjrb .gt_super {
   font-size: 65%;
 }
 
-#ctgjhbkrbx .gt_footnote_marks {
+#ycyjfmhjrb .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#ctgjhbkrbx .gt_asterisk {
+#ycyjfmhjrb .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#ctgjhbkrbx .gt_indent_1 {
+#ycyjfmhjrb .gt_indent_1 {
   text-indent: 5px;
 }
 
-#ctgjhbkrbx .gt_indent_2 {
+#ycyjfmhjrb .gt_indent_2 {
   text-indent: 10px;
 }
 
-#ctgjhbkrbx .gt_indent_3 {
+#ycyjfmhjrb .gt_indent_3 {
   text-indent: 15px;
 }
 
-#ctgjhbkrbx .gt_indent_4 {
+#ycyjfmhjrb .gt_indent_4 {
   text-indent: 20px;
 }
 
-#ctgjhbkrbx .gt_indent_5 {
+#ycyjfmhjrb .gt_indent_5 {
   text-indent: 25px;
 }
 
-#ctgjhbkrbx .katex-display {
+#ycyjfmhjrb .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#ctgjhbkrbx div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#ycyjfmhjrb div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 
@@ -1515,27 +1515,27 @@ table.gt_table tbody tr > * {
 <tbody class="gt_table_body">
 <tr class="odd">
 <td class="gt_row gt_right" headers="year" style="background-color: #FFFFFF">2015</td>
-<td class="gt_row gt_center" headers="Adults" style="background-color: #FFFFFF; font-weight: bold">-22.2 [-31.6, -11.5]</td>
-<td class="gt_row gt_center" headers="Under25" style="background-color: #FFFFFF">8.7 [-4.5, 23.7]</td>
-<td class="gt_row gt_center" headers="AdultGap" style="background-color: #FFFFFF; font-weight: bold">-28.4 [-39.7, -15.0]</td>
+<td class="gt_row gt_center" headers="Adults" style="background-color: #FFFFFF; font-weight: bold">-22.2 [-32.0, -11.1]</td>
+<td class="gt_row gt_center" headers="Under25" style="background-color: #FFFFFF">8.7 [-5.0, 24.3]</td>
+<td class="gt_row gt_center" headers="AdultGap" style="background-color: #FFFFFF; font-weight: bold">-28.4 [-40.1, -14.5]</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_right" headers="year" style="background-color: #FFFFFF">2017</td>
-<td class="gt_row gt_center" headers="Adults" style="background-color: #FFFFFF">-9.2 [-18.3, 1.0]</td>
-<td class="gt_row gt_center" headers="Under25" style="background-color: #FFFFFF">5.9 [-8.8, 23.0]</td>
-<td class="gt_row gt_center" headers="AdultGap" style="background-color: #FFFFFF">-14.3 [-27.0, 0.7]</td>
+<td class="gt_row gt_center" headers="Adults" style="background-color: #FFFFFF">-9.2 [-18.7, 1.4]</td>
+<td class="gt_row gt_center" headers="Under25" style="background-color: #FFFFFF">5.9 [-9.3, 23.7]</td>
+<td class="gt_row gt_center" headers="AdultGap" style="background-color: #FFFFFF">-14.3 [-27.5, 1.3]</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_right" headers="year" style="background-color: #FFFFFF">2019</td>
-<td class="gt_row gt_center" headers="Adults" style="background-color: #FFFFFF">-2.5 [-8.5, 3.9]</td>
-<td class="gt_row gt_center" headers="Under25" style="background-color: #FFFFFF">9.6 [-3.5, 24.6]</td>
-<td class="gt_row gt_center" headers="AdultGap" style="background-color: #FFFFFF">-11.1 [-21.3, 0.5]</td>
+<td class="gt_row gt_center" headers="Adults" style="background-color: #FFFFFF">-2.5 [-8.7, 4.1]</td>
+<td class="gt_row gt_center" headers="Under25" style="background-color: #FFFFFF">9.6 [-4.0, 25.2]</td>
+<td class="gt_row gt_center" headers="AdultGap" style="background-color: #FFFFFF">-11.1 [-21.7, 1.0]</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_right" headers="year" style="background-color: #FFFFFF">2020</td>
-<td class="gt_row gt_center" headers="Adults" style="background-color: #FFFFFF">-1.8 [-5.4, 1.9]</td>
-<td class="gt_row gt_center" headers="Under25" style="background-color: #FFFFFF">5.4 [-0.8, 12.1]</td>
-<td class="gt_row gt_center" headers="AdultGap" style="background-color: #FFFFFF">-6.9 [-13.7, 0.5]</td>
+<td class="gt_row gt_center" headers="Adults" style="background-color: #FFFFFF">-1.8 [-5.5, 2.1]</td>
+<td class="gt_row gt_center" headers="Under25" style="background-color: #FFFFFF">5.4 [-1.0, 12.3]</td>
+<td class="gt_row gt_center" headers="AdultGap" style="background-color: #FFFFFF">-6.9 [-13.9, 0.8]</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_right" headers="year" style="background-color: #FFFFFF; color: #7F7F7F; font-style: italic">2021</td>
@@ -1545,21 +1545,21 @@ table.gt_table tbody tr > * {
 </tr>
 <tr class="even">
 <td class="gt_row gt_right" headers="year" style="background-color: #EEF1F8">2022</td>
-<td class="gt_row gt_center" headers="Adults" style="background-color: #EEF1F8; font-weight: bold">-14.3 [-19.5, -8.9]</td>
-<td class="gt_row gt_center" headers="Under25" style="background-color: #EEF1F8">-6.6 [-14.5, 2.0]</td>
-<td class="gt_row gt_center" headers="AdultGap" style="background-color: #EEF1F8">-8.3 [-16.9, 1.3]</td>
+<td class="gt_row gt_center" headers="Adults" style="background-color: #EEF1F8; font-weight: bold">-14.3 [-19.6, -8.6]</td>
+<td class="gt_row gt_center" headers="Under25" style="background-color: #EEF1F8">-6.6 [-14.7, 2.3]</td>
+<td class="gt_row gt_center" headers="AdultGap" style="background-color: #EEF1F8">-8.3 [-17.2, 1.7]</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_right" headers="year" style="background-color: #EEF1F8">2023</td>
-<td class="gt_row gt_center" headers="Adults" style="background-color: #EEF1F8; font-weight: bold">-14.3 [-19.5, -8.8]</td>
-<td class="gt_row gt_center" headers="Under25" style="background-color: #EEF1F8">1.2 [-12.4, 17.1]</td>
-<td class="gt_row gt_center" headers="AdultGap" style="background-color: #EEF1F8; font-weight: bold">-15.4 [-26.5, -2.6]</td>
+<td class="gt_row gt_center" headers="Adults" style="background-color: #EEF1F8; font-weight: bold">-14.3 [-19.7, -8.6]</td>
+<td class="gt_row gt_center" headers="Under25" style="background-color: #EEF1F8">1.2 [-12.9, 17.7]</td>
+<td class="gt_row gt_center" headers="AdultGap" style="background-color: #EEF1F8; font-weight: bold">-15.4 [-26.9, -2.1]</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_right" headers="year" style="background-color: #EEF1F8">2024</td>
-<td class="gt_row gt_center" headers="Adults" style="background-color: #EEF1F8; font-weight: bold">-12.8 [-19.1, -6.1]</td>
-<td class="gt_row gt_center" headers="Under25" style="background-color: #EEF1F8">1.2 [-10.5, 14.5]</td>
-<td class="gt_row gt_center" headers="AdultGap" style="background-color: #EEF1F8; font-weight: bold">-13.9 [-25.0, -1.1]</td>
+<td class="gt_row gt_center" headers="Adults" style="background-color: #EEF1F8; font-weight: bold">-12.8 [-19.3, -5.8]</td>
+<td class="gt_row gt_center" headers="Under25" style="background-color: #EEF1F8">1.2 [-11.0, 15.0]</td>
+<td class="gt_row gt_center" headers="AdultGap" style="background-color: #EEF1F8; font-weight: bold">-13.9 [-25.4, -0.6]</td>
 </tr>
 </tbody>
 </table>
@@ -1583,23 +1583,23 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
 </figcaption>
 <div aria-describedby="tbl-sq3-fouryear-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="mavvnyiibr" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#mavvnyiibr table {
+<div id="xwnagalmtj" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#xwnagalmtj table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#mavvnyiibr thead, #mavvnyiibr tbody, #mavvnyiibr tfoot, #mavvnyiibr tr, #mavvnyiibr td, #mavvnyiibr th {
+#xwnagalmtj thead, #xwnagalmtj tbody, #xwnagalmtj tfoot, #xwnagalmtj tr, #xwnagalmtj td, #xwnagalmtj th {
   border-style: none;
 }
 
-#mavvnyiibr p {
+#xwnagalmtj p {
   margin: 0;
   padding: 0;
 }
 
-#mavvnyiibr .gt_table {
+#xwnagalmtj .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1625,12 +1625,12 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-left-color: #D3D3D3;
 }
 
-#mavvnyiibr .gt_caption {
+#xwnagalmtj .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#mavvnyiibr .gt_title {
+#xwnagalmtj .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1642,7 +1642,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-bottom-width: 0;
 }
 
-#mavvnyiibr .gt_subtitle {
+#xwnagalmtj .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1654,7 +1654,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-top-width: 0;
 }
 
-#mavvnyiibr .gt_heading {
+#xwnagalmtj .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1666,13 +1666,13 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#mavvnyiibr .gt_bottom_border {
+#xwnagalmtj .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#mavvnyiibr .gt_col_headings {
+#xwnagalmtj .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1687,7 +1687,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#mavvnyiibr .gt_col_heading {
+#xwnagalmtj .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1707,7 +1707,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   overflow-x: hidden;
 }
 
-#mavvnyiibr .gt_column_spanner_outer {
+#xwnagalmtj .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1719,15 +1719,15 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   padding-right: 4px;
 }
 
-#mavvnyiibr .gt_column_spanner_outer:first-child {
+#xwnagalmtj .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#mavvnyiibr .gt_column_spanner_outer:last-child {
+#xwnagalmtj .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#mavvnyiibr .gt_column_spanner {
+#xwnagalmtj .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1739,11 +1739,11 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   width: 100%;
 }
 
-#mavvnyiibr .gt_spanner_row {
+#xwnagalmtj .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#mavvnyiibr .gt_group_heading {
+#xwnagalmtj .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1769,7 +1769,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   text-align: left;
 }
 
-#mavvnyiibr .gt_empty_group_heading {
+#xwnagalmtj .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1784,15 +1784,15 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   vertical-align: middle;
 }
 
-#mavvnyiibr .gt_from_md > :first-child {
+#xwnagalmtj .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#mavvnyiibr .gt_from_md > :last-child {
+#xwnagalmtj .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#mavvnyiibr .gt_row {
+#xwnagalmtj .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1811,7 +1811,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   overflow-x: hidden;
 }
 
-#mavvnyiibr .gt_stub {
+#xwnagalmtj .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1824,7 +1824,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#mavvnyiibr .gt_stub_row_group {
+#xwnagalmtj .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1838,15 +1838,15 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   vertical-align: top;
 }
 
-#mavvnyiibr .gt_row_group_first td {
+#xwnagalmtj .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#mavvnyiibr .gt_row_group_first th {
+#xwnagalmtj .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#mavvnyiibr .gt_summary_row {
+#xwnagalmtj .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1856,16 +1856,16 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#mavvnyiibr .gt_first_summary_row {
+#xwnagalmtj .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#mavvnyiibr .gt_first_summary_row.thick {
+#xwnagalmtj .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#mavvnyiibr .gt_last_summary_row {
+#xwnagalmtj .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1875,7 +1875,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#mavvnyiibr .gt_grand_summary_row {
+#xwnagalmtj .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1885,7 +1885,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#mavvnyiibr .gt_first_grand_summary_row {
+#xwnagalmtj .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1895,7 +1895,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-top-color: #D3D3D3;
 }
 
-#mavvnyiibr .gt_last_grand_summary_row_top {
+#xwnagalmtj .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1905,11 +1905,11 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#mavvnyiibr .gt_striped {
+#xwnagalmtj .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#mavvnyiibr .gt_table_body {
+#xwnagalmtj .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1918,7 +1918,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#mavvnyiibr .gt_footnotes {
+#xwnagalmtj .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1932,7 +1932,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#mavvnyiibr .gt_footnote {
+#xwnagalmtj .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1941,7 +1941,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#mavvnyiibr .gt_sourcenotes {
+#xwnagalmtj .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1955,7 +1955,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#mavvnyiibr .gt_sourcenote {
+#xwnagalmtj .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1963,72 +1963,72 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#mavvnyiibr .gt_left {
+#xwnagalmtj .gt_left {
   text-align: left;
 }
 
-#mavvnyiibr .gt_center {
+#xwnagalmtj .gt_center {
   text-align: center;
 }
 
-#mavvnyiibr .gt_right {
+#xwnagalmtj .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#mavvnyiibr .gt_font_normal {
+#xwnagalmtj .gt_font_normal {
   font-weight: normal;
 }
 
-#mavvnyiibr .gt_font_bold {
+#xwnagalmtj .gt_font_bold {
   font-weight: bold;
 }
 
-#mavvnyiibr .gt_font_italic {
+#xwnagalmtj .gt_font_italic {
   font-style: italic;
 }
 
-#mavvnyiibr .gt_super {
+#xwnagalmtj .gt_super {
   font-size: 65%;
 }
 
-#mavvnyiibr .gt_footnote_marks {
+#xwnagalmtj .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#mavvnyiibr .gt_asterisk {
+#xwnagalmtj .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#mavvnyiibr .gt_indent_1 {
+#xwnagalmtj .gt_indent_1 {
   text-indent: 5px;
 }
 
-#mavvnyiibr .gt_indent_2 {
+#xwnagalmtj .gt_indent_2 {
   text-indent: 10px;
 }
 
-#mavvnyiibr .gt_indent_3 {
+#xwnagalmtj .gt_indent_3 {
   text-indent: 15px;
 }
 
-#mavvnyiibr .gt_indent_4 {
+#xwnagalmtj .gt_indent_4 {
   text-indent: 20px;
 }
 
-#mavvnyiibr .gt_indent_5 {
+#xwnagalmtj .gt_indent_5 {
   text-indent: 25px;
 }
 
-#mavvnyiibr .katex-display {
+#xwnagalmtj .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#mavvnyiibr div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#xwnagalmtj div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 
@@ -2049,21 +2049,21 @@ table.gt_table tbody tr > * {
 <tbody class="gt_table_body">
 <tr class="odd">
 <td class="gt_row gt_right" headers="year" style="background-color: #FFFFFF">2015</td>
-<td class="gt_row gt_center" headers="Adults" style="background-color: #FFFFFF; font-weight: bold">-18.4 [-26.9, -9.0]</td>
-<td class="gt_row gt_center" headers="Under25" style="background-color: #FFFFFF">-2.4 [-9.6, 5.4]</td>
-<td class="gt_row gt_center" headers="AdultGap" style="background-color: #FFFFFF; font-weight: bold">-16.4 [-24.0, -8.2]</td>
+<td class="gt_row gt_center" headers="Adults" style="background-color: #FFFFFF; font-weight: bold">-18.4 [-27.2, -8.6]</td>
+<td class="gt_row gt_center" headers="Under25" style="background-color: #FFFFFF">-2.4 [-9.8, 5.7]</td>
+<td class="gt_row gt_center" headers="AdultGap" style="background-color: #FFFFFF; font-weight: bold">-16.4 [-24.2, -7.9]</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_right" headers="year" style="background-color: #FFFFFF">2016</td>
-<td class="gt_row gt_center" headers="Adults" style="background-color: #FFFFFF; font-weight: bold">-14.6 [-23.3, -5.0]</td>
-<td class="gt_row gt_center" headers="Under25" style="background-color: #FFFFFF">-3.7 [-10.9, 4.1]</td>
-<td class="gt_row gt_center" headers="AdultGap" style="background-color: #FFFFFF; font-weight: bold">-11.4 [-18.5, -3.7]</td>
+<td class="gt_row gt_center" headers="Adults" style="background-color: #FFFFFF; font-weight: bold">-14.6 [-23.6, -4.7]</td>
+<td class="gt_row gt_center" headers="Under25" style="background-color: #FFFFFF">-3.7 [-11.2, 4.4]</td>
+<td class="gt_row gt_center" headers="AdultGap" style="background-color: #FFFFFF; font-weight: bold">-11.4 [-18.7, -3.4]</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_right" headers="year" style="background-color: #FFFFFF">2017</td>
-<td class="gt_row gt_center" headers="Adults" style="background-color: #FFFFFF">-5.1 [-11.6, 1.9]</td>
-<td class="gt_row gt_center" headers="Under25" style="background-color: #FFFFFF">-4.6 [-9.7, 0.7]</td>
-<td class="gt_row gt_center" headers="AdultGap" style="background-color: #FFFFFF">-0.5 [-6.6, 5.9]</td>
+<td class="gt_row gt_center" headers="Adults" style="background-color: #FFFFFF">-5.1 [-11.9, 2.1]</td>
+<td class="gt_row gt_center" headers="Under25" style="background-color: #FFFFFF">-4.6 [-9.8, 0.9]</td>
+<td class="gt_row gt_center" headers="AdultGap" style="background-color: #FFFFFF">-0.5 [-6.8, 6.2]</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_right" headers="year" style="background-color: #FFFFFF; color: #7F7F7F; font-style: italic">2019</td>
@@ -2073,33 +2073,33 @@ table.gt_table tbody tr > * {
 </tr>
 <tr class="odd">
 <td class="gt_row gt_right" headers="year" style="background-color: #FFFFFF">2020</td>
-<td class="gt_row gt_center" headers="Adults" style="background-color: #FFFFFF">-4.0 [-9.3, 1.6]</td>
-<td class="gt_row gt_center" headers="Under25" style="background-color: #FFFFFF">4.9 [-1.8, 11.9]</td>
-<td class="gt_row gt_center" headers="AdultGap" style="background-color: #FFFFFF; font-weight: bold">-8.5 [-13.0, -3.6]</td>
+<td class="gt_row gt_center" headers="Adults" style="background-color: #FFFFFF">-4.0 [-9.5, 1.8]</td>
+<td class="gt_row gt_center" headers="Under25" style="background-color: #FFFFFF">4.9 [-2.0, 12.2]</td>
+<td class="gt_row gt_center" headers="AdultGap" style="background-color: #FFFFFF; font-weight: bold">-8.5 [-13.2, -3.5]</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_right" headers="year" style="background-color: #FFFFFF">2021</td>
-<td class="gt_row gt_center" headers="Adults" style="background-color: #FFFFFF">-3.1 [-11.2, 5.9]</td>
-<td class="gt_row gt_center" headers="Under25" style="background-color: #FFFFFF">2.5 [-6.1, 12.0]</td>
-<td class="gt_row gt_center" headers="AdultGap" style="background-color: #FFFFFF">-5.5 [-15.3, 5.6]</td>
+<td class="gt_row gt_center" headers="Adults" style="background-color: #FFFFFF">-3.1 [-11.5, 6.2]</td>
+<td class="gt_row gt_center" headers="Under25" style="background-color: #FFFFFF">2.5 [-6.4, 12.3]</td>
+<td class="gt_row gt_center" headers="AdultGap" style="background-color: #FFFFFF">-5.5 [-15.7, 6.0]</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_right" headers="year" style="background-color: #EEF1F8">2022</td>
-<td class="gt_row gt_center" headers="Adults" style="background-color: #EEF1F8; font-weight: bold">-20.8 [-30.2, -10.2]</td>
-<td class="gt_row gt_center" headers="Under25" style="background-color: #EEF1F8">5.5 [-7.9, 20.8]</td>
-<td class="gt_row gt_center" headers="AdultGap" style="background-color: #EEF1F8; font-weight: bold">-24.9 [-32.5, -16.5]</td>
+<td class="gt_row gt_center" headers="Adults" style="background-color: #EEF1F8; font-weight: bold">-20.8 [-30.5, -9.7]</td>
+<td class="gt_row gt_center" headers="Under25" style="background-color: #EEF1F8">5.5 [-8.3, 21.4]</td>
+<td class="gt_row gt_center" headers="AdultGap" style="background-color: #EEF1F8; font-weight: bold">-24.9 [-32.8, -16.2]</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_right" headers="year" style="background-color: #EEF1F8">2023</td>
-<td class="gt_row gt_center" headers="Adults" style="background-color: #EEF1F8; font-weight: bold">-19.5 [-30.8, -6.2]</td>
-<td class="gt_row gt_center" headers="Under25" style="background-color: #EEF1F8">5.2 [-10.9, 24.2]</td>
-<td class="gt_row gt_center" headers="AdultGap" style="background-color: #EEF1F8; font-weight: bold">-23.5 [-32.1, -13.7]</td>
+<td class="gt_row gt_center" headers="Adults" style="background-color: #EEF1F8; font-weight: bold">-19.5 [-31.2, -5.7]</td>
+<td class="gt_row gt_center" headers="Under25" style="background-color: #EEF1F8">5.2 [-11.4, 25.0]</td>
+<td class="gt_row gt_center" headers="AdultGap" style="background-color: #EEF1F8; font-weight: bold">-23.5 [-32.4, -13.3]</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_right" headers="year" style="background-color: #EEF1F8">2024</td>
-<td class="gt_row gt_center" headers="Adults" style="background-color: #EEF1F8; font-weight: bold">-24.1 [-35.5, -10.7]</td>
-<td class="gt_row gt_center" headers="Under25" style="background-color: #EEF1F8">3.5 [-14.0, 24.5]</td>
-<td class="gt_row gt_center" headers="AdultGap" style="background-color: #EEF1F8; font-weight: bold">-26.6 [-36.9, -14.7]</td>
+<td class="gt_row gt_center" headers="Adults" style="background-color: #EEF1F8; font-weight: bold">-24.1 [-35.9, -10.2]</td>
+<td class="gt_row gt_center" headers="Under25" style="background-color: #EEF1F8">3.5 [-14.6, 25.3]</td>
+<td class="gt_row gt_center" headers="AdultGap" style="background-color: #EEF1F8; font-weight: bold">-26.6 [-37.2, -14.2]</td>
 </tr>
 </tbody>
 </table>
