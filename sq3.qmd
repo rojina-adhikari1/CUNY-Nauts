@@ -436,6 +436,11 @@ ggsave("figures/sq3_event_adult_gap.png", p_event, width = 10, height = 4.8, dpi
 library(gganimate)
 library(gifski)
 
+# Use consistent wording in Figure 4
+levels(PLOT_DATA2$outcome)[
+  levels(PLOT_DATA2$outcome) == "Under-25"
+] <- "Under 25"
+
 # Build cumulative frames from 2015 to 2024
 ANIM_DATA <- tidyr::expand_grid(
   frame_year = 2015:2024,

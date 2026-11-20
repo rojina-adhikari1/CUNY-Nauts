@@ -398,7 +398,7 @@ Figure&nbsp;2
 <span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>                                    <span class="st">"Four-year colleges (side check)"</span>)))</span>
 <span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>p_event <span class="ot">&lt;-</span> <span class="fu">event_plot</span>(PLOT_DATA, <span class="st">"sector"</span>, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">40</span>, <span class="dv">32</span>),</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>                      <span class="at">ylab =</span> <span class="st">"CUNY vs SUNY: adult-to-under-25 gap</span><span class="sc">\n</span><span class="st">(% difference since 2019)"</span>) <span class="sc">+</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>                      <span class="at">ylab =</span> <span class="st">"CUNY vs SUNY: adult-to-under 25 gap</span><span class="sc">\n</span><span class="st">(% difference since 2019)"</span>) <span class="sc">+</span></span>
 <span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(</span>
 <span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Adult Enrollment Gap Shows Different Patterns Across College Types"</span>,</span>
 <span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Community colleges are the main comparison; four-year colleges are a side check"</span></span>
@@ -469,7 +469,7 @@ Figure&nbsp;3: CUNY–SUNY differences in the adult (25+) vs.&nbsp;under 25 enro
 <span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a>    <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
 <span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cols_hide</span>(<span class="fu">c</span>(sig_adults, sig_young, sig_gap, is_post, is_baseline)) <span class="sc">|&gt;</span></span>
 <span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cols_label</span>(<span class="at">year =</span> <span class="st">"Year"</span>, <span class="at">Adults =</span> <span class="st">"Adults (25+)"</span>,</span>
-<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a>               <span class="at">Under25 =</span> <span class="st">"Under-25"</span>, <span class="at">AdultGap =</span> <span class="st">"Adult gap"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a>               <span class="at">Under25 =</span> <span class="st">"Under 25"</span>, <span class="at">AdultGap =</span> <span class="st">"Adult gap"</span>) <span class="sc">|&gt;</span></span>
 <span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cols_align</span>(<span class="st">"center"</span>, <span class="at">columns =</span> <span class="fu">c</span>(Adults, Under25, AdultGap)) <span class="sc">|&gt;</span></span>
 <span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a>    <span class="co"># explicit fill on EVERY row</span></span>
 <span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tab_style</span>(<span class="fu">cell_fill</span>(<span class="at">color =</span> <span class="st">"#ffffff"</span>), <span class="fu">cells_body</span>(<span class="at">rows =</span> <span class="sc">!</span>is_post)) <span class="sc">|&gt;</span></span>
@@ -515,23 +515,23 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
 </figcaption>
 <div aria-describedby="tbl-sq3-community-main-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="qsvcjbfnvh" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#qsvcjbfnvh table {
+<div id="ecltqouhsd" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ecltqouhsd table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#qsvcjbfnvh thead, #qsvcjbfnvh tbody, #qsvcjbfnvh tfoot, #qsvcjbfnvh tr, #qsvcjbfnvh td, #qsvcjbfnvh th {
+#ecltqouhsd thead, #ecltqouhsd tbody, #ecltqouhsd tfoot, #ecltqouhsd tr, #ecltqouhsd td, #ecltqouhsd th {
   border-style: none;
 }
 
-#qsvcjbfnvh p {
+#ecltqouhsd p {
   margin: 0;
   padding: 0;
 }
 
-#qsvcjbfnvh .gt_table {
+#ecltqouhsd .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -557,12 +557,12 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-left-color: #D3D3D3;
 }
 
-#qsvcjbfnvh .gt_caption {
+#ecltqouhsd .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#qsvcjbfnvh .gt_title {
+#ecltqouhsd .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -574,7 +574,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-bottom-width: 0;
 }
 
-#qsvcjbfnvh .gt_subtitle {
+#ecltqouhsd .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -586,7 +586,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-top-width: 0;
 }
 
-#qsvcjbfnvh .gt_heading {
+#ecltqouhsd .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -598,13 +598,13 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#qsvcjbfnvh .gt_bottom_border {
+#ecltqouhsd .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#qsvcjbfnvh .gt_col_headings {
+#ecltqouhsd .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -619,7 +619,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#qsvcjbfnvh .gt_col_heading {
+#ecltqouhsd .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -639,7 +639,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   overflow-x: hidden;
 }
 
-#qsvcjbfnvh .gt_column_spanner_outer {
+#ecltqouhsd .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -651,15 +651,15 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   padding-right: 4px;
 }
 
-#qsvcjbfnvh .gt_column_spanner_outer:first-child {
+#ecltqouhsd .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#qsvcjbfnvh .gt_column_spanner_outer:last-child {
+#ecltqouhsd .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#qsvcjbfnvh .gt_column_spanner {
+#ecltqouhsd .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -671,11 +671,11 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   width: 100%;
 }
 
-#qsvcjbfnvh .gt_spanner_row {
+#ecltqouhsd .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#qsvcjbfnvh .gt_group_heading {
+#ecltqouhsd .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -701,7 +701,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   text-align: left;
 }
 
-#qsvcjbfnvh .gt_empty_group_heading {
+#ecltqouhsd .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -716,15 +716,15 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   vertical-align: middle;
 }
 
-#qsvcjbfnvh .gt_from_md > :first-child {
+#ecltqouhsd .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#qsvcjbfnvh .gt_from_md > :last-child {
+#ecltqouhsd .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#qsvcjbfnvh .gt_row {
+#ecltqouhsd .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -743,7 +743,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   overflow-x: hidden;
 }
 
-#qsvcjbfnvh .gt_stub {
+#ecltqouhsd .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -756,7 +756,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#qsvcjbfnvh .gt_stub_row_group {
+#ecltqouhsd .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -770,15 +770,15 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   vertical-align: top;
 }
 
-#qsvcjbfnvh .gt_row_group_first td {
+#ecltqouhsd .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#qsvcjbfnvh .gt_row_group_first th {
+#ecltqouhsd .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#qsvcjbfnvh .gt_summary_row {
+#ecltqouhsd .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -788,16 +788,16 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#qsvcjbfnvh .gt_first_summary_row {
+#ecltqouhsd .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#qsvcjbfnvh .gt_first_summary_row.thick {
+#ecltqouhsd .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#qsvcjbfnvh .gt_last_summary_row {
+#ecltqouhsd .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -807,7 +807,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#qsvcjbfnvh .gt_grand_summary_row {
+#ecltqouhsd .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -817,7 +817,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#qsvcjbfnvh .gt_first_grand_summary_row {
+#ecltqouhsd .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -827,7 +827,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-top-color: #D3D3D3;
 }
 
-#qsvcjbfnvh .gt_last_grand_summary_row_top {
+#ecltqouhsd .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -837,11 +837,11 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#qsvcjbfnvh .gt_striped {
+#ecltqouhsd .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#qsvcjbfnvh .gt_table_body {
+#ecltqouhsd .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -850,7 +850,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#qsvcjbfnvh .gt_footnotes {
+#ecltqouhsd .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -864,7 +864,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#qsvcjbfnvh .gt_footnote {
+#ecltqouhsd .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -873,7 +873,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#qsvcjbfnvh .gt_sourcenotes {
+#ecltqouhsd .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -887,7 +887,7 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#qsvcjbfnvh .gt_sourcenote {
+#ecltqouhsd .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -895,72 +895,72 @@ Table&nbsp;1: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#qsvcjbfnvh .gt_left {
+#ecltqouhsd .gt_left {
   text-align: left;
 }
 
-#qsvcjbfnvh .gt_center {
+#ecltqouhsd .gt_center {
   text-align: center;
 }
 
-#qsvcjbfnvh .gt_right {
+#ecltqouhsd .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#qsvcjbfnvh .gt_font_normal {
+#ecltqouhsd .gt_font_normal {
   font-weight: normal;
 }
 
-#qsvcjbfnvh .gt_font_bold {
+#ecltqouhsd .gt_font_bold {
   font-weight: bold;
 }
 
-#qsvcjbfnvh .gt_font_italic {
+#ecltqouhsd .gt_font_italic {
   font-style: italic;
 }
 
-#qsvcjbfnvh .gt_super {
+#ecltqouhsd .gt_super {
   font-size: 65%;
 }
 
-#qsvcjbfnvh .gt_footnote_marks {
+#ecltqouhsd .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#qsvcjbfnvh .gt_asterisk {
+#ecltqouhsd .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#qsvcjbfnvh .gt_indent_1 {
+#ecltqouhsd .gt_indent_1 {
   text-indent: 5px;
 }
 
-#qsvcjbfnvh .gt_indent_2 {
+#ecltqouhsd .gt_indent_2 {
   text-indent: 10px;
 }
 
-#qsvcjbfnvh .gt_indent_3 {
+#ecltqouhsd .gt_indent_3 {
   text-indent: 15px;
 }
 
-#qsvcjbfnvh .gt_indent_4 {
+#ecltqouhsd .gt_indent_4 {
   text-indent: 20px;
 }
 
-#qsvcjbfnvh .gt_indent_5 {
+#ecltqouhsd .gt_indent_5 {
   text-indent: 25px;
 }
 
-#qsvcjbfnvh .katex-display {
+#ecltqouhsd .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#qsvcjbfnvh div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#ecltqouhsd div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 
@@ -974,7 +974,7 @@ table.gt_table tbody tr > * {
 <tr class="gt_col_headings header">
 <th id="year" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Year</th>
 <th id="Adults" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">Adults (25+)</th>
-<th id="Under25" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">Under-25</th>
+<th id="Under25" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">Under 25</th>
 <th id="AdultGap" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">Adult gap</th>
 </tr>
 </thead>
@@ -1049,23 +1049,23 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
 </figcaption>
 <div aria-describedby="tbl-sq3-community-robust-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="fwyuconfzy" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#fwyuconfzy table {
+<div id="ufotwcngaa" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ufotwcngaa table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#fwyuconfzy thead, #fwyuconfzy tbody, #fwyuconfzy tfoot, #fwyuconfzy tr, #fwyuconfzy td, #fwyuconfzy th {
+#ufotwcngaa thead, #ufotwcngaa tbody, #ufotwcngaa tfoot, #ufotwcngaa tr, #ufotwcngaa td, #ufotwcngaa th {
   border-style: none;
 }
 
-#fwyuconfzy p {
+#ufotwcngaa p {
   margin: 0;
   padding: 0;
 }
 
-#fwyuconfzy .gt_table {
+#ufotwcngaa .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1091,12 +1091,12 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-left-color: #D3D3D3;
 }
 
-#fwyuconfzy .gt_caption {
+#ufotwcngaa .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#fwyuconfzy .gt_title {
+#ufotwcngaa .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1108,7 +1108,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-bottom-width: 0;
 }
 
-#fwyuconfzy .gt_subtitle {
+#ufotwcngaa .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1120,7 +1120,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-top-width: 0;
 }
 
-#fwyuconfzy .gt_heading {
+#ufotwcngaa .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1132,13 +1132,13 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#fwyuconfzy .gt_bottom_border {
+#ufotwcngaa .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#fwyuconfzy .gt_col_headings {
+#ufotwcngaa .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1153,7 +1153,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#fwyuconfzy .gt_col_heading {
+#ufotwcngaa .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1173,7 +1173,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   overflow-x: hidden;
 }
 
-#fwyuconfzy .gt_column_spanner_outer {
+#ufotwcngaa .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1185,15 +1185,15 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   padding-right: 4px;
 }
 
-#fwyuconfzy .gt_column_spanner_outer:first-child {
+#ufotwcngaa .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#fwyuconfzy .gt_column_spanner_outer:last-child {
+#ufotwcngaa .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#fwyuconfzy .gt_column_spanner {
+#ufotwcngaa .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1205,11 +1205,11 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   width: 100%;
 }
 
-#fwyuconfzy .gt_spanner_row {
+#ufotwcngaa .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#fwyuconfzy .gt_group_heading {
+#ufotwcngaa .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1235,7 +1235,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   text-align: left;
 }
 
-#fwyuconfzy .gt_empty_group_heading {
+#ufotwcngaa .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1250,15 +1250,15 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   vertical-align: middle;
 }
 
-#fwyuconfzy .gt_from_md > :first-child {
+#ufotwcngaa .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#fwyuconfzy .gt_from_md > :last-child {
+#ufotwcngaa .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#fwyuconfzy .gt_row {
+#ufotwcngaa .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1277,7 +1277,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   overflow-x: hidden;
 }
 
-#fwyuconfzy .gt_stub {
+#ufotwcngaa .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1290,7 +1290,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#fwyuconfzy .gt_stub_row_group {
+#ufotwcngaa .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1304,15 +1304,15 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   vertical-align: top;
 }
 
-#fwyuconfzy .gt_row_group_first td {
+#ufotwcngaa .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#fwyuconfzy .gt_row_group_first th {
+#ufotwcngaa .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#fwyuconfzy .gt_summary_row {
+#ufotwcngaa .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1322,16 +1322,16 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#fwyuconfzy .gt_first_summary_row {
+#ufotwcngaa .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#fwyuconfzy .gt_first_summary_row.thick {
+#ufotwcngaa .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#fwyuconfzy .gt_last_summary_row {
+#ufotwcngaa .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1341,7 +1341,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#fwyuconfzy .gt_grand_summary_row {
+#ufotwcngaa .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1351,7 +1351,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#fwyuconfzy .gt_first_grand_summary_row {
+#ufotwcngaa .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1361,7 +1361,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-top-color: #D3D3D3;
 }
 
-#fwyuconfzy .gt_last_grand_summary_row_top {
+#ufotwcngaa .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1371,11 +1371,11 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#fwyuconfzy .gt_striped {
+#ufotwcngaa .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#fwyuconfzy .gt_table_body {
+#ufotwcngaa .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1384,7 +1384,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#fwyuconfzy .gt_footnotes {
+#ufotwcngaa .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1398,7 +1398,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#fwyuconfzy .gt_footnote {
+#ufotwcngaa .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1407,7 +1407,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#fwyuconfzy .gt_sourcenotes {
+#ufotwcngaa .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1421,7 +1421,7 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#fwyuconfzy .gt_sourcenote {
+#ufotwcngaa .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1429,72 +1429,72 @@ Table&nbsp;2: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#fwyuconfzy .gt_left {
+#ufotwcngaa .gt_left {
   text-align: left;
 }
 
-#fwyuconfzy .gt_center {
+#ufotwcngaa .gt_center {
   text-align: center;
 }
 
-#fwyuconfzy .gt_right {
+#ufotwcngaa .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#fwyuconfzy .gt_font_normal {
+#ufotwcngaa .gt_font_normal {
   font-weight: normal;
 }
 
-#fwyuconfzy .gt_font_bold {
+#ufotwcngaa .gt_font_bold {
   font-weight: bold;
 }
 
-#fwyuconfzy .gt_font_italic {
+#ufotwcngaa .gt_font_italic {
   font-style: italic;
 }
 
-#fwyuconfzy .gt_super {
+#ufotwcngaa .gt_super {
   font-size: 65%;
 }
 
-#fwyuconfzy .gt_footnote_marks {
+#ufotwcngaa .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#fwyuconfzy .gt_asterisk {
+#ufotwcngaa .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#fwyuconfzy .gt_indent_1 {
+#ufotwcngaa .gt_indent_1 {
   text-indent: 5px;
 }
 
-#fwyuconfzy .gt_indent_2 {
+#ufotwcngaa .gt_indent_2 {
   text-indent: 10px;
 }
 
-#fwyuconfzy .gt_indent_3 {
+#ufotwcngaa .gt_indent_3 {
   text-indent: 15px;
 }
 
-#fwyuconfzy .gt_indent_4 {
+#ufotwcngaa .gt_indent_4 {
   text-indent: 20px;
 }
 
-#fwyuconfzy .gt_indent_5 {
+#ufotwcngaa .gt_indent_5 {
   text-indent: 25px;
 }
 
-#fwyuconfzy .katex-display {
+#ufotwcngaa .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#fwyuconfzy div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#ufotwcngaa div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 
@@ -1508,7 +1508,7 @@ table.gt_table tbody tr > * {
 <tr class="gt_col_headings header">
 <th id="year" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Year</th>
 <th id="Adults" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">Adults (25+)</th>
-<th id="Under25" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">Under-25</th>
+<th id="Under25" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">Under 25</th>
 <th id="AdultGap" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">Adult gap</th>
 </tr>
 </thead>
@@ -1583,23 +1583,23 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
 </figcaption>
 <div aria-describedby="tbl-sq3-fouryear-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="ugmzgntjub" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#ugmzgntjub table {
+<div id="rjcfgcoplt" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#rjcfgcoplt table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#ugmzgntjub thead, #ugmzgntjub tbody, #ugmzgntjub tfoot, #ugmzgntjub tr, #ugmzgntjub td, #ugmzgntjub th {
+#rjcfgcoplt thead, #rjcfgcoplt tbody, #rjcfgcoplt tfoot, #rjcfgcoplt tr, #rjcfgcoplt td, #rjcfgcoplt th {
   border-style: none;
 }
 
-#ugmzgntjub p {
+#rjcfgcoplt p {
   margin: 0;
   padding: 0;
 }
 
-#ugmzgntjub .gt_table {
+#rjcfgcoplt .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1625,12 +1625,12 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-left-color: #D3D3D3;
 }
 
-#ugmzgntjub .gt_caption {
+#rjcfgcoplt .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#ugmzgntjub .gt_title {
+#rjcfgcoplt .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1642,7 +1642,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-bottom-width: 0;
 }
 
-#ugmzgntjub .gt_subtitle {
+#rjcfgcoplt .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1654,7 +1654,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-top-width: 0;
 }
 
-#ugmzgntjub .gt_heading {
+#rjcfgcoplt .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1666,13 +1666,13 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#ugmzgntjub .gt_bottom_border {
+#rjcfgcoplt .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#ugmzgntjub .gt_col_headings {
+#rjcfgcoplt .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1687,7 +1687,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#ugmzgntjub .gt_col_heading {
+#rjcfgcoplt .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1707,7 +1707,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   overflow-x: hidden;
 }
 
-#ugmzgntjub .gt_column_spanner_outer {
+#rjcfgcoplt .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1719,15 +1719,15 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   padding-right: 4px;
 }
 
-#ugmzgntjub .gt_column_spanner_outer:first-child {
+#rjcfgcoplt .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#ugmzgntjub .gt_column_spanner_outer:last-child {
+#rjcfgcoplt .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#ugmzgntjub .gt_column_spanner {
+#rjcfgcoplt .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1739,11 +1739,11 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   width: 100%;
 }
 
-#ugmzgntjub .gt_spanner_row {
+#rjcfgcoplt .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#ugmzgntjub .gt_group_heading {
+#rjcfgcoplt .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1769,7 +1769,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   text-align: left;
 }
 
-#ugmzgntjub .gt_empty_group_heading {
+#rjcfgcoplt .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1784,15 +1784,15 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   vertical-align: middle;
 }
 
-#ugmzgntjub .gt_from_md > :first-child {
+#rjcfgcoplt .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#ugmzgntjub .gt_from_md > :last-child {
+#rjcfgcoplt .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#ugmzgntjub .gt_row {
+#rjcfgcoplt .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1811,7 +1811,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   overflow-x: hidden;
 }
 
-#ugmzgntjub .gt_stub {
+#rjcfgcoplt .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1824,7 +1824,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#ugmzgntjub .gt_stub_row_group {
+#rjcfgcoplt .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1838,15 +1838,15 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   vertical-align: top;
 }
 
-#ugmzgntjub .gt_row_group_first td {
+#rjcfgcoplt .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#ugmzgntjub .gt_row_group_first th {
+#rjcfgcoplt .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#ugmzgntjub .gt_summary_row {
+#rjcfgcoplt .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1856,16 +1856,16 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#ugmzgntjub .gt_first_summary_row {
+#rjcfgcoplt .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#ugmzgntjub .gt_first_summary_row.thick {
+#rjcfgcoplt .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#ugmzgntjub .gt_last_summary_row {
+#rjcfgcoplt .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1875,7 +1875,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#ugmzgntjub .gt_grand_summary_row {
+#rjcfgcoplt .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1885,7 +1885,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#ugmzgntjub .gt_first_grand_summary_row {
+#rjcfgcoplt .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1895,7 +1895,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-top-color: #D3D3D3;
 }
 
-#ugmzgntjub .gt_last_grand_summary_row_top {
+#rjcfgcoplt .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1905,11 +1905,11 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#ugmzgntjub .gt_striped {
+#rjcfgcoplt .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#ugmzgntjub .gt_table_body {
+#rjcfgcoplt .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1918,7 +1918,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-bottom-color: #D3D3D3;
 }
 
-#ugmzgntjub .gt_footnotes {
+#rjcfgcoplt .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1932,7 +1932,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#ugmzgntjub .gt_footnote {
+#rjcfgcoplt .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1941,7 +1941,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#ugmzgntjub .gt_sourcenotes {
+#rjcfgcoplt .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1955,7 +1955,7 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   border-right-color: #D3D3D3;
 }
 
-#ugmzgntjub .gt_sourcenote {
+#rjcfgcoplt .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1963,72 +1963,72 @@ Table&nbsp;3: WRITE YOUR TABLE CAPTION HERE
   padding-right: 5px;
 }
 
-#ugmzgntjub .gt_left {
+#rjcfgcoplt .gt_left {
   text-align: left;
 }
 
-#ugmzgntjub .gt_center {
+#rjcfgcoplt .gt_center {
   text-align: center;
 }
 
-#ugmzgntjub .gt_right {
+#rjcfgcoplt .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#ugmzgntjub .gt_font_normal {
+#rjcfgcoplt .gt_font_normal {
   font-weight: normal;
 }
 
-#ugmzgntjub .gt_font_bold {
+#rjcfgcoplt .gt_font_bold {
   font-weight: bold;
 }
 
-#ugmzgntjub .gt_font_italic {
+#rjcfgcoplt .gt_font_italic {
   font-style: italic;
 }
 
-#ugmzgntjub .gt_super {
+#rjcfgcoplt .gt_super {
   font-size: 65%;
 }
 
-#ugmzgntjub .gt_footnote_marks {
+#rjcfgcoplt .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#ugmzgntjub .gt_asterisk {
+#rjcfgcoplt .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#ugmzgntjub .gt_indent_1 {
+#rjcfgcoplt .gt_indent_1 {
   text-indent: 5px;
 }
 
-#ugmzgntjub .gt_indent_2 {
+#rjcfgcoplt .gt_indent_2 {
   text-indent: 10px;
 }
 
-#ugmzgntjub .gt_indent_3 {
+#rjcfgcoplt .gt_indent_3 {
   text-indent: 15px;
 }
 
-#ugmzgntjub .gt_indent_4 {
+#rjcfgcoplt .gt_indent_4 {
   text-indent: 20px;
 }
 
-#ugmzgntjub .gt_indent_5 {
+#rjcfgcoplt .gt_indent_5 {
   text-indent: 25px;
 }
 
-#ugmzgntjub .katex-display {
+#rjcfgcoplt .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#ugmzgntjub div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#rjcfgcoplt div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 
@@ -2042,7 +2042,7 @@ table.gt_table tbody tr > * {
 <tr class="gt_col_headings header">
 <th id="year" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Year</th>
 <th id="Adults" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">Adults (25+)</th>
-<th id="Under25" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">Under-25</th>
+<th id="Under25" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">Under 25</th>
 <th id="AdultGap" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">Adult gap</th>
 </tr>
 </thead>
