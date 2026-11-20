@@ -414,7 +414,7 @@ PLOT_DATA <- EVENT_FINAL |>
                                     "Four-year colleges (side check)")))
 
 p_event <- event_plot(PLOT_DATA, "sector", ylim = c(-40, 32),
-                      ylab = "CUNY vs SUNY: adult-to-under-25 gap\n(% difference since 2019)") +
+                      ylab = "CUNY vs SUNY: adult-to-under 25 gap\n(% difference since 2019)") +
     labs(
     title = "Adult Enrollment Gap Shows Different Patterns Across College Types",
     subtitle = "Community colleges are the main comparison; four-year colleges are a side check"
@@ -536,7 +536,7 @@ p_event2_anim <- ggplot(
 coord_cartesian(ylim = c(-35, 32)) +
   labs(
   title = "Adult Enrollment Recovery Differs Between CUNY and SUNY",
-    subtitle = "Community colleges: adults (25+) and under-25 enrollment relative to 2019 | Through {current_frame}",
+    subtitle = "Community colleges: adults (25+) and under 25 enrollment relative to 2019 | Through {current_frame}",
   x = NULL,
   y = "CUNY–SUNY relative enrollment\ndifference (%)",
   caption = paste(
@@ -646,7 +646,7 @@ make_results_table <- function(sector_name, base) {
     gt() |>
     cols_hide(c(sig_adults, sig_young, sig_gap, is_post, is_baseline)) |>
     cols_label(year = "Year", Adults = "Adults (25+)",
-               Under25 = "Under-25", AdultGap = "Adult gap") |>
+               Under25 = "Under 25", AdultGap = "Adult gap") |>
     cols_align("center", columns = c(Adults, Under25, AdultGap)) |>
     # explicit fill on EVERY row
     tab_style(cell_fill(color = "#ffffff"), cells_body(rows = !is_post)) |>
