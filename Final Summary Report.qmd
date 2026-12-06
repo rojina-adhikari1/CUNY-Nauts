@@ -1,0 +1,155 @@
+---
+title: "Final Group Summary Report"
+Subtitle: "CUNY-Nauts Report"
+authors: "Rojina Adhikari, David Ugalde, Pavel Samoilov, and Carolina Lenes Arreola"
+date: "December 17, 2026"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    theme: cosmo
+    code-fold: true
+    embed-resources: true
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+## Executive Summary & Motivation (~300 words)
+
+**CUNY Enrollment Trends from 2015 to 2025:** 
+
+We chose this topic as a general commitment with public education in NY and because some of the members of the team are international students who were impacted by major events like Covid-19 and political decisions. 
+
+To analyze our topic we stated the following Overarching Question,
+
+**How have major disruptions since 2015 coincided with changes in CUNY enrollment, and which student populations and institutions have experienced the greatest declines and recoveries?**  
+
+To comprehensively answer our Overarching Question, we broke the problem down into 4 interconnected Specific Questions (SQs):
+
+* **SQ1 ([Carolina Lenes Arreola] (link-to-individual-report-1.html)):** To what extent did COVID-19 disrupt CUNY enrollment compared to SUNY and local private colleges, and how did community and senior college trends diverge?.
+
+* **SQ2 ([Pavel Samoilov] (link-to-individual-report-2.html)):** How did CUNY nonresident enrollment trends relate to immigration policy changes and COVID-19 disruptions from 2015 to 2025?.
+
+* **SQ3 ([Rojina Adhikari](link-to-individual-report-3.html)):**  Did adult enrollment recover more strongly at CUNY community colleges than at SUNY after the launch of CUNY Reconnect?
+
+* **SQ4 ([David Ugalde](link-to-individual-report-4.html)):**  Did adult enrollment recover more strongly at CUNY community colleges than at SUNY after the launch of CUNY Reconnect?
+
+---
+
+## Situating Our Work in Prior Literature (~250 words)
+
+Before analyzing the data, we reviewed existing research and public reports on CUNY Enrollment and how major events impact college enrollment from 2015 to 2025. 
+
+* **What is already known:** 
+
+NYC Comptroller (2024). CUNY community college enrollment fell 26% between Fall 2019 and Fall 2023, compared with a 12% decline at senior colleges.**[Link to article]**
+
+AACC Data Points (2024). Nationally, the share of public community college students attending part-time increased from 58.9% in 2010 to 67.6% in 2022. **[link to article]**
+
+IIE Open Doors (2025). Documents recent national international-student enrollment trends, providing context for our immigration and visa-policy analysis.**[link to article]**
+
+* **The Gap:** No comparison have been completed among CUNY against SUNY and elite private institutions like Columbia or NYU. Every enrollment period (Pre-Covid-19, during Covid-19, and post Covid-19) has been studies separately. 
+
+* **Our Contribution:** Our project builds on prior research by examining CUNY enrollment trends, highlighting institutional differences and post-pandemic changes using benchmarks such as SUNY and Elite Private Universities. Our study compares trens prior to Covid-19, during Covid-19, and post Covid-19 for all institutions in CUNY and SUNY (Junior and Senior colleges), and private colleges.  
+
+---
+
+## Data Sources & Key Limitations (~250 words)
+
+To investigate our questions without relying on overly technical explanations, we combined 4 primary public datasets:
+
+**National Center for Education Statistics (NCES)-IPEDS-**
+Use: Fall Enrollment (EF2015A–EF2024A) & Institutional
+Characteristics (HD2024). All postsecondary schools
+Strength: Consistent, standardized reporting across CUNY,SUNY, and private universities.
+Limitation: Totals may include high-school dual-enrollment students, requiring filtering. Data is not current (Up to 2024). 
+
+**CUNY Student Data Book**
+Use: Official CUNY enrollment trends and campus demographics.
+Strength: Provides institution-specific data and helps validate enrollment totals.
+Limitation: Historical data accessibility and downloadable detail can vary across reports.
+
+**SUNY Enrollment Data**
+Use: SUNY trends in 2025, supplemented by IPEDS
+Strength: Allows comparison with CUNY-specific patterns from broader regional trends.
+Limitation: Differences in student populations and institutional types must be aligned.
+
+**CUNY Reconnect / Comeback**
+Use: Program reports and documentation to analyze institutional recovery initiatives.
+Strength: Provides key policy and timeline context for enrollment recovery efforts.
+Limitation: Broad enrollment shifts cannot be automatically attributed solely to programs.
+
+
+### Analytical Approach & Limitations
+
+Explain here how did we connect all the data?
+
+**Critical Limitations & Uncertainty:**
+
+* **[Limitation 1, e.g., Correlation vs. Causation / Missing Data]:** Explain what the data *cannot* tell us.
+
+* **Broader Implications:** Explain how this limitation affects how readers should interpret your final conclusions (e.g., "Because hospital data is aggregated by zip code, individual-level risk factors like air conditioning access cannot be isolated, meaning our results reflect neighborhood-level trends rather than individual medical risk").
+
+---
+
+## Key Findings Across Specific Questions (~600 words)
+
+*(Note: Maintain a single, unified editorial voice throughout this section rather than pasting differently styled paragraphs from each teammate.)*
+
+### 1. [Theme of SQ1]
+* **The Takeaway:** State the main finding clearly in plain language.
+* **The Evidence:** Reference your visual below. Explain what the reader is looking at and translate the numbers into meaningful domain context (e.g., instead of saying "a regression coefficient of -0.42," say "every 10% increase in tree cover corresponds to roughly 15 fewer heat-related ER visits per 10,000 residents").
+* **Uncertainty:** Mention confidence intervals, margins of error, or caveats specific to this finding.
+* *For full technical details, see [Team Member's Individual Report](link-to-sq1.html).*
+
+```{r}
+#| label: fig-sq1
+#| fig-cap: "[Clear, descriptive title explaining the takeaway of Figure 1]"
+
+# Insert code to render your polished, publication-ready plot (or include a static image via knitr::include_graphics("path/to/plot.png"))
+# Ensure consistent color palettes, fonts, and clear axis labels across all figures in the report.
+```
+
+### 2. [Theme of SQ2]
+* **The Takeaway:** [State finding clearly].
+* **The Evidence & Context:** [Explain the result in everyday terms].
+* **Uncertainty:** [Note limitations/uncertainty].
+* *For full technical details, see [Team Member's Individual Report](link-to-sq2.html).*
+
+### 3. [Theme of SQ3]
+* **The Takeaway:** [State finding clearly].
+* **The Evidence & Context:** [Explain the result in everyday terms].
+* **Uncertainty:** [Note limitations/uncertainty].
+* *For full technical details, see [Team Member's Individual Report](link-to-sq3.html).*
+
+---
+
+## Synthesis: Answering the Overarching Question (~400 words)
+
+*(Rubric Alert: This section is worth **20 out of 75 points**. Do not simply summarize SQ1, SQ2, and SQ3 in a list. You must combine them into a unified quantitative story.)*
+
+When we bring our individual analyses together, a clear answer to **[Restate Overarching Question]** emerges:
+
+1. **Combining the Quantitative Pieces:** Show how the numbers from SQ1, SQ2, and SQ3 interact. *(e.g., "While SQ1 showed that low-income neighborhoods have 30% less tree canopy, and SQ2 proved that hotter blocks see higher ER admissions, combining both datasets reveals that targeting just the top 15 high-risk neighborhoods could prevent an estimated X% of city-wide heat emergencies.")*
+2. **Visualizing the Big Picture:** Include one integrative figure or summary table that pulls data across multiple SQs together to directly prove your OQ.
+
+```{r}
+#| label: fig-synthesis
+#| fig-cap: "[Integrative visualization connecting your Specific Questions to the Overarching Question]"
+
+# Insert your overarching synthesis visual here.
+```
+
+---
+
+## Conclusion & Next Steps (~200 words)
+
+**Summary of Impact:** Wrap up with a 2–3 sentence takeaway reinforcing why your findings matter to policymakers, stakeholders, or the general public.
+
+**Future Directions:** Based on your findings and data limitations, propose 2–3 concrete next steps:
+* **Data Improvements:** What additional data should future researchers collect to overcome your current limitations?
+* **Policy / Practical Action:** What specific, real-world action should decision-makers take based on your quantitative synthesis?
+
+
