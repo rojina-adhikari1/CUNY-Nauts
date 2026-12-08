@@ -314,9 +314,7 @@ db_files <- list.files("data_manual", pattern = "^cuny_.+_fall\\d{4}\\.csv$",
                        full.names = TRUE)
 db_files <- db_files[!grepl("^cuny_age_", basename(db_files))]
 
-if (length(db_files) == 0) {
-  message("No CUNY Data Book files in data_manual/ yet.")
-  } else {
+if (length(db_files) == 0) {message("No CUNY Data Book files in data_manual/ yet.")}else {
   message("CUNY Data Book files found: ",
           paste(basename(db_files), collapse = ", "))
   
@@ -342,23 +340,24 @@ if (length(db_files) == 0) {
           group_by(measure, year, category) |>
           summarize(students = sum(students), .groups = "drop"),
         n = Inf)
-  
-  
-  
-  # ===== CHUNK F: Check — CUNY Data Book vs IPEDS by college, Fall 2024 =====
-  if (exists("CUNY_DATABOOK")) {
-    message("\nCheck 4: CUNY Data Book vs IPEDS by college, Fall 2024")
-    print(CUNY_DATABOOK |>
-            filter(year == 2024, category == "Grand Total") |>
-            select(institution_id, institution_name, databook = students) |>
-            inner_join(ENROLL_DETAIL |>
-                         filter(year == 2024, level == "All students",
-                                attendance == "All") |>
-                         select(institution_id, ipeds = total),
-                       by = "institution_id") |>
-            mutate(pct_diff = round((databook - ipeds) / ipeds * 100, 1)) |>
-            select(-institution_id) |>
-            arrange(desc(abs(pct_diff))),
-          n = Inf)
-  }
-  
+}
+
+
+
+# ===== CHUNK F: Check — CUNY Data Book vs IPEDS by college, Fall 2024 =====
+if (exists("CUNY_DATABOOK")) {
+  message("\nCheck 4: CUNY Data Book vs IPEDS by college, Fall 2024")
+  print(CUNY_DATABOOK |>
+          filter(year == 2024, category == "Grand Total") |>
+          select(institution_id, institution_name, databook = students) |>
+          inner_join(ENROLL_DETAIL |>
+                       filter(year == 2024, level == "All students",
+                              attendance == "All") |>
+                       select(institution_id, ipeds = total),
+                     by = "institution_id") |>
+          mutate(pct_diff = round((databook - ipeds) / ipeds * 100, 1)) |>
+          select(-institution_id) |>
+          arrange(desc(abs(pct_diff))),
+        n = Inf)
+}
+
