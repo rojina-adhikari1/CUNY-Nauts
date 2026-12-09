@@ -1,13 +1,24 @@
 
 ## SQ2: Immigration Policy & Non-Resident Enrollment
 
-How did CUNY nonresident enrollment trends relate to immigration policy changes and COVID-19 disruptions from 2015 to 2025?
+**How did CUNY nonresident enrollment trends relate to immigration policy changes and COVID-19 disruptions from 2015 to 2025?**
 
 This section examines CUNY nonresident enrollment trends using fall enrollment data from the Integrated Postsecondary Education Data System (IPEDS) (National Center for Education Statistics, n.d.) and worldwide F-1 visa issuance and refusal statistics from the U.S. Department of State (n.d.). To provide a broader institutional perspective, the analysis compares CUNY with SUNY and New York private nonprofit institutions. The quantitative analysis covers 2015–2024, while immigration policy developments in 2025 are discussed qualitatively. The analysis focuses on identifying historical patterns and institutional differences rather than establishing causal relationships.
 
+### Data Preparation
+
+#### Data Sources and Visa Processing
+
+The analysis combines shared IPEDS enrollment data with worldwide F-1 visa issuance and refusal counts for 2015–2024. The refusal share is calculated by dividing reported refusals by the sum of issuances and refusals.
+
 ```{r}
-#| label: sq2-setup
-#| include: false
+#| label: sq2-data-sources
+#| echo: true
+#| code-fold: true
+#| code-summary: "Show data loading and visa calculations"
+#| output: false
+#| message: false
+#| warning: false
 
 library(tidyverse)
 
@@ -16,11 +27,6 @@ library(tidyverse)
 if (!exists("IPEDS") || !exists("CUNY_IPEDS")) {
   source("00_data.R")
 }
-```
-
-```{r}
-#| label: sq2-load-visa-data
-#| include: false
 
 # Importing the worldwide F-1 visa counts. Checking its columns and types
 
@@ -31,11 +37,6 @@ f1_data <- readr::read_csv(
 )
 
 glimpse(f1_data)
-```
-
-```{r}
-#| label: sq2-visa-refusal-data
-#| include: false
 
 # Calculating the share of reported visa decisions classified as refusals.
 
@@ -54,9 +55,18 @@ sq2_refusal_data <- f1_data %>%
   )
 ```
 
+#### CUNY Enrollment and Data Integration
+
+Undergraduate and graduate enrollment records are aggregated by year, excluding separate first-year undergraduate records to avoid double counting. Annual nonresident counts and shares are then combined with visa statistics by year.
+
 ```{r}
-#| label: sq2-annual-cuny-enrollment
-#| include: false
+#| label: sq2-enrollment-preparation
+#| echo: true
+#| code-fold: true
+#| code-summary: "Show enrollment preparation code"
+#| output: false
+#| message: false
+#| warning: false
 
 # Aggregating undergraduate and graduate CUNY enrollment by year
 # Excluding first-year undergraduate records to avoid counting them  twice
@@ -86,10 +96,6 @@ cuny_annual <- CUNY_IPEDS %>%
   )
 
 print(cuny_annual, n = Inf)
-```
-```{r}
-#| label: sq2-combine-data
-#| include: false
 
 # Joining annual CUNY totals to worldwide visa counts by year
 # Renaming visa fields for clarity
@@ -108,9 +114,19 @@ sq2_combined <- cuny_annual %>%
 
 print(sq2_combined, n = Inf)
 ```
+
+#### Institutional Comparison and Indexing
+
+The 2024 IPEDS institutional directory is used to identify SUNY and New York private nonprofit institutions. The comparison includes 59 SUNY institutions and 178 private nonprofit institutions with consistent historical coverage. Each series is indexed to its own 2015 value (2015 = 100) to compare relative changes over time.
+
 ```{r}
-#| label: sq2-four-series-data
-#| include: false
+#| label: sq2-comparison-preparation
+#| echo: true
+#| code-fold: true
+#| code-summary: "Show institutional comparison and indexing code"
+#| output: false
+#| message: false
+#| warning: false
 
 # Creating institutional groups using the 2024 IPEDS directory, aggregate their historical, combining them with CUNY and worldwide visa issuance
 
@@ -220,12 +236,6 @@ sq2_four_series <- bind_rows(
     index = students / students[year == 2015] * 100
   ) %>%
   ungroup()
-```
-
-
-```{r}
-#| label: sq2-visa-enrollment-trends
-#| include: false
 
 # Preparing the two-series comparison 
 
@@ -260,7 +270,9 @@ sq2_indexed <- sq2_combined %>%
 
 ```{r}
 #| label: sq2-annotated-trends
-#| echo: false
+#| echo: true
+#| code-fold: true
+#| code-summary: "Show visa and enrollment chart code"
 #| fig-width: 13
 #| fig-height: 7.5
 #| fig-align: center
@@ -416,7 +428,9 @@ scale_color_manual(
 
 ```{r}
 #| label: sq2-visa-refusal-trends
-#| echo: false
+#| echo: true
+#| code-fold: true
+#| code-summary: "Show visa refusal chart code"
 #| fig-width: 13
 #| fig-height: 7.5
 #| fig-align: center
@@ -557,7 +571,9 @@ ggplot(
 
 ```{r}
 #| label: sq2-public-private-comparison
-#| echo: false
+#| echo: true
+#| code-fold: true
+#| code-summary: "Show institutional comparison chart code"
 #| fig-width: 13
 #| fig-height: 7.5
 #| fig-align: center
@@ -709,10 +725,14 @@ labs(
 print(sq2_comparison_plot)
 ```
 
+### Animated Comparison of Nonresident Enrollment Trends
+
 ```{r}
 #| label: sq2-animation-source
+#| echo: true
+#| code-fold: true
+#| code-summary: "Show animation generation code"
 #| eval: false
-#| echo: false
 
 # Defining and exporting an animated version of the four-series comparison
 
@@ -885,15 +905,15 @@ anim_save(
 sq2_animation
 ```
 
-### Animated Comparison of Nonresident Enrollment Trends
-
 ![](sq2_animation.gif){width=100%}
 
 ### Nonresident Enrollment Change by Institution Type
 
 ```{r}
 #| label: sq2-diverging-bar-chart
-#| echo: false
+#| echo: true
+#| code-fold: true
+#| code-summary: "Show enrollment change chart code"
 #| fig-width: 11
 #| fig-height: 4
 #| fig-align: center
@@ -1010,7 +1030,12 @@ print(sq2_bar_plot)
 
 ```{r}
 #| label: sq2-summary-statistics
-#| include: false
+#| echo: true
+#| code-fold: true
+#| code-summary: "Show summary statistics code"
+#| output: false
+#| message: false
+#| warning: false
 
 # Setting the variables for inline citation
 
@@ -1059,8 +1084,12 @@ sq2_refusal_share <- function(yr) {
 
 ```{r}
 #| label: sq2-sector-change-statistics
-#| echo: false
-#| include: false
+#| echo: true
+#| code-fold: true
+#| code-summary: "Show sector change calculations"
+#| output: false
+#| message: false
+#| warning: false
 
 # Calculating long-run changes relative to 2015 and 2019 storing the results for inline citation
 
@@ -1172,3 +1201,9 @@ U.S. Department of State. (2025c, September 18). *Interview waiver update Septem
 U.S. Department of State. (2025d, June 6). *Suspension of visa issuance to foreign nationals to protect the United States from foreign terrorists and other national security and public safety threats.* [Department of State announcement](https://travel.state.gov/en/newsroom/visas/2025/suspension-of-visa-issuance-to-foreign-nationals-to-protect-the-united-states-from-foreign-terrorists-and-other-national-security-and-public-safety-threats.html).
 
 U.S. Immigration and Customs Enforcement. (2023, May 11). *Termination of SEVP COVID-19 flexibilities* (Broadcast Message No. 2305-04). [SEVP Broadcast Message](https://www.ice.gov/doclib/sevis/pdf/bcm2305-04.pdf).
+
+
+::: {.callout-note title="AI Usage Statement" collapse="true"}
+
+ChatGPT was used to help write, analyze, and improve code in this project, but all non-code text was written without the use of any Generative AI tools. Additionally, ChatGPT was used to check grammar, punctuation, collocations used, and spelling.
+:::
