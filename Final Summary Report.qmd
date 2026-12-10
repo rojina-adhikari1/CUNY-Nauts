@@ -118,10 +118,13 @@ Explain here how did we connect all the data?
 * **Uncertainty:** [Note limitations/uncertainty].
 * *For full technical details, see [Team Member's Individual Report](link-to-sq2.html).*
 
-### 3. [Theme of SQ3]
-* **The Takeaway:** [State finding clearly].
-* **The Evidence & Context:** [Explain the result in everyday terms].
-* **Uncertainty:** [Note limitations/uncertainty].
+### 3. SQ3: Adult Enrollment Recovery and CUNY Reconnect
+* **The Takeaway:** After CUNY Reconnect launched in Fall 2022, adult undergraduate enrollment at CUNY community colleges did not show stronger recovery than at SUNY community colleges.
+
+* **The Evidence & Context:** Using 2019 as the pre-pandemic baseline, we compared enrollment changes among adult (25+) and younger (under 25) undergraduate students. CUNY's adult-to-younger enrollment ratio changed relative to SUNY's by +3.2% in 2022, −4.9% in 2023, and −3.2% in 2024. Examined separately, adult enrollment changes at CUNY lagged behind SUNY by approximately 12% in 2022 and 2023 and 11% in 2024.
+
+* **Uncertainty:** Although the negative differences in adult enrollment were statistically significant, changes in the adult-to-younger enrollment ratio were not. Differences in earlier enrollment trends and the selection of colleges also affect the results. Since the data do not identify individual Reconnect participants, we cannot determine the program's direct impact.
+ 
 * *For full technical details, see [Team Member's Individual Report](link-to-sq3.html).*
 
 ---
