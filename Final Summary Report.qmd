@@ -123,7 +123,7 @@ Explain here how did we connect all the data?
 
 * **The Evidence & Context:** Using 2019 as the pre-pandemic baseline, we compared enrollment changes among adult (25+) and younger (under 25) undergraduate students. CUNY's adult-to-younger enrollment ratio changed relative to SUNY's by +3.2% in 2022, −4.9% in 2023, and −3.2% in 2024. Examined separately, adult enrollment changes at CUNY lagged behind SUNY by approximately 12% in 2022 and 2023 and 11% in 2024.
 
-* **Uncertainty:** Although the negative differences in adult enrollment were statistically significant, changes in the adult-to-younger enrollment ratio were not. Differences in earlier enrollment trends and the selection of colleges also affect the results. Since the data do not identify individual Reconnect participants, we cannot determine the program's direct impact.
+* **Uncertainty:** Adult enrollment differences between CUNY and SUNY were statistically significant, but changes in the relative adult-to-younger enrollment ratio were not. Differences in earlier enrollment trends and the selection of colleges also affect the results. Since the data do not identify individual Reconnect participants, we cannot measure the program's direct impact.
  
 * *For full technical details, see [Team Member's Individual Report](link-to-sq3.html).*
 
