@@ -1,0 +1,1209 @@
+
+## SQ2: Immigration Policy & Non-Resident Enrollment
+
+**How did CUNY nonresident enrollment trends relate to immigration policy changes and COVID-19 disruptions from 2015 to 2025?**
+
+This section examines CUNY nonresident enrollment trends using fall enrollment data from the Integrated Postsecondary Education Data System (IPEDS) (National Center for Education Statistics, n.d.) and worldwide F-1 visa issuance and refusal statistics from the U.S. Department of State (n.d.). To provide a broader institutional perspective, the analysis compares CUNY with SUNY and New York private nonprofit institutions. The quantitative analysis covers 2015–2024, while immigration policy developments in 2025 are discussed qualitatively. The analysis focuses on identifying historical patterns and institutional differences rather than establishing causal relationships.
+
+### Data Preparation
+
+#### Data Sources and Visa Processing
+
+The analysis combines shared IPEDS enrollment data with worldwide F-1 visa issuance and refusal counts for 2015–2024. The refusal share is calculated by dividing reported refusals by the sum of issuances and refusals.
+
+```{r}
+#| label: sq2-data-sources
+#| echo: true
+#| code-fold: true
+#| code-summary: "Show data loading and visa calculations"
+#| output: false
+#| message: false
+#| warning: false
+
+library(tidyverse)
+
+# Checking for shared data objects before running the script
+
+if (!exists("IPEDS") || !exists("CUNY_IPEDS")) {
+  source("00_data.R")
+}
+
+# Importing the worldwide F-1 visa counts. Checking its columns and types
+
+# Read the project-relative file; suppress the column-type message, not the data itself.
+f1_data <- readr::read_csv(
+  "data/visa/f1_visa_2015_2024.csv",
+  show_col_types = FALSE
+)
+
+glimpse(f1_data)
+
+# Calculating the share of reported visa decisions classified as refusals.
+
+sq2_refusal_data <- f1_data %>%
+  mutate(
+    total_decisions = issued + refused,
+    refusal_share = refused / total_decisions * 100
+  ) %>%
+
+  select(
+    year,
+    issued,
+    refused,
+    total_decisions,
+    refusal_share
+  )
+```
+
+#### CUNY Enrollment and Data Integration
+
+Undergraduate and graduate enrollment records are aggregated by year, excluding separate first-year undergraduate records to avoid double counting. Annual nonresident counts and shares are then combined with visa statistics by year.
+
+```{r}
+#| label: sq2-enrollment-preparation
+#| echo: true
+#| code-fold: true
+#| code-summary: "Show enrollment preparation code"
+#| output: false
+#| message: false
+#| warning: false
+
+# Aggregating undergraduate and graduate CUNY enrollment by year
+# Excluding first-year undergraduate records to avoid counting them  twice
+# Calculating  nonresident enrollment
+
+cuny_annual <- CUNY_IPEDS %>%
+  filter(
+    level %in% c("all undergrad", "all graduate")
+  ) %>%
+
+  group_by(year) %>%
+
+  summarise(
+    nonresident_students = sum(
+      enrollment_m_nral + enrollment_f_nral,
+      na.rm = TRUE
+    ),
+    total_students = sum(total, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+
+  mutate(
+    nonresident_pct = round(
+      nonresident_students / total_students * 100,
+      2
+    )
+  )
+
+print(cuny_annual, n = Inf)
+
+# Joining annual CUNY totals to worldwide visa counts by year
+# Renaming visa fields for clarity
+
+sq2_combined <- cuny_annual %>%
+  inner_join(
+    f1_data %>%
+      select(year, issued, refused),
+    by = "year"
+  ) %>%
+  
+  rename(
+    f1_issued = issued,
+    f1_refused = refused
+  )
+
+print(sq2_combined, n = Inf)
+```
+
+#### Institutional Comparison and Indexing
+
+The 2024 IPEDS institutional directory is used to identify SUNY and New York private nonprofit institutions. The comparison includes 59 SUNY institutions and 178 private nonprofit institutions with consistent historical coverage. Each series is indexed to its own 2015 value (2015 = 100) to compare relative changes over time.
+
+```{r}
+#| label: sq2-comparison-preparation
+#| echo: true
+#| code-fold: true
+#| code-summary: "Show institutional comparison and indexing code"
+#| output: false
+#| message: false
+#| warning: false
+
+# Creating institutional groups using the 2024 IPEDS directory, aggregate their historical, combining them with CUNY and worldwide visa issuance
+
+hd_file <- "data/ipeds/hd2024.csv.zip"
+
+hd_csv <- unzip(hd_file, list = TRUE)$Name
+hd_csv <- hd_csv[grepl("\\.csv$", hd_csv, ignore.case = TRUE)][1]
+
+hd2024 <- readr::read_csv(
+  unz(hd_file, hd_csv),
+  show_col_types = FALSE
+)
+
+# Identifying SUNY candidates among NY public institutions
+
+suny_candidates <- hd2024 %>%
+  filter(
+    STABBR == "NY",
+    CONTROL == 1,
+    ICLEVEL %in% c(1, 2),
+    !grepl("CUNY", INSTNM, ignore.case = TRUE),
+    !grepl("United States", INSTNM, ignore.case = TRUE),
+    !grepl("System Office", INSTNM, ignore.case = TRUE),
+    !grepl("BOCES", INSTNM, ignore.case = TRUE)
+  )
+
+# Calculating SUNY nonresident enrollment
+
+suny_coverage <- IPEDS %>%
+  filter(
+    institution_id %in% suny_candidates$UNITID,
+    level %in% c("all undergrad", "all graduate")
+  ) %>%
+  group_by(year) %>%
+  summarise(
+    nonresident_students = sum(
+      enrollment_m_nral + enrollment_f_nral,
+      na.rm = TRUE
+    ),
+    .groups = "drop"
+  )
+
+# Identifying NY private nonprofit colleges
+
+private_ny_ids <- hd2024 %>%
+  filter(
+    STABBR == "NY",
+    CONTROL == 2,
+    ICLEVEL %in% c(1, 2)
+  ) %>%
+  pull(UNITID)
+
+# Keeping institutions represented in all 10 years
+
+private_consistent_ids <- IPEDS %>%
+  filter(
+    institution_id %in% private_ny_ids,
+    level %in% c("all undergrad", "all graduate")
+  ) %>%
+  group_by(institution_id) %>%
+  summarise(
+    years_present = n_distinct(year),
+    .groups = "drop"
+  ) %>%
+  filter(years_present == 10) %>%
+  pull(institution_id)
+
+# Calculating private nonprofit enrollment
+
+private_consistent <- IPEDS %>%
+  filter(
+    institution_id %in% private_consistent_ids,
+    level %in% c("all undergrad", "all graduate")
+  ) %>%
+  group_by(year) %>%
+  summarise(
+    nonresident_students = sum(
+      enrollment_m_nral + enrollment_f_nral,
+      na.rm = TRUE
+    ),
+    .groups = "drop"
+  )
+
+# Combining all four series and index to 2015
+
+sq2_four_series <- bind_rows(
+  cuny_annual %>%
+    transmute(year, series = "CUNY",
+              students = nonresident_students),
+
+  suny_coverage %>%
+    transmute(year, series = "SUNY",
+              students = nonresident_students),
+
+  private_consistent %>%
+    transmute(year, series = "NY Private Nonprofit",
+              students = nonresident_students),
+
+  f1_data %>%
+    transmute(year, series = "Worldwide F-1 Visas Issued",
+              students = issued)
+) %>%
+
+  group_by(series) %>%
+  arrange(year, .by_group = TRUE) %>%
+  mutate(
+    index = students / students[year == 2015] * 100
+  ) %>%
+  ungroup()
+
+# Preparing the two-series comparison 
+
+sq2_indexed <- sq2_combined %>%
+  arrange(year) %>%
+  mutate(
+    cuny_index = nonresident_students /
+      nonresident_students[year == 2015] * 100,
+    f1_index = f1_issued /
+      f1_issued[year == 2015] * 100
+  ) %>%
+  select(year, cuny_index, f1_index) %>%
+
+  pivot_longer(
+    cols = c(cuny_index, f1_index),
+    names_to = "series",
+    values_to = "index"
+  ) %>%
+
+  # Chabging the names
+
+  mutate(
+    series = recode(
+      series,
+      cuny_index = "CUNY Non-Resident Enrollment",
+      f1_index = "Worldwide F-1 Visas Issued"
+    )
+  )
+```
+
+### F-1 Visa Issuance and CUNY Nonresident Enrollment
+
+```{r}
+#| label: sq2-annotated-trends
+#| echo: true
+#| code-fold: true
+#| code-summary: "Show visa and enrollment chart code"
+#| fig-width: 13
+#| fig-height: 7.5
+#| fig-align: center
+#| fig-cap: "Worldwide F-1 visa issuance and CUNY Non-Resident Alien enrollment, indexed to 2015."
+
+# Graphing the indexed CUNY and worldwide visa trends
+
+library(tidyverse)
+
+# Defining period boundaries
+
+periods <- tibble(
+  xmin = c(2015, 2019.5, 2021.5),
+  xmax = c(2019.5, 2021.5, 2024.5),
+  period = c(
+    "Pre-COVID",
+    "COVID disruption",
+    "Recovery"
+  )
+)
+
+# Mapping each historical phase to a background color
+
+period_colors <- c(
+  "Pre-COVID" = "#AEBFD1",
+  "COVID disruption" = "#E9AC66",
+  "Recovery" = "#8FC5A0"
+)
+
+policy_events <- tibble(
+  year = c(2017, 2019, 2020, 2023),
+  label = c(
+    "Travel ban",
+    "Social-media\nscreening",
+    "COVID travel\nrestrictions",
+    "End of F-1\nCOVID rules"
+  )
+)
+
+# Mapping year to the horizontal axis
+
+ggplot(
+  sq2_indexed,
+  aes(x = year, y = index, color = series)
+) +
+
+  geom_rect(
+    data = periods,
+    aes(
+      xmin = xmin,
+      xmax = xmax,
+      ymin = -Inf,
+      ymax = Inf,
+      fill = period
+    ),
+    inherit.aes = FALSE,
+    alpha = 0.42
+  ) +
+
+  scale_fill_manual(
+    values = period_colors,
+    guide = "none"
+  ) +
+
+# Connecting annual observations with straight line segments
+geom_line(linewidth = 1.2) +
+
+scale_color_manual(
+  values = c(
+    "CUNY Non-Resident Enrollment" = "#E76F51",
+    "Worldwide F-1 Visas Issued" = "#9254DE"
+  )
+) +
+
+  geom_text(
+    data = policy_events,
+    aes(
+      x = year,
+      y = -9,
+      label = label
+    ),
+    inherit.aes = FALSE,
+    color = "gray25",
+    size = 3.2,
+    lineheight = 0.95,
+    vjust = 0.5
+  ) +
+
+  scale_x_continuous(
+    breaks = 2015:2024,
+    limits = c(2015, 2024.5),
+    expand = c(0, 0)
+  ) +
+
+  scale_y_continuous(
+    limits = c(-14, 110),
+    breaks = seq(0, 100, 20),
+    expand = c(0, 0)
+  ) +
+
+  labs(
+    title = "F-1 Visa Issuance vs. CUNY Non-Resident Enrollment",
+    x = NULL,
+    y = "Index (2015 = 100)",
+    color = NULL,
+    caption = paste(
+      "Sources: IPEDS (CUNY Non-Resident Alien enrollment); U.S. Department of State, Nonimmigrant Visa Statistics.",
+      "CUNY: undergraduate and graduate fall enrollment; F-1 visas: worldwide fiscal-year issuances.",
+      "Series indexed to 2015 = 100.",
+      sep = "\n"
+    )
+  ) +
+
+  theme_minimal(base_size = 12) +
+  theme(
+    panel.grid.major = element_blank(),
+    panel.grid.minor = element_blank(),
+    panel.border = element_blank(),
+
+    axis.line = element_blank(),
+    axis.ticks = element_blank(),
+
+    axis.text.x = element_text(
+      size = 9,
+      color = "gray20"
+    ),
+
+    axis.text.y = element_text(
+      color = "gray30"
+    ),
+
+    legend.position = "bottom",
+    legend.text = element_text(size = 10),
+
+    plot.title = element_text(
+      face = "bold",
+      size = 15
+    ),
+
+    plot.caption = element_text(
+      color = "gray45",
+      hjust = 0,
+      size = 8
+    ),
+
+    plot.caption.position = "plot",
+
+    plot.margin = margin(15, 20, 15, 20)
+  )
+```
+
+### Worldwide F-1 Visa Refusal Trends
+
+```{r}
+#| label: sq2-visa-refusal-trends
+#| echo: true
+#| code-fold: true
+#| code-summary: "Show visa refusal chart code"
+#| fig-width: 13
+#| fig-height: 7.5
+#| fig-align: center
+
+# Plotting the worldwide refusal data
+
+sq2_refusal_labels <- sq2_refusal_data %>%
+  filter(
+    year == min(year) |
+    refusal_share == min(refusal_share) |
+    refusal_share == max(refusal_share)
+  )
+
+ggplot(
+  sq2_refusal_data,
+  aes(x = year, y = refusal_share)
+) +
+
+  geom_rect(
+    data = periods %>%
+  mutate(xmin = if_else(xmin == 2015, 2014.5, xmin)),
+    aes(
+      xmin = xmin,
+      xmax = xmax,
+      ymin = -Inf,
+      ymax = Inf,
+      fill = period
+    ),
+    inherit.aes = FALSE,
+    alpha = 0.42
+  ) +
+
+  scale_fill_manual(
+    values = period_colors,
+    guide = "none"
+  ) +
+
+  geom_line(
+    color = "#9254DE",
+    linewidth = 1.3
+  ) +
+
+  geom_point(
+    data = sq2_refusal_labels,
+    color = "#9254DE",
+    size = 3
+  ) +
+
+  # Formatting key values to one decimal place
+
+  geom_text(
+  data = sq2_refusal_labels,
+  aes(
+    label = sprintf("%.1f%%", refusal_share),
+    vjust = if_else(year == 2021, 2, -1.5)
+  ),
+  color = "#9254DE",
+  fontface = "bold",
+  size = 4
+) +
+
+  geom_text(
+    data = policy_events,
+    aes(
+      x = year,
+      y = -4,
+      label = label
+    ),
+    inherit.aes = FALSE,
+    color = "gray25",
+    size = 3.2,
+    lineheight = 0.95
+  ) +
+
+  scale_x_continuous(
+    breaks = 2015:2024,
+    limits = c(2014.5, 2024.5),
+    expand = c(0, 0)
+  ) +
+
+  scale_y_continuous(
+    limits = c(-7, 50),
+    breaks = seq(0, 50, 10),
+    labels = function(x) paste0(x, "%"),
+    expand = c(0, 0)
+  ) +
+
+  labs(
+    title = "Worldwide F-1 Visa Refusal Share",
+    subtitle = "Reported refusals as a share of issuances and refusals, FY2015–2024",
+    x = NULL,
+    y = "Refusal share",
+    caption = paste(
+      "Source: U.S. Department of State, Nonimmigrant Visa Statistics.",
+      "Refusal share = refusals / (issuances + refusals).",
+      sep = "\n"
+    )
+  ) +
+
+  theme_minimal(base_size = 12) +
+
+  theme(
+    panel.grid = element_blank(),
+    panel.border = element_blank(),
+    axis.line = element_blank(),
+    axis.ticks = element_blank(),
+
+    axis.text.x = element_text(
+      size = 9,
+      color = "gray20"
+    ),
+
+    axis.text.y = element_text(
+      color = "gray30"
+    ),
+
+    plot.title = element_text(
+      face = "bold",
+      size = 16
+    ),
+
+    plot.subtitle = element_text(
+      color = "gray35"
+    ),
+
+    plot.caption = element_text(
+      color = "gray45",
+      hjust = 0,
+      size = 8
+    ),
+
+    plot.caption.position = "plot",
+    plot.margin = margin(15, 20, 15, 20)
+  )
+```
+
+### Public vs. Private Nonresident Enrollment Trends
+
+```{r}
+#| label: sq2-public-private-comparison
+#| echo: true
+#| code-fold: true
+#| code-summary: "Show institutional comparison chart code"
+#| fig-width: 13
+#| fig-height: 7.5
+#| fig-align: center
+
+# Comparing the trends of three  groups and worldwide F-1 issuance
+
+comparison_periods <- tibble(
+  xmin = c(2015, 2019.5, 2021.5),
+  xmax = c(2019.5, 2021.5, 2024.5),
+  period = c(
+    "Pre-COVID",
+    "COVID disruption",
+    "Recovery"
+  )
+)
+
+comparison_period_colors <- c(
+  "Pre-COVID" = "#AEBFD1",
+  "COVID disruption" = "#E9AC66",
+  "Recovery" = "#8FC5A0"
+)
+
+# Adding policy labels
+
+comparison_policies <- tibble(
+  year = c(2017, 2019, 2020, 2023),
+  label = c(
+    "Travel ban",
+    "Social-media\nscreening",
+    "COVID travel\nrestrictions",
+    "End of F-1\nCOVID rules"
+  )
+)
+
+sq2_comparison_plot <- ggplot(
+  sq2_four_series,
+  aes(
+    x = year,
+    y = index,
+    color = series,
+    group = series
+  )
+) +
+
+  geom_rect(
+    data = comparison_periods,
+    aes(
+      xmin = xmin,
+      xmax = xmax,
+      fill = period
+    ),
+    ymin = -Inf,
+    ymax = Inf,
+    inherit.aes = FALSE,
+    alpha = 0.42
+  ) +
+
+  scale_fill_manual(
+    values = comparison_period_colors,
+    guide = "none"
+  ) +
+
+  geom_line(
+    linewidth = 1.3
+  ) +
+
+  scale_color_manual(
+    values = c(
+      "CUNY" = "#E76F51",
+      "SUNY" = "#457B9D",
+      "NY Private Nonprofit" = "#5B8F43",
+      "Worldwide F-1 Visas Issued" = "#9254DE"
+    )
+  ) +
+
+  geom_text(
+  data = comparison_policies,
+  aes(
+    x = year,
+    y = 0,
+    label = label
+  ),
+  inherit.aes = FALSE,
+  color = "gray25",
+  size = 3.2,
+  lineheight = 0.95,
+  vjust = -0.5
+) +
+
+ scale_x_continuous(
+  breaks = 2015:2024,
+  limits = c(2015, 2024.5),
+  expand = c(0, 0)
+) +
+
+  scale_y_continuous(
+  limits = c(0, 145),
+  breaks = seq(0, 125, 25),
+  expand = c(0, 0)
+) +
+
+labs(
+  title = "Nonresident Enrollment Trends: Public vs. Private Colleges",
+  subtitle = "New York institutions and worldwide F-1 visa issuance, 2015–2024",
+  x = NULL,
+  y = "Index (2015 = 100)",
+  color = NULL,
+  caption = paste(
+    "Sources: IPEDS; U.S. Department of State, Nonimmigrant Visa Statistics.",
+    sprintf(
+      "Fixed longitudinal cohorts: %d NY private nonprofit institutions and %d SUNY institutions.",
+      length(private_consistent_ids),
+      nrow(suny_candidates)
+    ),
+    "Background: pre-COVID (2015–2019), COVID disruption (2020–2021), recovery (2022–2024).",
+    "IPEDS fall enrollment and worldwide fiscal-year visa issuance are different measures.",
+    sep = "\n"
+  )
+) +
+
+  theme_minimal(base_size = 12) +
+
+  theme(
+    panel.grid = element_blank(),
+    axis.line = element_blank(),
+    axis.ticks = element_blank(),
+
+    plot.title = element_text(
+      face = "bold",
+      size = 16
+    ),
+
+    plot.subtitle = element_text(
+      color = "gray35"
+    ),
+
+    legend.position = "bottom",
+    legend.text = element_text(size = 10),
+
+    plot.caption = element_text(
+      color = "gray45",
+      hjust = 0,
+      size = 8
+    ),
+
+    plot.margin = margin(15, 20, 15, 20)
+  )
+
+print(sq2_comparison_plot)
+```
+
+### Animated Comparison of Nonresident Enrollment Trends
+
+```{r}
+#| label: sq2-animation-source
+#| echo: true
+#| code-fold: true
+#| code-summary: "Show animation generation code"
+#| eval: false
+
+# Defining and exporting an animated version of the four-series comparison
+
+library(ggplot2)
+library(gganimate)
+library(dplyr)
+
+sq2_periods <- data.frame(
+  xmin = c(2015, 2019.5, 2021.5),
+  xmax = c(2019.5, 2021.5, 2024.5),
+  period = c(
+    "Pre-COVID",
+    "COVID-19",
+    "Recovery"
+  )
+)
+
+sq2_period_colors <- c(
+  "Pre-COVID" = "#AEBFD1",
+  "COVID-19" = "#E9AC66",
+  "Recovery" = "#8FC5A0"
+)
+
+sq2_policy_events <- data.frame(
+  year = c(2017, 2019, 2020, 2023),
+  label = c(
+    "Travel ban",
+    "Social media\nscreening",
+    "COVID travel\nrestrictions",
+    "End of F-1\nCOVID rules"
+  )
+)
+
+# Mapping four indexed series using the same grouping as the static comparison
+
+sq2_animated_plot <- ggplot(
+  sq2_four_series,
+  aes(
+    x = year,
+    y = index,
+    color = series,
+    group = series
+  )
+) +
+
+  geom_rect(
+    data = sq2_periods,
+    aes(
+      xmin = xmin,
+      xmax = xmax,
+      ymin = -15,
+      ymax = 145,
+      fill = period
+    ),
+    inherit.aes = FALSE,
+    alpha = 0.42,
+    color = NA
+  ) +
+
+  scale_fill_manual(
+    values = sq2_period_colors,
+    guide = "none"
+  ) +
+
+  annotate(
+    "segment",
+    x = sq2_policy_events$year,
+    xend = sq2_policy_events$year,
+    y = 0,
+    yend = 145,
+    color = "gray55",
+    linewidth = 0.4,
+    linetype = "dotted"
+  ) +
+
+  annotate(
+    "text",
+    x = sq2_policy_events$year,
+    y = -7,
+    label = sq2_policy_events$label,
+    color = "gray30",
+    size = 3,
+    lineheight = 0.9
+  ) +
+
+  geom_line(
+    linewidth = 1.3
+  ) +
+
+  scale_color_manual(
+    values = c(
+      "CUNY" = "#E76F51",
+      "SUNY" = "#457B9D",
+      "NY Private Nonprofit" = "#5B8F43",
+      "Worldwide F-1 Visas Issued" = "#9254DE"
+    )
+  ) +
+
+  scale_x_continuous(
+    breaks = 2015:2024,
+    limits = c(2015, 2024.5),
+    expand = c(0, 0)
+  ) +
+
+  scale_y_continuous(
+    limits = c(-15, 145),
+    breaks = seq(0, 125, 25),
+    expand = c(0, 0)
+  ) +
+
+  labs(
+    title = "Nonresident Enrollment Trends: Public vs. Private Colleges",
+    subtitle = "New York institutions and worldwide F-1 visa issuance, 2015–2024",
+    x = NULL,
+    y = "Index (2015 = 100)",
+    color = NULL,
+    caption = paste(
+      "Sources: IPEDS; U.S. Department of State, Nonimmigrant Visa Statistics.",
+      sep = "\n"
+    )
+  ) +
+
+  theme_minimal(base_size = 12) +
+
+  theme(
+    panel.grid = element_blank(),
+    axis.line = element_blank(),
+    axis.ticks = element_blank(),
+
+    plot.title = element_text(
+      face = "bold",
+      size = 16
+    ),
+
+    plot.subtitle = element_text(
+      color = "gray35"
+    ),
+
+    legend.position = "bottom",
+
+    plot.caption = element_text(
+      color = "gray45",
+      hjust = 0,
+      size = 8
+    ),
+
+    plot.margin = margin(15, 20, 15, 20)
+  ) +
+
+  transition_reveal(year)
+
+# Rendering a 15-second animation
+
+sq2_animation <- animate(
+  sq2_animated_plot,
+  nframes = 225,
+  fps = 15,
+  width = 1100,
+  height = 650,
+  renderer = gifski_renderer()
+)
+
+# 5. Saving and displaying animation
+
+anim_save(
+  filename = "sq2_animation.gif",
+  animation = sq2_animation
+)
+
+sq2_animation
+```
+
+![](sq2_animation.gif){width=100%}
+
+### Nonresident Enrollment Change by Institution Type
+
+```{r}
+#| label: sq2-diverging-bar-chart
+#| echo: true
+#| code-fold: true
+#| code-summary: "Show enrollment change chart code"
+#| fig-width: 11
+#| fig-height: 4
+#| fig-align: center
+
+# Summarizing changes in nonresident enrollment from 2015 to 2024 
+
+sq2_bar_data <- sq2_four_series %>%
+  filter(
+    series != "Worldwide F-1 Visas Issued",
+    year %in% c(2015, 2024)
+  ) %>%
+  select(year, series, index) %>%
+
+  pivot_wider(
+    names_from = year,
+    values_from = index,
+    names_prefix = "y"
+  ) %>%
+
+  mutate(
+    pct_change = y2024 - y2015,
+
+    series = factor(
+      series,
+      levels = c(
+        "NY Private Nonprofit",
+        "CUNY",
+        "SUNY"
+      )
+    )
+  )
+
+# Creating diverging bar chart
+
+sq2_bar_plot <- ggplot(
+  sq2_bar_data,
+  aes(
+    x = pct_change,
+    y = series,
+    fill = series
+  )
+) +
+
+  geom_col(
+  width = 0.75,
+  show.legend = FALSE
+) +
+
+  geom_vline(
+    xintercept = 0,
+    color = "gray50",
+    linewidth = 0.5
+  ) +
+
+  geom_text(
+    aes(
+      label = sprintf("%+.1f%%", pct_change),
+      hjust = if_else(pct_change < 0, 1.15, -0.15)
+    ),
+    size = 4.5,
+    fontface = "bold",
+    show.legend = FALSE
+  ) +
+
+  scale_fill_manual(
+    values = c(
+      "CUNY" = "#E76F51",
+      "SUNY" = "#457B9D",
+      "NY Private Nonprofit" = "#5B8F43"
+    )
+  ) +
+
+  scale_x_continuous(
+    limits = c(-25, 40),
+    breaks = seq(-20, 40, 10),
+    labels = function(x) paste0(x, "%")
+  ) +
+
+  labs(
+    title = "Nonresident Enrollment Change by Institution Type",
+    x = "Change from 2015 to 2024",
+    y = NULL,
+    caption = "Source: IPEDS enrollment data."
+  ) +
+
+  theme_minimal(base_size = 12) +
+
+  theme(
+    panel.grid = element_blank(),
+
+    axis.line = element_blank(),
+    axis.ticks = element_blank(),
+
+    plot.title = element_text(
+      face = "bold",
+      size = 16
+    ),
+
+    plot.caption = element_text(
+      color = "gray45",
+      hjust = 0,
+      size = 8
+    ),
+
+    plot.caption.position = "plot",
+
+    plot.margin = margin(15, 20, 15, 20)
+  )
+
+print(sq2_bar_plot)
+```
+
+### Findings
+
+```{r}
+#| label: sq2-summary-statistics
+#| echo: true
+#| code-fold: true
+#| code-summary: "Show summary statistics code"
+#| output: false
+#| message: false
+#| warning: false
+
+# Setting the variables for inline citation
+
+sq2_year <- function(yr, variable) {
+  sq2_combined[[variable]][sq2_combined$year == yr]
+}
+
+sq2_count <- function(x) {
+  format(round(x), big.mark = ",", scientific = FALSE, trim = TRUE)
+}
+
+sq2_pct <- function(x, digits = 1) {
+  sprintf(paste0("%.", digits, "f"), x)
+}
+
+sq2_decline <- function(variable, start_year, end_year) {
+  start <- sq2_year(start_year, variable)
+  end <- sq2_year(end_year, variable)
+  (1 - end / start) * 100
+}
+
+sq2_baseline_pct <- function(variable, yr) {
+  sq2_year(yr, variable) /
+    sq2_year(2015, variable) * 100
+}
+
+sq2_refusal_share <- function(yr) {
+  sq2_refusal_data$refusal_share[
+    sq2_refusal_data$year == yr
+  ]
+}
+```
+
+#### Visa Issuance and CUNY Enrollment Trends
+
+
+**Pre-pandemic trends (2015–2019).** Worldwide F-1 visa issuance declined from `r sq2_count(sq2_year(2015, "f1_issued"))` in 2015 to `r sq2_count(sq2_year(2019, "f1_issued"))` in 2019, a decrease of approximately `r sq2_pct(sq2_decline("f1_issued", 2015, 2019))`%. Over the same period, CUNY Non-Resident Alien enrollment declined more gradually, from `r sq2_count(sq2_year(2015, "nonresident_students"))` to `r sq2_count(sq2_year(2019, "nonresident_students"))` students (`r sq2_pct(sq2_decline("nonresident_students", 2015, 2019))`%). This divergence suggests that international student enrollment at CUNY was considerably more stable than worldwide visa issuance during the pre-pandemic period. Federal immigration-policy developments, including the 2017 nationality-based travel restrictions and the introduction of expanded social-media screening for visa applicants in 2019, provide relevant historical context for these trends. However, the available data do not establish whether or to what extent these policies contributed to declining F-1 visa issuance or CUNY Non-Resident Alien enrollment (Executive Office of the President, 2017a, 2017b; U.S. Department of State, 2019).
+
+
+
+**COVID-19 disruption (2020–2021).** The pandemic coincided with the sharpest decline in worldwide F-1 visa issuance. Issuance fell from `r sq2_count(sq2_year(2019, "f1_issued"))` in 2019 to `r sq2_count(sq2_year(2020, "f1_issued"))` in 2020, a decrease of approximately `r sq2_pct(sq2_decline("f1_issued", 2019, 2020))`%. In March 2020, the U.S. Department of State suspended routine visa services at embassies and consulates worldwide in response to the COVID-19 pandemic, substantially limiting opportunities for prospective international students to obtain visas (U.S. Department of State, 2020). In comparison, CUNY Non-Resident Alien enrollment declined from `r sq2_count(sq2_year(2019, "nonresident_students"))` to `r sq2_count(sq2_year(2020, "nonresident_students"))` students (`r sq2_pct(sq2_decline("nonresident_students", 2019, 2020))`%). Enrollment continued falling in 2021, reaching `r sq2_count(sq2_year(2021, "nonresident_students"))` students, even as F-1 visa issuance rebounded to `r sq2_count(sq2_year(2021, "f1_issued"))`. This difference is consistent with enrollment responding more gradually to disruptions than annual visa issuance. Notably, the `r sq2_pct(sq2_decline("nonresident_students", 2019, 2020))`% decline in CUNY Non-Resident Alien enrollment in the first year of the pandemic exceeded the cumulative `r sq2_pct(sq2_decline("nonresident_students", 2015, 2019))`% decline over the preceding four years.
+
+
+
+**Post-pandemic recovery (2022–2024).** Worldwide F-1 visa issuance recovered substantially after 2020, reaching `r sq2_count(sq2_year(2023, "f1_issued"))` in 2023 before declining to `r sq2_count(sq2_year(2024, "f1_issued"))` in 2024. CUNY Non-Resident Alien enrollment reached its lowest observed level in 2022 at `r sq2_count(sq2_year(2022, "nonresident_students"))` students, followed by increases to `r sq2_count(sq2_year(2023, "nonresident_students"))` in 2023 and `r sq2_count(sq2_year(2024, "nonresident_students"))` in 2024. The termination of the Student and Exchange Visitor Program's COVID-19 guidance in May 2023, followed by the return to standard regulatory requirements in fall 2023, marked another transition toward pre-pandemic immigration requirements, although the available data do not establish whether this policy change contributed to CUNY's enrollment recovery (U.S. Immigration and Customs Enforcement, 2023). By 2024, CUNY Non-Resident Alien enrollment had recovered to approximately `r sq2_pct(sq2_baseline_pct("nonresident_students", 2024))`% of its 2015 level, compared with `r sq2_pct(sq2_baseline_pct("f1_issued", 2024))`% for worldwide F-1 visa issuance.
+
+```{r}
+#| label: sq2-sector-change-statistics
+#| echo: true
+#| code-fold: true
+#| code-summary: "Show sector change calculations"
+#| output: false
+#| message: false
+#| warning: false
+
+# Calculating long-run changes relative to 2015 and 2019 storing the results for inline citation
+
+sq2_sector_change <- function(sector) {
+  sector_data <- sq2_four_series %>%
+    filter(series == sector, year == 2024)
+
+  round(sector_data$index - 100, 1)
+}
+
+cuny_change <- sq2_sector_change("CUNY")
+suny_change <- sq2_sector_change("SUNY")
+private_change <- sq2_sector_change("NY Private Nonprofit")
+
+sq2_recovery_change <- function(sector) {
+  sector_data <- sq2_four_series %>%
+    filter(series == sector)
+
+  baseline <- sector_data$students[sector_data$year == 2019]
+  current <- sector_data$students[sector_data$year == 2024]
+
+  (current / baseline - 1) * 100
+}
+
+cuny_recovery <- sq2_recovery_change("CUNY")
+suny_recovery <- sq2_recovery_change("SUNY")
+private_recovery <- sq2_recovery_change("NY Private Nonprofit")
+```
+
+#### F-1 Visa Refusal Trends
+
+The worldwide F-1 visa refusal share provides an additional perspective on changes in visa processing outcomes. Between 2015 and 2018, the refusal share increased from `r sq2_pct(sq2_refusal_share(2015))`% to `r sq2_pct(sq2_refusal_share(2018))`%, before declining to `r sq2_pct(sq2_refusal_share(2019))`% in 2019.
+
+During the pandemic, the refusal share fluctuated considerably, reaching its lowest observed level of `r sq2_pct(sq2_refusal_share(2021))`% in 2021. However, it subsequently increased for three consecutive years, reaching `r sq2_pct(sq2_refusal_share(2024))`% in 2024, the highest observed value during the study period. This represents an increase of `r sq2_pct(sq2_refusal_share(2024) - sq2_refusal_share(2015))` percentage points compared with 2015.
+
+Although worldwide F-1 visa issuance exceeded its 2019 level by 2024, reported refusals increased from `r sq2_count(sq2_year(2019, "f1_refused"))` to `r sq2_count(sq2_year(2024, "f1_refused"))`. These findings indicate that the recovery in visa issuance was accompanied by a substantially higher refusal share.
+
+While these patterns may reflect changes in the visa processing environment, they cannot be attributed exclusively to federal immigration policies. Changes in applicant composition, application volume, and consular operations may also have contributed. Furthermore, the refusal share should not be interpreted as the probability of an individual applicant being denied a visa, since reported counts do not necessarily represent unique applicants or final applicant outcomes.
+
+#### Public vs. Private Institutional Trends
+
+The comparison across New York institution types reveals important differences in nonresident enrollment trends between 2015 and 2024. CUNY experienced a `r sq2_pct(abs(cuny_change))`% decline, while the selected SUNY institutions recorded a `r sq2_pct(abs(suny_change))`% decrease. In contrast, New York private nonprofit institutions with consistent enrollment records experienced a `r sq2_pct(private_change)`% increase over the same period.
+
+
+These differences were already visible before the pandemic. While CUNY and the selected SUNY institutions experienced declining nonresident enrollment between 2015 and 2019, private nonprofit institutions recorded growth. All three groups experienced declines in 2020, but private nonprofit institutions subsequently recovered more strongly. By 2024, private nonprofit enrollment exceeded its 2015 baseline, whereas CUNY and the selected SUNY institutions remained below theirs.
+
+Using 2019 as the pre-pandemic baseline reveals further differences in recovery patterns. By 2024, CUNY nonresident enrollment remained `r sq2_pct(abs(cuny_recovery))`% below its 2019 level, while SUNY exceeded its pre-pandemic enrollment by `r sq2_pct(suny_recovery)`%. Private nonprofit institutions surpassed their 2019 enrollment by `r sq2_pct(private_recovery)`%. These results highlight the comparatively slower recovery at CUNY.
+
+These findings suggest that international enrollment trends varied considerably across institutional sectors. Although federal immigration policies and pandemic-related restrictions shaped the broader environment for international students, the divergent institutional trajectories suggest that additional factors may have contributed to enrollment changes at CUNY. Differences in institutional characteristics, recruitment strategies, student populations, and financial resources may help explain these patterns, although these potential mechanisms were not directly tested in this analysis.
+
+
+#### Enrollment Composition
+
+Although the number of Non-Resident Alien students declined between 2015 and 2024, their share of total CUNY enrollment changed relatively little, from `r sq2_pct(sq2_year(2015, "nonresident_pct"), 2)`% to `r sq2_pct(sq2_year(2024, "nonresident_pct"), 2)`%. This suggests that the decline in international enrollment occurred alongside broader enrollment changes across the CUNY system, rather than representing an exclusively international-student phenomenon.
+
+
+#### Overall Interpretation
+
+The findings indicate that worldwide F-1 visa issuance was considerably more volatile than CUNY Non-Resident Alien enrollment between 2015 and 2024. The sharpest disruption coincided with COVID-19, while worldwide visa issuance had already been declining before the pandemic. Although visa issuance subsequently recovered, the increasing refusal share between 2021 and 2024 reveals another important dimension of the changing visa processing environment. Comparisons across New York institutions further reveal that nonresident enrollment trends were not uniform: CUNY and the selected SUNY institutions experienced overall declines, whereas private nonprofit institutions recorded substantial growth. These differences suggest that institutional enrollment trajectories may also reflect factors beyond broader immigration-policy and pandemic-related conditions. Although the observed patterns are consistent with potential effects of both immigration policies and COVID-19 disruptions, the available data do not allow their separate causal effects to be quantified.
+
+#### Methodological Limitations
+
+The datasets measure different populations and time periods. Department of State statistics represent worldwide F-1 visas issued during federal fiscal years, whereas IPEDS reports institutional enrollment during fall terms. Annual visa issuance measures a flow of visas, while enrollment represents a stock of both newly enrolled and continuing students. Students may remain enrolled for several years without obtaining a new visa each year, which may partly explain why enrollment trends are less volatile than visa issuance. Furthermore, the IPEDS Non-Resident Alien category includes students on temporary visas other than F-1. Consequently, annual F-1 issuance and CUNY enrollment should be interpreted as related indicators rather than directly equivalent measures.
+
+The visa refusal analysis also has limitations. The refusal share is calculated using reported issuances and refusals rather than the number of unique visa applicants. Furthermore, changes in the refusal share may reflect differences in applicant composition, consular operations, and other factors beyond immigration policy. Therefore, this measure should be interpreted as a descriptive indicator of reported visa processing outcomes rather than a direct measure of immigration policy restrictiveness.
+
+The institutional comparison also has limitations. The SUNY comparison includes `r nrow(suny_candidates)` institutions identified using IPEDS institutional characteristics and verified against the official SUNY campus directory. These institutions represent all 29 state-operated campuses and 30 community colleges. 
+All included SUNY institutions have enrollment records for every year from 2015 through 2024, ensuring a consistent longitudinal cohort. The five statutory colleges affiliated with Cornell University and Alfred University are not separately included in the SUNY cohort (State University of New York, n.d.). The New York private nonprofit comparison uses a fixed cohort of `r length(private_consistent_ids)` institutions with enrollment records available throughout 2015–2024, identified using 2024 institutional classifications. Because the analysis uses IPEDS institutional classifications rather than individual college affiliations, enrollment reported by private universities may include students attending their affiliated statutory colleges. These selection criteria improve longitudinal consistency but may overlook historical classification changes. Additionally, the analysis compares absolute enrollment counts rather than enrollment rates or institution-level characteristics. Therefore, differences across institutional groups should not be interpreted as evidence of specific causal mechanisms.
+
+### Emerging Immigration Policy Risks in 2025
+
+Although the quantitative analysis covers 2015–2024, several federal immigration-policy developments in 2025 introduced additional restrictions and screening requirements that may affect future international student enrollment at CUNY.
+
+**Expanded visa screening.** On May 27, 2025, the U.S. Department of State temporarily paused the scheduling of new F, M, and J visa interviews while preparing enhanced screening procedures (Pamuk, 2025). On June 18, the Department announced that scheduling would resume and introduced expanded reviews of applicants' online presence, requiring student and exchange-visitor visa applicants to make their social-media profiles public for screening purposes (U.S. Department of State, 2025a).
+
+**Nationality-based visa restrictions.** Effective June 9, 2025, new federal restrictions fully or partially suspended visa issuance to nationals of 19 countries, subject to specified exceptions. The restrictions included F-1 student visas and could limit access to U.S. higher education for affected prospective international students (U.S. Department of State, 2025d).
+
+**Stricter visa interview requirements.** In July 2025, the U.S. Department of State announced narrower eligibility for nonimmigrant visa interview waivers, effective September 2. Under the revised requirements, F-1 applicants generally needed to attend in-person consular interviews. Additional guidance issued on September 18 superseded the earlier announcement and established updated interview-waiver rules effective October 1, 2025. These requirements may increase administrative burdens and create additional scheduling challenges for prospective international students (U.S. Department of State, 2025b, 2025c).
+
+**Potential implications for CUNY.** Expanded screening, nationality-based restrictions, and stricter interview requirements may create additional uncertainty for prospective international students. These measures could influence students' decisions to apply to U.S. institutions or their ability to arrive before the beginning of an academic term. However, the magnitude of any effect on CUNY remains unknown.
+
+**Research limitation.** Because the quantitative dataset ends in 2024, these policy changes cannot explain the enrollment trends observed in this analysis. Their potential consequences should be treated as emerging risks rather than demonstrated causal effects. Future research using 2025 and subsequent CUNY enrollment and visa data would be necessary to evaluate their impact.
+
+
+### References
+
+Executive Office of the President. (2017a, January 27). *Executive Order 13769: Protecting the nation from foreign terrorist entry into the United States.* [Executive Order 13769](https://www.govinfo.gov/app/details/DCPD-201700076).
+
+Executive Office of the President. (2017b, March 6). *Executive Order 13780: Protecting the nation from foreign terrorist entry into the United States.* [Executive Order 13780](https://www.govinfo.gov/content/pkg/FR-2017-03-09/html/2017-04837.htm).
+
+National Center for Education Statistics. (n.d.). *Integrated Postsecondary Education Data System (IPEDS): Fall enrollment and institutional characteristics, 2015–2024* [Data sets]. U.S. Department of Education. [IPEDS Data Center](https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx).
+
+Pamuk, H. (2025, May 27). *Trump administration halts scheduling of new student visa appointments.* Reuters. [Reuters report](https://www.investing.com/news/world-news/trump-administration-halts-scheduling-of-new-student-visa-appointments-4065883).
+
+State University of New York. (n.d.). *Complete campus list.* [SUNY campus directory](https://www.suny.edu/campuses/).
+
+U.S. Department of State. (n.d.). *Nonimmigrant visa statistics: Worldwide issuance and refusal data by visa category, fiscal years 2015–2024* [Data sets]. [Nonimmigrant Visa Statistics](https://travel.state.gov/content/travel/en/legal/visa-law0/visa-statistics/nonimmigrant-visa-statistics.html).
+
+U.S. Department of State. (2019, June 4). *Frequently asked questions on social media collection.* [Social Media Collection FAQ](https://travel.state.gov/content/dam/visas/Enhanced%20Vetting/CA%20-%20FAQs%20on%20Social%20Media%20Collection%20-%206-4-2019%20%28v.2%29.pdf).
+
+U.S. Department of State. (2020, March 20). *COVID-19 impact on travel and consular operations.* [Department of State announcement](https://travel.state.gov/en/newsroom/adoptions/2020/covid-19-impact-on-travel-and-consular-operations.html).
+
+U.S. Department of State. (2025a, June 18). *Announcement of expanded screening and vetting for visa applicants.* [Archived Department of State announcement](https://iptp-production.s3.amazonaws.com/media/documents/2025.06.18_DOS_-_Announcement_of_Expanded_Screening_and_Vetting_for_Visa_Applicants.pdf).
+
+U.S. Department of State. (2025b, July 25). *Interview waiver update July 25, 2025.* [Department of State announcement](https://travel.state.gov/en/newsroom/visas/2025/interview-waiver-update-july-25-2025.html).
+
+U.S. Department of State. (2025c, September 18). *Interview waiver update September 18, 2025.* [Department of State announcement](https://travel.state.gov/en/newsroom/visas/2025/interview-waiver-update-sept-18-2025.html).
+
+U.S. Department of State. (2025d, June 6). *Suspension of visa issuance to foreign nationals to protect the United States from foreign terrorists and other national security and public safety threats.* [Department of State announcement](https://travel.state.gov/en/newsroom/visas/2025/suspension-of-visa-issuance-to-foreign-nationals-to-protect-the-united-states-from-foreign-terrorists-and-other-national-security-and-public-safety-threats.html).
+
+U.S. Immigration and Customs Enforcement. (2023, May 11). *Termination of SEVP COVID-19 flexibilities* (Broadcast Message No. 2305-04). [SEVP Broadcast Message](https://www.ice.gov/doclib/sevis/pdf/bcm2305-04.pdf).
+
+
+::: {.callout-note title="AI Usage Statement" collapse="true"}
+
+ChatGPT was used to help write, analyze, and improve code in this project, but all non-code text was written without the use of any Generative AI tools. Additionally, ChatGPT was used to check grammar, punctuation, collocations used, and spelling.
+:::
