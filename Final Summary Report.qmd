@@ -155,12 +155,37 @@ knitr::include_graphics("sq2_bar_presentation_final.png")
 * *For full technical details, see [Pavel Samoilov's Individual Report](individual_report_samoilov.html).*
 
 ### 3. SQ3: Adult Enrollment Recovery and CUNY Reconnect
-* **The Takeaway:** After CUNY Reconnect launched in Fall 2022, adult undergraduate enrollment at CUNY community colleges did not show stronger recovery than at SUNY community colleges.
 
-* **The Evidence & Context:** Using 2019 as the pre-pandemic baseline, we compared enrollment changes among adult (25+) and younger (under 25) undergraduate students. CUNY's adult-to-younger enrollment ratio changed relative to SUNY's by +3.2% in 2022, −4.9% in 2023, and −3.2% in 2024. Examined separately, adult enrollment changes at CUNY lagged behind SUNY by approximately 12% in 2022 and 2023 and 11% in 2024.
+* **The Takeaway:** Adult enrollment at CUNY community colleges began recovering after Reconnect launched in Fall 2022, but there is insufficient evidence of stronger adult recovery relative to younger students compared with SUNY.
 
-* **Uncertainty:** Adult enrollment differences between CUNY and SUNY were statistically significant, but changes in the relative adult-to-younger enrollment ratio were not. Differences in earlier enrollment trends and the selection of colleges also affect the results. Since the data do not identify individual Reconnect participants, we cannot measure the program's direct impact.
- 
+* **The Evidence & Context:** By 2024, CUNY adult enrollment reached 71.2% of its 2019 level, compared with 88.2% among younger students and 77% among SUNY adults.
+
+Relative to SUNY and using 2019 as the baseline, CUNY's adult-to-younger enrollment ratio changed by +3.2% in 2022, −4.9% in 2023, and −3.2% in 2024. None were statistically significant.
+
+```{r}
+#| label: fig-summary-sq3-adult-gap
+#| fig-cap: "Relative changes in adult-to-younger enrollment ratios at CUNY compared with SUNY since 2019. Confidence intervals crossing zero indicate statistically inconclusive differences."
+#| echo: false
+#| out-width: "100%"
+
+knitr::include_graphics("figures/sq3_event_adult_gap.png")
+```
+
+Four-year colleges showed statistically significant negative differences, reaching −26.6% in 2024.
+
+At community colleges, adult enrollment changes significantly lagged behind SUNY by approximately 12% in 2022 and 2023 and 11% in 2024, while younger student estimates remained statistically inconclusive.
+
+```{r}
+#| label: fig-summary-sq3-age-group
+#| fig-cap: "Relative enrollment changes at CUNY compared with SUNY community colleges by age group, using 2019 as the baseline."
+#| echo: false
+#| out-width: "100%"
+
+knitr::include_graphics("figures/sq3_figure4_final_corrected.gif")
+```
+
+* **Uncertainty:** Using 2021 instead of 2019 as the starting point leads to a similar conclusion. Earlier enrollment trends and the colleges included in the analysis may affect the results. Without data on individual Reconnect participants, we cannot determine whether the program directly helped improve adult enrollment.
+
 * *For full technical details, see [Team Member's Individual Report](link-to-sq3.html).*
 
 ---
