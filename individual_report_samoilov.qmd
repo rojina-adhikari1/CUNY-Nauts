@@ -15,7 +15,7 @@ The analysis combines shared IPEDS enrollment data with worldwide F-1 visa issua
 #| label: sq2-data-sources
 #| echo: true
 #| code-fold: true
-#| code-summary: "Show data loading and visa calculations"
+#| code-summary: "Data loading and visa calculations"
 #| output: false
 #| message: false
 #| warning: false
@@ -63,7 +63,7 @@ Undergraduate and graduate enrollment records are aggregated by year, excluding 
 #| label: sq2-enrollment-preparation
 #| echo: true
 #| code-fold: true
-#| code-summary: "Show enrollment preparation code"
+#| code-summary: "Enrollment preparation"
 #| output: false
 #| message: false
 #| warning: false
@@ -123,7 +123,7 @@ The 2024 IPEDS institutional directory is used to identify SUNY and New York pri
 #| label: sq2-comparison-preparation
 #| echo: true
 #| code-fold: true
-#| code-summary: "Show institutional comparison and indexing code"
+#| code-summary: "Institutional comparison and indexing"
 #| output: false
 #| message: false
 #| warning: false
@@ -272,7 +272,7 @@ sq2_indexed <- sq2_combined %>%
 #| label: sq2-annotated-trends
 #| echo: true
 #| code-fold: true
-#| code-summary: "Show visa and enrollment chart code"
+#| code-summary: "Visa and enrollment chart"
 #| fig-width: 13
 #| fig-height: 7.5
 #| fig-align: center
@@ -430,7 +430,7 @@ scale_color_manual(
 #| label: sq2-visa-refusal-trends
 #| echo: true
 #| code-fold: true
-#| code-summary: "Show visa refusal chart code"
+#| code-summary: "Visa refusal chart"
 #| fig-width: 13
 #| fig-height: 7.5
 #| fig-align: center
@@ -573,7 +573,7 @@ ggplot(
 #| label: sq2-public-private-comparison
 #| echo: true
 #| code-fold: true
-#| code-summary: "Show institutional comparison chart code"
+#| code-summary: "Institutional comparison chart"
 #| fig-width: 13
 #| fig-height: 7.5
 #| fig-align: center
@@ -731,7 +731,7 @@ print(sq2_comparison_plot)
 #| label: sq2-animation-source
 #| echo: true
 #| code-fold: true
-#| code-summary: "Show animation generation code"
+#| code-summary: "Animation generation"
 #| eval: false
 
 # Defining and exporting an animated version of the four-series comparison
@@ -913,7 +913,7 @@ sq2_animation
 #| label: sq2-diverging-bar-chart
 #| echo: true
 #| code-fold: true
-#| code-summary: "Show enrollment change chart code"
+#| code-summary: "Enrollment change chart"
 #| fig-width: 11
 #| fig-height: 4
 #| fig-align: center
@@ -1032,7 +1032,7 @@ print(sq2_bar_plot)
 #| label: sq2-summary-statistics
 #| echo: true
 #| code-fold: true
-#| code-summary: "Show summary statistics code"
+#| code-summary: "Summary statistics"
 #| output: false
 #| message: false
 #| warning: false
@@ -1086,7 +1086,7 @@ sq2_refusal_share <- function(yr) {
 #| label: sq2-sector-change-statistics
 #| echo: true
 #| code-fold: true
-#| code-summary: "Show sector change calculations"
+#| code-summary: "Sector change calculations"
 #| output: false
 #| message: false
 #| warning: false
