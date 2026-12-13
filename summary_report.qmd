@@ -195,6 +195,7 @@ knitr::include_graphics("figures/sq3_figure4_final_corrected.gif")
 * **Uncertainty:** Using 2021 instead of 2019 as the starting point leads to a similar conclusion. Earlier enrollment trends and the colleges included in the analysis may affect the results. Without data on individual Reconnect participants, we cannot determine whether the program directly helped improve adult enrollment.
 
 * *For full technical details, see [Rojina Adhikari's Individual Report](https://rojina-adhikari1.github.io/STA9750-2026-FALL/individual_report.html).*
+
 ---
 
 ## Synthesis: Answering the Overarching Question (~400 words)
