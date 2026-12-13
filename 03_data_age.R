@@ -134,6 +134,13 @@ CC_TOTAL <- IPEDS |>
 # ===== CHUNK 7: Coverage by year ===========================================
 # A year is usable for a group if >= 90% of its colleges reported age that
 # year (age is optional in even years).
+
+# Coverage audit: Finger Lakes Community College (191199) has
+# undergraduate enrollment in EF A for 2020 but no records in
+# the downloaded EF B age data for that year.
+# The missing observation is retained as a gap rather than imputed.
+# SUNY community colleges still meet the 90% coverage threshold.
+
 AGE_COVERAGE <- AGE_CC |>
   count(year, system, sector, name = "n_reporting") |>
   left_join(CC_TOTAL |>
@@ -231,7 +238,14 @@ read_cuny_age <- function(yy){
   raw |>
     filter(college != "Total", databook_sector != "University Total") |>
     mutate(across(c(under25, age25plus, total), readr::parse_number),
+           
+           # Audit of 2022–2025 exports identified six missing values,
+           # all in Journalism and Law School.
+           # No community college enrollment values were missing.
+           # Missing Journalism counts are treated as zero, an assumption
+           # that may affect Graduate Center totals but not community colleges.
            across(c(under25, age25plus, total), ~ replace_na(.x, 0)),
+           
            year = yy)
 }
 
