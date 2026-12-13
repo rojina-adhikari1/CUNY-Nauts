@@ -216,5 +216,34 @@ When we bring our individual analyses together, a clear answer to **[Restate Ove
 * **Data Improvements:** What additional data should future researchers collect to overcome your current limitations?
 * **Policy / Practical Action:** What specific, real-world action should decision-makers take based on your quantitative synthesis?
 
-* **Immigration Policy and Enrollment:** Incorporate 2025 and subsequent enrollment and visa data to assess whether recent immigration restrictions are associated with changes in CUNY's recovery. Further research should investigate institution-specific factors that may explain the divergent recovery patterns across public and private institutions.
+### Immigration Policy and Enrollment (SQ2)
+
+**Summary of Impact:** CUNY's non-resident enrollment share declined 
+from 5.44% in 2015 to 4.75% in 2021 before recovering to 5.33% in 2024. 
+Although these trends coincided with changes in national F-1 visa 
+issuance and immigration policies, the findings suggest that 
+international enrollment recovery cannot be explained by immigration 
+policy alone. Understanding these patterns is important for university 
+administrators and policymakers seeking to maintain institutional 
+accessibility and enrollment stability.
+
+**Future Directions:**
+
+- **Data Improvements:** Incorporate 2025 and subsequent enrollment 
+  and visa issuance data to assess whether recent immigration 
+  restrictions are associated with changes in CUNY's recovery. 
+  Collect institution-level data on international student applications, 
+  admissions, visa denials, and enrollment decisions to better 
+  distinguish immigration-related barriers from other institutional 
+  factors.
+
+- **Policy / Practical Action:** CUNY administrators should strengthen 
+  international student support services, particularly visa-related 
+  advising, and develop contingency plans for potential enrollment 
+  disruptions resulting from immigration policy changes.
+
+- **Further Research:** Investigate institution-specific factors, 
+  including tuition costs, financial assistance, recruitment strategies, 
+  and academic program offerings, that may explain divergent recovery 
+  patterns across public and private institutions.
 
