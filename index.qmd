@@ -17,7 +17,7 @@ source("00_data.R")
 
 {{< include sq1.qmd >}}
 
-{{< include sq2.qmd >}}
+{{< include individual_report_samoilov.qmd >}}
 
 {{< include sq3.qmd >}}
 
