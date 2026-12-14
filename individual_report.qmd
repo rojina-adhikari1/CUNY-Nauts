@@ -1200,7 +1200,6 @@ PRETREND_RECENT <- fixest::wald(
 
 Joint Wald tests identify significant pre-Reconnect differences (`r ifelse(PRETREND_ALL$p < 0.001, "p < 0.001", paste0("p = ", round(PRETREND_ALL$p, 3)))`). However, differences in 2020 and 2021 relative to 2019 are not statistically significant (p = `r round(PRETREND_RECENT$p, 3)`). These earlier differences make SUNY an imperfect comparison group and limit causal interpretation.
 
-
 ```{r}
 #| label: sq3-event-plot-helper
 #| code-fold: true
@@ -1582,11 +1581,11 @@ p_final$x$layout$shapes <- EVENT_SHAPES
 p_final
 ```
 
-
 Use the dropdown to select a college sector and reference year. Hover over points to view estimates, 95% confidence intervals, and statistical significance.
 
 Orange and teal represent the periods before and after Reconnect, respectively. Hollow circles indicate the reference year, while gaps indicate unavailable estimates. Both panels share the same vertical scale for comparison.
 
+*Note: Estimates are unavailable for community colleges in 2016 and for both college sectors in 2018 due to insufficient age-specific enrollment data. Connecting lines are intentionally interrupted to reflect these gaps.*
 
 ```{r}
 #| label: sq3-table-helper
