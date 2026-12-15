@@ -1732,6 +1732,25 @@ This analysis contributes to the overall research question by showing that enrol
 
 By comparing CUNY with SUNY, this study provides a broader perspective on whether CUNY's recovery reflects institution-specific initiatives or more general enrollment trends. It also highlights the importance of examining different student populations separately rather than relying only on overall enrollment figures. These findings help the team better understand which student populations continue to face enrollment recovery challenges.
 
+# References
+
+Bergé, L. R., Butts, K., & McDermott, G. (2026). *[Fast and user-friendly econometrics estimations: The R package fixest](https://doi.org/10.48550/arXiv.2601.21749).* arXiv preprint.
+
+City University of New York. (n.d.). *[CUNY Student Data Book](https://insights.cuny.edu/).* Fall 2022–2025 enrollment data.
+
+City University of New York. (2021, July 28). *[Governor Cuomo announces sweeping \$125 million debt relief program for at least 50,000 students](https://www.cuny.edu/news/governor-cuomo-announces-sweeping-125-million-debt-relief-program-for-at-least-50000-students/).*
+
+City University of New York. (2022, August 30). *[Council Speaker Adams and CUNY Chancellor Matos Rodríguez launch program to re-engage thousands of former working-age students towards gaining degrees that increase earning potential](https://www.cuny.edu/news/council-speaker-adams-and-cuny-chancellor-matos-rodriguez-launch-program-to-re-engage-thousands-of-former-working-age-students-towards-gaining-degrees-that-increase-earning-potential/).*
+
+National Center for Education Statistics. (n.d.). *[Integrated Postsecondary Education Data System (IPEDS)](https://nces.ed.gov/ipeds/).* U.S. Department of Education. Fall Enrollment and Institutional Characteristics data, 2015–2024.
+
+National Student Clearinghouse. (2024, June 6). *[More than 36 million adults under 65 now have some college experience but no earned credential](https://www.studentclearinghouse.org/news/more-than-36-million-adults-under-65-now-have-some-college-experience-but-no-earned-credential/).*
+
+New York State Higher Education Services Corporation. (2025, August 26). *[Governor Hochul welcomes SUNY and CUNY Reconnect students to community colleges throughout New York State](https://hesc.ny.gov/about/news-releases/governor-hochul-welcomes-suny-and-cuny-reconnect-students-community-colleges).*
+
+Veach, M. (2026, May). *[Tennessee Reconnect grant evaluation](https://www.comptroller.tn.gov/office-functions/research-and-education-accountability1/collections/higher-ed-scholarships/tennessee-reconnect-grant-evaluation01.html).* Tennessee Comptroller of the Treasury, Office of Research and Education Accountability.
+
+
 ::: {.callout-note}
 ## AI Usage Statement
 
