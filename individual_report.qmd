@@ -63,7 +63,6 @@ Similarly, the [National Student Clearinghouse's 2024 report](https://www.studen
 
 Unlike these studies, which focus on individual re-enrollment and program participation, my analysis compares enrollment trends at the college level to examine whether CUNY experienced stronger adult enrollment recovery than SUNY.
 
-
 # Data Sources and Acquisition
 
 This analysis combines two publicly available data sources to examine undergraduate enrollment by age across CUNY and SUNY.
@@ -233,7 +232,6 @@ COVERAGE_TABLE |>
     table.width = gt::pct(100)
   )
 ```
-
 
 As shown in @tbl-institutional-coverage, both systems have community college data for `r sum(COVERAGE_TABLE[["CUNY Community"]] > 0 & COVERAGE_TABLE[["SUNY Community"]] > 0)` years. The main community college comparison excludes 2016 and 2018 due to incomplete coverage. The 2025 records support supplementary CUNY analysis only.
 
@@ -606,7 +604,6 @@ CUNY's community college adult share recovered to `r scales::percent(SHARE_SUMMA
 
 Enrollment shares alone cannot distinguish declining adult enrollment from faster recovery among younger students. Therefore, the next section examines actual enrollment counts.
 
-
 ## Enrollment Recovery Relative to 2019
 <!-- Supporting calculations and base chart for the indexed enrollment visualization. -->
 ```{r}
@@ -936,7 +933,6 @@ EVENT_FINAL <- expand_grid(outcome     = c("adult_gap", "log_adults", "log_young
   bind_rows()
 ```
 
-
 ```{r}
 #| label: sq3-model-sample-summary
 #| include: false
@@ -1167,7 +1163,6 @@ ROBUST_ALL <- event_table3(
 
 Including Guttman Community College changes the 2024 estimate from `r sprintf("%+.1f%%", EVENT_FINAL |> filter(outcome == "adult_gap", sector == "Community", baseline == 2019, year == 2024) |> pull(estimate))` to `r sprintf("%+.1f%%", ROBUST_ALL |> filter(year == 2024) |> pull(estimate))`. Its small adult population makes percentage changes particularly sensitive to enrollment growth. Although the direction and magnitude change, all post-Reconnect confidence intervals still include zero.
 
-
 ```{r}
 #| label: sq3-pretrend-tests
 #| include: false
@@ -1302,6 +1297,24 @@ ggsave("figures/sq3_event_adult_gap.png", p_event, width = 10, height = 4.8, dpi
 
 Figure 3 shows no clear improvement in CUNY's adult-to-younger enrollment ratio relative to SUNY. Community colleges show an estimated relative change of `r sprintf("%+.1f%%", EVENT_FINAL |> filter(sector == "Community", outcome == "adult_gap", baseline == 2019, year == 2022) |> pull(estimate))` in 2022, followed by negative estimates in 2023 and 2024. All three confidence intervals include zero. Four-year colleges show statistically significant negative differences in all three post-Reconnect years.
 
+```{=html}
+<style>
+@media print {
+  #fig-sq3-event-interactive {
+    break-inside: avoid !important;
+  }
+  #fig-sq3-event-interactive .html-widget {
+    zoom: 0.80 !important;
+  }
+  #fig-sq3-event-interactive .modebar {
+    display: none !important;
+  }
+  .quarto-float-tbl {
+  break-inside: avoid !important;
+  }
+}
+</style>
+```
 
 ## Interactive Figure 4: Enrollment Changes by Age Group
 
@@ -1310,6 +1323,7 @@ Explore how adult and younger student enrollment changed at CUNY relative to SUN
 ```{r}
 #| label: fig-sq3-event-interactive
 #| fig-cap: "Relative enrollment changes at CUNY compared with SUNY by age group, college sector, and reference year."
+#| out-width: "100%"
 #| code-fold: true
 #| message: false
 #| warning: false
@@ -1446,7 +1460,7 @@ p_interactive <- subplot(
   shareY = TRUE,
   margin = 0.05
 )
-p_interactive$height <- 650
+p_interactive$height <- 550
 
 # Dropdown switches both panels simultaneously
 # Dropdown switches both panels simultaneously
@@ -1504,7 +1518,7 @@ p_final <- p_interactive |>
         "<br><sup>CUNY relative to SUNY, 2015–2024</sup>"
       ),
       x = 0.02,
-      y = 0.98,
+      y = 0.95,
       font = list(size = 20)
     ),
     font = list(
@@ -1566,7 +1580,7 @@ p_final <- p_interactive |>
       title = "CUNY–SUNY relative enrollment difference (%)"
     ),
     margin = list(l = 85, r = 25, t = 165, b = 90),
-    height = 650,
+    height = 550,
     hovermode = "closest",
     paper_bgcolor = "white",
     plot_bgcolor = "white"
@@ -1694,11 +1708,9 @@ make_results_table("Four-year", 2019)
 
 Four-year colleges show larger negative differences, with a relative change in the adult-to-younger enrollment ratio of `r sprintf("%.1f%%", EVENT_FINAL |> filter(sector == "Four-year", outcome == "adult_gap", baseline == 2019, year == 2024) |> pull(estimate))` in 2024. All three post-Reconnect differences are statistically significant, suggesting that adult enrollment challenges extended beyond community colleges.
 
-
 ## Overall Findings
 
 Adult enrollment at CUNY community colleges began recovering after the launch of CUNY Reconnect in 2022. However, this recovery does not necessarily indicate that the program was more effective than the broader enrollment recovery observed at SUNY. The event-study results do not provide statistically significant evidence that CUNY's adult-to-younger enrollment ratio improved relative to SUNY using the 2019 baseline. The alternative 2021 baseline also does not support stronger relative recovery at CUNY. Although including Guttman Community College changes the estimated recovery pattern, the statistical conclusion remains unchanged. Overall, the findings suggest that adult enrollment recovery is underway, but the available evidence is insufficient to attribute this recovery directly to CUNY Reconnect.
-
 
 # Limitations
 
@@ -1714,13 +1726,11 @@ Fourth, excluding colleges with small adult populations affects the estimated re
 
 Finally, comparable SUNY enrollment data for 2025 are unavailable in the current dataset, limiting the assessment of longer-term recovery and the introduction of the statewide free community college initiative.
 
-
 # Contribution to the Overall Research Question
 
 This analysis contributes to the overall research question by showing that enrollment recovery following major disruptions has not been uniform across student age groups or college types. While adult enrollment at CUNY community colleges has started recovering, the recovery remains incomplete compared with pre-pandemic levels. The findings also show that an increase in enrollment after a policy initiative does not necessarily mean that the initiative caused the improvement.
 
 By comparing CUNY with SUNY, this study provides a broader perspective on whether CUNY's recovery reflects institution-specific initiatives or more general enrollment trends. It also highlights the importance of examining different student populations separately rather than relying only on overall enrollment figures. These findings help the team better understand which student populations continue to face enrollment recovery challenges.
-
 
 ::: {.callout-note}
 ## AI Usage Statement
