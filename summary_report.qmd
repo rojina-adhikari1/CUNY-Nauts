@@ -1,7 +1,11 @@
 ---
 title: "Final Group Summary Report"
-Subtitle: "CUNY-Nauts Report"
-authors: "Rojina Adhikari, David Ugalde, Pavel Samoilov, and Carolina Lenes Arreola"
+subtitle: "CUNY-Nauts Report"
+author:
+  - Rojina Adhikari
+  - David Ugalde
+  - Pavel Samoilov
+  - Carolina Lenes Arreola
 date: "December 17, 2026"
 format:
   html:
