@@ -81,7 +81,9 @@ To investigate our questions without relying on overly technical explanations, w
 
 ### Analytical Approach & Limitations
 
-To build a unified longitudinal dataset across 2015–2025, we linked federal IPEDS enrollment records (`2015–2024`) with institutional classifications covering all 20 CUNY campuses, 59 SUNY institutions, and 178 New York private nonprofit colleges. Because federal IPEDS records currently end in Fall 2024, we audited overlapping Fall 2023 and Fall 2024 figures against the CUNY Student Data Book, confirming exact agreement across total, full-time, and part-time headcounts, to seamlessly extend CUNY's series through Fall 2025 and fill odd-year IPEDS age gaps. All trajectories were benchmarked against a Fall 2019 pre-pandemic baseline.
+To build a unified longitudinal dataset across 2015–2025, we linked federal IPEDS enrollment records (`2015–2024`) with institutional classifications covering all 20 CUNY IPEDS reporting units (which consolidate CUNY's 26 colleges and professional schools), 59 SUNY institutions, and 178 New York private nonprofit colleges in our nonresident benchmark.
+
+Because federal IPEDS records currently end in Fall 2024, we audited overlapping Fall 2023 and Fall 2024 figures against the CUNY Student Data Book, confirming exact agreement across total, full-time, and part-time headcounts, to seamlessly extend CUNY's series through Fall 2025 and fill odd-year IPEDS age gaps. All trajectories were benchmarked against a Fall 2019 pre-pandemic baseline.
 
 **Critical Limitations & Uncertainty:**
 
