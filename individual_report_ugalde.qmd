@@ -1,0 +1,794 @@
+---
+title: "Full-time and part-time enrollment at CUNY"
+title-block-style: none
+format:
+  html:
+    toc: false
+    embed-resources: true
+    theme: cosmo
+    code-fold: false
+    code-overflow: wrap
+    code-copy: true
+    page-layout: article
+    anchor-sections: false
+    fig-cap-location: top
+execute:
+  warning: false
+  message: false
+  echo: true
+---
+
+```{r sq4-rebuild, include=FALSE}
+# Cache the NCES downloads for this R session.
+if (!requireNamespace("jsonlite", quietly = TRUE))
+  install.packages("jsonlite", repos = "https://cloud.r-project.org")
+options(timeout = max(300, getOption("timeout")))
+cache <- file.path(tempdir(), "sq4")
+dir.create(cache, showWarnings = FALSE)
+
+# Use the original CSV when an archive also includes a revision.
+ipeds <- function(stem, fields) {
+  path <- file.path(cache, paste0(stem, ".zip"))
+  local_zip <- file.path("sq4_ipeds_raw", basename(path))
+  if (file.exists(local_zip)) path <- local_zip
+  if (!file.exists(path)) {
+    url <- paste0("https://nces.ed.gov/ipeds/complete-data-files/", stem, ".zip")
+    download.file(url, path, mode = "wb", quiet = TRUE)
+  }
+  members <- unzip(path, list = TRUE)$Name
+  target <- members[tolower(basename(members)) == tolower(paste0(stem, ".csv"))]
+  stopifnot(length(target) == 1)
+  file <- unzip(path, files = target, exdir = cache, overwrite = TRUE)
+  header <- names(read.csv(file, nrows = 0, fileEncoding = "UTF-8-BOM"))
+  stopifnot(all(fields %in% header))
+  # Read just the columns needed for this step.
+  read.csv(file, colClasses = ifelse(header %in% fields, "character", "NULL"),
+           fileEncoding = "UTF-8-BOM", stringsAsFactors = FALSE)
+}
+hd <- ipeds("HD2024", c("UNITID", "INSTNM"))
+keep <- (grepl("^CUNY ", hd$INSTNM) | hd$UNITID == "190558") &
+  hd$UNITID != "190035"
+roster <- hd[keep, ]
+roster$sector <- ifelse(grepl("Community College", roster$INSTNM), "Community",
+  ifelse(roster$UNITID %in% c("190576", "190682"), "Other", "Senior"))
+stopifnot(nrow(roster) == 20, !anyDuplicated(roster$UNITID),
+          sum(roster$sector == "Senior") == 11,
+          sum(roster$sector == "Community") == 7)
+
+# Match each fall to the directory order before comparing campuses.
+fall <- function(y) {
+  x <- ipeds(paste0("EF", y, "A"), c("UNITID", "EFALEVEL", "EFTOTLT"))
+  x <- x[x$UNITID %in% roster$UNITID, ]
+  get_count <- function(level) {
+    u <- x[as.integer(x$EFALEVEL) == level, ]
+    stopifnot(!anyDuplicated(u$UNITID), setequal(u$UNITID, roster$UNITID))
+    as.numeric(u$EFTOTLT[match(roster$UNITID, u$UNITID)])
+  }
+  data.frame(id = roster$UNITID, year = y, total = get_count(1),
+             ft = get_count(21), pt = get_count(41))
+}
+
+# School names follow the CUNY-Nauts crosswalk in 00_data.R, section E.
+ids <- c(
+  "Baruch" = "190512",
+  "Brooklyn" = "190549",
+  "City" = "190567",
+  "Medical School" = "190567",
+  "Hunter" = "190594",
+  "John Jay" = "190600",
+  "Lehman" = "190637",
+  "Medgar Evers" = "190646",
+  "NYCCT" = "190655",
+  "Queens" = "190664",
+  "Staten Island" = "190558",
+  "York" = "190691",
+  "Graduate School" = "190576",
+  "Journalism" = "190576",
+  "Professional Studies" = "190576",
+  "Labor & Urban Studies" = "190576",
+  "Public Health" = "190576",
+  "Law School" = "190682",
+  "BMCC" = "190521",
+  "Bronx" = "190530",
+  "Guttman" = "475565",
+  "Hostos" = "190585",
+  "Kingsborough" = "190619",
+  "LaGuardia" = "190628",
+  "Queensborough" = "190673"
+)
+# Look in either project folder before fetching the team copy.
+book <- function(y) {
+  name <- paste0("cuny_attendance_fall", y, ".csv")
+  path <- file.path("sq4_data", name)
+  if (!file.exists(path)) path <- file.path("data_manual", name)
+  if (!file.exists(path)) {
+    base <- paste0("https://raw.githubusercontent.com/rojina-adhikari1/",
+                   "CUNY-Nauts/main/data_manual/")
+    path <- file.path(cache, name)
+    download.file(paste0(base, name), path, mode = "wb", quiet = TRUE)
+  }
+  b <- read.delim(path, fileEncoding = "UTF-16", colClasses = "character",
+                  check.names = FALSE, stringsAsFactors = FALSE)
+  stopifnot(identical(names(b)[3:5], c("Full-time", "Part-time", "Grand Total")))
+  names(b) <- c("group", "name", "ft", "pt", "total")
+  fields <- c("total", "ft", "pt")
+  b[fields] <- lapply(b[fields], function(v) as.numeric(gsub(",", "", v)))
+  rows <- b[b$name != "Total", ]
+  stopifnot(!anyNA(rows), all(rows$ft + rows$pt == rows$total))
+  stopifnot(!anyDuplicated(rows$name), setequal(rows$name, names(ids)))
+  sums <- rowsum(as.matrix(rows[fields]), ids[rows$name])
+  stopifnot(sum(b$group == "University Total") == 1,
+            setequal(rownames(sums), roster$UNITID),
+            all(colSums(sums) == unlist(b[b$group == "University Total", fields])))
+  data.frame(id = roster$UNITID, year = y, sums[roster$UNITID, ], row.names = NULL)
+}
+histories <- do.call(rbind, lapply(2015:2024, fall))
+check <- book(2024)
+# Check all three counts at each unit before appending 2025.
+stopifnot(all(histories[histories$year == 2024, ] == check))
+panel <- rbind(histories, book(2025))
+panel$sector <- roster$sector[match(panel$id, roster$UNITID)]
+panel$name <- names(ids)[match(panel$id, ids)]
+stopifnot(nrow(panel) == 220, !anyNA(panel), !anyDuplicated(panel[c("id", "year")]),
+          all(panel$total > 0), all(panel$ft >= 0), all(panel$pt >= 0),
+          all(panel$total == panel$ft + panel$pt))
+
+# Sum headcounts first so each student gets equal weight.
+trend <- function(x) {
+  t <- aggregate(cbind(ft, pt, total) ~ year, x, sum)
+  transform(t, share = 100 * ft / total)
+}
+system_trend <- trend(panel)
+sector_trends <- lapply(split(panel, panel$sector), trend)
+six <- trend(subset(panel, sector == "Community" & id != "190619"))
+
+# Use endpoint averages to split the change in the full-time share.
+a <- subset(panel, year == 2015)
+b <- subset(panel, year == 2025)
+stopifnot(identical(a$id, b$id))
+p <- 100 * a$ft / a$total
+q <- 100 * b$ft / b$total
+v <- a$total / sum(a$total)
+w <- b$total / sum(b$total)
+within_term <- (v + w) * (q - p) / 2
+mix_term <- (p + q) * (w - v) / 2
+stopifnot(abs(sum(within_term + mix_term) - sum(w*q - v*p)) < 1e-8)
+
+# Leave the two specialized units out of the seven versus eleven comparison.
+eligible <- a$sector != "Other"
+changes <- (q - p)[eligible]
+community <- which(a$sector[eligible] == "Community")
+contrast <- function(i) mean(changes[i]) - mean(changes[-i])
+observed <- contrast(community)
+# Enumerate all groups of seven, counting ties in either direction.
+null <- combn(seq_along(changes), length(community), FUN = contrast)
+extreme <- sum(abs(null) >= abs(observed) - 1e-9)
+# Summarize campus changes with equal weight per college.
+centers <- tapply(changes, a$sector[eligible], function(x) c(mean(x), median(x)))
+audit <- list(within = sum(within_term), mix = sum(mix_term),
+              probability = extreme / length(null), centers = centers,
+              contrast = observed, extreme = extreme, allocations = length(null),
+              without_kingsborough = diff(six$share[c(1, nrow(six))]))
+print(audit)
+```
+
+```{r sq4-exhibits, include=FALSE}
+# Draw the default figures and tables here, so they also work in print.
+sq_pct <- function(x) sprintf("%.1f%%", x)
+sq_pp <- function(x, digits = 1L) {
+  sign <- ifelse(x < 0, "−", ifelse(x > 0, "+", ""))
+  paste0(sign, sprintf(paste0("%.", digits, "f"), abs(x)))
+}
+sq_count <- function(x) format(x, big.mark = ",", trim = TRUE, scientific = FALSE)
+sq_text <- function(x, y, value, anchor = "start", color = "#202D38",
+                    size = 15, bold = FALSE) {
+  paste0('<text x="', x, '" y="', y, '" text-anchor="', anchor,
+         '" font-size="', size, '" font-weight="', if (bold) 700 else 400,
+         '" fill="', color, '">', value, '</text>')
+}
+sq_line <- function(x, y, x2, y2, color = "#DCE1E6", width = 1, dash = FALSE) {
+  paste0('<line x1="', x, '" y1="', y, '" x2="', x2, '" y2="', y2,
+         '" stroke="', color, '" stroke-width="', width, '"',
+         if (dash) ' stroke-dasharray="7 4"' else '', '/>')
+}
+sq_svg <- function(h, desc, parts) {
+  paste0('<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="',
+         desc, '" viewBox="0 0 800 ', h, '" width="800" height="', h,
+         '" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif">',
+         paste(parts, collapse = ""), '</svg>')
+}
+sq_colors <- c(Senior = "#1B365D", Community = "#A63A2B",
+               CUNY = "#5C6773", Other = "#5C6773")
+sq_trend <- function() {
+  x <- function(year) 55 + 49 * (year - 2015)
+  y <- function(pct) 23 + (70 - pct) * 9.15
+  grid <- seq(45, 70, by = 5)
+  years <- 2015:2025
+  axis <- "#82909C"
+  parts <- c(
+    sq_line(55, y(grid), 546, y(grid), ifelse(grid == 45, axis, "#DCE1E6")),
+    sq_line(50, y(grid), 55, y(grid), axis),
+    sq_text(42, y(grid) + 5, paste0(grid, "%"), "end", "#5C6773"),
+    sq_line(x(years), y(45), x(years), y(45) + 5, axis),
+    sq_text(x(years), y(45) + 24, years, "middle", "#5C6773", 14)
+  )
+  labels <- c(Senior = "Senior colleges", CUNY = "CUNY total",
+              Community = "Community colleges")
+  for (group in names(labels)) {
+    z <- if (group == "CUNY") system_trend else sector_trends[[group]]
+    val <- z$share[match(years, z$year)]
+    stopifnot(all(is.finite(val)))
+    col <- sq_colors[[group]]
+    name <- labels[[group]]
+    xx <- x(years)
+    yy <- y(val)
+    end_y <- tail(yy, 1) + 5
+    parts <- c(parts,
+      sq_line(head(xx, -1), head(yy, -1), xx[-1], yy[-1], col, 3, group == "CUNY"),
+      paste0('<circle cx="', xx, '" cy="', yy, '" r="4" fill="', col,
+             '"><title>', name, ', fall ', years, ': ', sq_pct(val),
+             '</title></circle>'),
+      sq_text(561, end_y, name, "start", col, 15.5, TRUE),
+      sq_text(795, end_y, sq_pct(tail(val, 1)), "end", col, 15.5, TRUE)
+    )
+  }
+  sq_svg(283, "Full-time enrollment share by sector and across CUNY, 2015 to 2025.",
+         parts)
+}
+
+sq_campuses <- function() {
+  ix <- order(q - p)
+  change <- (q - p)[ix]
+  name <- a$name[ix]
+  col <- unname(sq_colors[a$sector[ix]])
+  stopifnot(length(ix) == 20L, !anyNA(col))
+  # Keep the zero tick below the header, on its own scale.
+  z <- 494
+  bottom <- 63 + 22 * length(ix)
+  bound <- max(5, 5 * ceiling(max(abs(change)) / 5))
+  dx <- change * 186 / bound
+  yy <- 74 + 22 * (seq_along(ix) - 1)
+  ticks <- z + c(-186, 0, 186)
+  parts <- c(
+    sq_line(0, 1, 800, 1, "#202D38", 1.35),
+    sq_text(3, 22, "College", bold = TRUE),
+    sq_text(c(187, 263, 795), 22, c("2015", "2025", "Change (pp)"),
+            "end", bold = TRUE),
+    sq_line(0, 31, 800, 31, "#82909C"),
+    sq_text(ticks, 51, sq_pp(c(-bound, 0, bound), 0), "middle", "#5C6773", 14),
+    sq_line(ticks, 58, ticks, bottom, c("#DCE1E6", "#82909C", "#DCE1E6"),
+            c(1, 1.45, 1)),
+    sq_text(3, yy + 5, name, color = col),
+    sq_text(187, yy + 5, sq_pct(p[ix]), "end"),
+    sq_text(263, yy + 5, sq_pct(q[ix]), "end"),
+    sq_text(795, yy + 5, sq_pp(change), "end", col, bold = TRUE),
+    paste0('<rect x="', z + pmin(0, dx), '" y="', yy - 6, '" width="',
+           abs(dx), '" height="12" fill="', col, '"><title>', name,
+           ': ', sq_pp(change), ' pp</title></rect>'),
+    sq_line(0, bottom + 4, 800, bottom + 4, "#202D38", 1.35)
+  )
+  sq_svg(bottom + 6, "Full-time share by college in 2015 and 2025 and change in percentage points.", parts)
+}
+
+sq_table <- function(headings, rows, left = 1L) {
+  cls <- ifelse(seq_along(headings) <= left, ' class="txt"', '')
+  make_row <- function(cells) {
+    stopifnot(length(cells) == length(headings), !anyNA(cells))
+    paste0('<tr>', paste0('<td', cls, '>', cells, '</td>', collapse = ''), '</tr>')
+  }
+  paste0('<table><thead><tr>',
+         paste0('<th scope="col"', cls, '>', headings, '</th>', collapse = ''),
+         '</tr></thead><tbody>',
+         paste(vapply(rows, make_row, character(1)), collapse = ''),
+         '</tbody></table>')
+}
+sq_counts <- function() {
+  rows <- list()
+  for (sector in c("Community", "Senior")) {
+    z <- sector_trends[[sector]]
+    for (year in c(2015, 2019, 2022, 2025)) {
+      j <- match(year, z$year)
+      rows[[length(rows) + 1L]] <- c(sector, year, sq_count(z$ft[j]),
+        sq_count(z$pt[j]), sq_count(z$total[j]), sq_pct(z$share[j]))
+    }
+  }
+  sq_table(c("Sector", "Fall", "Full-time", "Part-time", "Total", "Full-time share"),
+           rows)
+}
+sq_decomp <- function() {
+  pieces <- c(sum(within_term), sum(mix_term))
+  sq_table(c("Component", "What changes", "Contribution (pp)"), list(
+    c("Within campuses", "Full-time shares at average campus weights",
+      sq_pp(pieces[1], 2)),
+    c("Enrollment mix", "Campus weights at average full-time shares",
+      sq_pp(pieces[2], 2)),
+    c("Net change", "All 20 reporting units", sq_pp(sum(pieces), 2))
+  ), left = 2)
+}
+sq_sensitivity <- function() {
+  row <- function(label, z) {
+    val <- z$share[match(c(2015, 2025), z$year)]
+    c(label, sq_pct(val), sq_pp(diff(val)))
+  }
+  sq_table(c("Community colleges", "Fall 2015", "Fall 2025", "Change (pp)"),
+    list(row("All seven colleges", sector_trends[["Community"]]),
+         row("Six colleges excluding Kingsborough", six)))
+}
+
+# Send the finished HTML directly to Pandoc, without a client-side rendering step.
+sq_html <- function(value) {
+  stopifnot(is.character(value), length(value) == 1L, nzchar(value))
+  fence <- strrep("`", 3)
+  cat("\n\n", fence, "{=html}\n", value, "\n", fence, "\n\n", sep = "")
+}
+```
+
+```{=html}
+<style>
+@page {
+  size: letter;
+  margin: .93in .94in .9in;
+  @top-left {
+    content: "Full-time and part-time enrollment at CUNY (2015–2025)";
+    width: 76%; height: .55in; vertical-align: bottom; padding-bottom: 6pt;
+    font: 8.5pt Arial, sans-serif; color: #5C6773; border-bottom: .5pt solid #b1bac3;
+  }
+  @top-right {
+    content: "STA 9750  |  SQ4"; width:24%; height:.55in;
+    vertical-align: bottom; padding-bottom: 6pt; text-align: right;
+    font: 8.5pt Arial, sans-serif; color: #5C6773; border-bottom:.5pt solid #b1bac3;
+  }
+  @bottom-center { content:counter(page); font: 9pt Arial,sans-serif; color:#394755; }
+}
+@page :first {
+  @top-left { content:none; border:0; }
+  @top-right { content:none; border:0; }
+}
+#title-block-header {display:none}
+body.sq-document {margin:0;background:white}
+#sq4-paper {
+  --font-sans:"IBM Plex Sans",Helvetica,Arial,sans-serif;
+  --ink:#18232c; --navy:#1B365D; --slate:#5C6773;
+  background:#fff;color:var(--ink);
+  max-width:47rem;
+  margin:0 auto;
+  font:normal 17px/1.57 Charter, "Bitstream Charter", Georgia, "Times New Roman", serif;
+  font-variant-numeric: lining-nums;
+  text-align:left;
+}
+.sq-document #sq4-paper {padding:42px 24px 64px}
+#sq4-paper .paper-title {margin:0 0 1.55em; padding:0 0 1.2em; border-bottom: .5pt solid #798490}
+#sq4-paper .paper-title h1 {
+  color:#182636; border:0; margin:0; padding:0; font:700 clamp(25px,4vw,33px)/1.17 var(--font-sans);
+  letter-spacing:-.02em; text-transform:none;
+}
+#sq4-paper .paper-title .sub {margin:.38em 0 1.15em;font:italic 1.07em/1.35 Charter,Georgia,serif;color:#414f5f}
+#sq4-paper .meta {display:flex;gap:.35em 2em;flex-wrap:wrap;font: .86em/1.4 var(--font-sans)}
+#sq4-paper .meta b {font-weight:600;color:#35465b}
+#sq4-paper h2,#sq4-paper h3 {
+  font:700 1.38em/1.22 var(--font-sans);margin:1.6em 0 .5em;
+  color:#162d4b;border:0; padding:0;text-transform:none;letter-spacing:normal;
+  break-after:avoid;break-inside:avoid;
+}
+#sq4-paper h3 {font-size:1.08em;margin:1.2em 0 .38em;color:#273543}
+#sq4-paper p {margin:.62em 0;orphans:3;widows:3;text-align:left}
+#sq4-paper .paper-title+p {margin-top:0}
+#sq4-paper a {color:#1B365D;text-decoration:underline;text-decoration-color:#91a4b6;text-underline-offset:2px}
+#sq4-paper ul {margin:.65em 0;padding-left:1.15em;list-style:disc}
+#sq4-paper li {margin:.45em 0;padding-left:.24em;break-inside:avoid}
+#sq4-paper li::marker {color:#40546b;font-size:.84em}
+#sq4-paper .exhibit {
+  margin:1.3rem 0 1.55rem; padding:0; background:none;border:0;
+  font: .88em/1.4 var(--font-sans); break-inside:avoid;
+  color:#202d38; font-variant-numeric:tabular-nums lining-nums;
+}
+#sq4-paper .exhibit .caption {font-size:1.085em;margin:0 0 .6em;line-height:1.35;color:#172a3f}
+#sq4-paper .note {font-size:.89em;color:#4b5867;line-height:1.4;margin-top:.55em}
+#sq4-paper .scroll {overflow-x:auto}
+#sq4-paper svg {display:block;min-width:620px;width:100%;height:auto;max-width:none}
+#sq4-paper .exhibit table {
+  margin:0; width:100%;min-width:545px;color:#202d38;
+  font:inherit; border-collapse:collapse; border-spacing:0; border:0;
+  border-top:1.2px solid #283849;border-bottom:1.2px solid #283849;
+}
+#sq4-paper .exhibit :is(td,th,tr,thead,tbody) {
+  border:none;background:transparent!important;box-shadow:none!important;
+  color:inherit;vertical-align:baseline;text-align:right;
+}
+#sq4-paper .exhibit :is(td,th) {padding:.33em .35em}
+#sq4-paper .exhibit th {border-bottom:.6pt solid #85919b;font-weight:600}
+#sq4-paper .exhibit .txt {text-align:left}
+#sq4-paper .exhibit #counts tr:nth-child(5) td {padding-top:.72em}
+#sq4-paper #decomp tr:last-child td {font-weight:600}
+#sq4-paper .chooser{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 13px;font-size:14px}
+#sq4-paper .chooser select,#sq4-paper .chooser button{
+  font:inherit;color:#20364d;padding:4px 7px;border:1px solid #a5b1bd;border-radius:3px;background:#fff;
+}
+#sq4-paper .chooser button{margin-left:auto;color:#1b365d;cursor:pointer}
+#sq4-paper .chooser button:hover{background:#edf1f6}
+#sq4-paper .refs {font-size:.92em}
+#sq4-paper .refs p {margin:.65em 0;break-inside:avoid}
+#sq4-paper .appendix {break-before:page;margin-top:2.2em}
+#sq4-paper pre,#sq4-paper div.sourceCode {
+  white-space:pre-wrap;overflow-wrap:anywhere;overflow:visible;box-shadow:none;
+  border:0;border-left:2px solid #a9b4c1;padding:11px 14px;margin:0;
+  background:#F7F8FA!important;color:#243342!important;break-inside:auto;
+}
+#sq4-paper pre code,#sq4-paper pre {font:13px/1.46 Menlo,"JetBrains Mono","DejaVu Sans Mono",monospace}
+#sq4-paper div.sourceCode pre {padding:0;border:0}
+#sq4-paper pre code {white-space:pre-wrap!important;border:0;padding:0;color:inherit;background:none}
+#sq4-paper .cm {color:#526577}
+@media print {
+  html,body,body.sq-document,main.content,#quarto-content {
+    width:auto!important; max-width:none!important;display:block!important;
+    background:white!important;margin:0!important;padding:0!important;
+  }
+  #quarto-header,#quarto-sidebar,#quarto-margin-sidebar,#title-block-header,nav,.anchorjs-link,.code-copy-button,.nav-footer,.page-navigation,#sq4-paper .chooser {display:none!important}
+  #sq4-paper, .sq-document #sq4-paper {font-size:10.5pt;line-height:1.4;max-width:none;margin:0;padding:0}
+  #sq4-paper .paper-title h1 {font-size:20.5pt}
+  #sq4-paper .meta {font-size:9.2pt}
+  #sq4-paper h2 {font-size:14pt;margin:14pt 0 6pt}
+  #sq4-paper h3 {font-size:11.5pt;margin:11pt 0 5pt}
+  #sq4-paper .exhibit {font-size:9.4pt;margin:12pt 0}
+  #sq4-paper .note{font-size:8.5pt}
+  #sq4-paper .scroll {overflow:visible}
+  #sq4-paper .exhibit svg,#sq4-paper .exhibit table {min-width:0}
+  #sq4-paper .exhibit svg {max-height:5in}
+  #sq4-paper .appendix {margin-top:0;break-before:page}
+  #sq4-paper .appendix h2 {margin-top:0}
+  #sq4-paper pre,#sq4-paper pre code,#sq4-paper pre code span {
+    font-size:8pt!important;line-height:1.18!important;white-space:pre-wrap!important;
+  }
+  #sq4-paper pre, #sq4-paper div.sourceCode {padding:7pt;box-decoration-break:clone;break-inside:auto!important}
+  #sq4-paper a {text-decoration:none;color:inherit}
+  #sq4-paper a[href]::after{content:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+#sq4-paper .sq4-note {border:1px solid #cbd6e2;border-left:4px solid #2781cc;
+  border-radius:4px;margin:1em 0;break-inside:avoid}
+#sq4-paper .sq4-note-head {background:#ebf3fb;color:#274665;
+  padding:.35em .6em;font:600 .95em/1.4 var(--font-sans)}
+#sq4-paper .sq4-note p {padding:0 .7em;margin:.6em 0}
+#sq4-paper .chooser[hidden],#sq4-paper #sq4-live[hidden] {display:none!important}
+#sq4-paper .sq4-figure {display:block;width:100%;break-inside:avoid-page}
+#sq4-paper #sq4-live svg {width:100%;height:auto}
+#sq4-paper .sq4-print-period {display:none}
+@media screen {
+  #sq4-paper .sq4-alternate #bars, #sq4-paper .sq4-alternate .sq4-base-period {display:none}
+}
+@media print {
+  #sq4-paper #sq4-live,#sq4-paper #sq4-period {display:none!important}
+  #sq4-paper #bars, #sq4-paper #trend, #sq4-paper .exhibit,
+  #sq4-paper .exhibit svg {display:block!important;overflow:visible!important}
+  #sq4-paper .exhibit svg {height:auto!important;width:100%!important}
+  #sq4-paper .sq4-base-period {display:inline!important}
+  #sq4-paper .sq4-appendix {break-before:page!important;page-break-before:always!important}
+  #sq4-paper .sq4-appendix h2 {margin-top:0}
+  #sq4-paper .scroll {overflow:visible!important}
+  #sq4-paper pre {white-space:pre-wrap!important;word-break:normal;overflow-wrap:anywhere}
+}
+</style>
+```
+
+::::: {#sq4-paper}
+
+
+```{=html}
+<header class="paper-title"><h1>Full-time and part-time enrollment at CUNY</h1><div class="sub">Attendance patterns across colleges and sectors</div><div class="meta"><span><b>Author</b>&nbsp; David Ugalde</span><span><b>Course</b>&nbsp; STA 9750, CUNY-Nauts (SQ4)</span><span><b>Period</b>&nbsp; Fall 2015–2025</span></div></header>
+```
+
+Kingsborough Community College enrolled 2,218 more students in fall 2025 than in fall 2015. Part-time enrollment grew by 6,258 while full-time enrollment fell by 4,040. A department using total headcount to plan for students taking a full course load would have probably misread even the direction of the change.
+
+Our team traced enrollment at the City University of New York (CUNY) level through the disruptions of the past decade to see which colleges and student groups lost the most ground and where enrollment recovered. My part of the project focused on attendance status.
+
+**How did the balance between full-time and part-time enrollment change across CUNY from 2015 to 2025, and which colleges saw the largest shifts?**
+
+Across CUNY, the full-time share fell one percentage point, from 61.9% to 60.9%. Behind that small change, a gap of less than three points between senior and community colleges grew to more than 22.
+
+```{r show-trend, echo=FALSE, results="asis"}
+sq_html(paste0(
+  "<figure class=\"exhibit sq4-figure\" id=\"sq4-trend-figure\" aria-labelledby=\"caption-trend\">",
+  "<div class=\"caption\" id=\"caption-trend\"><b>Figure 1:</b> Share of fall enrollment attending full time, 2015–2025</div>",
+  "<div class=\"scroll\" id=\"trend\">",
+  sq_trend(),
+  "</div>",
+  "<figcaption class=\"note\">Source: IPEDS and CUNY Student Data Book. The dashed line includes all 20 units. Each series pools headcounts.</figcaption>",
+  "</figure>"
+))
+```
+
+The share attending full time fell from 60.2% to 46.9% at community colleges and rose from 63.0% to 69.1% at senior colleges. Community colleges continued to lose full-time share even after their total enrollment began to recover. At senior colleges, full-time enrollment grew during the rebound even as the part-time count continued to fall.
+
+The choice of a baseline matters most at senior colleges. Measured from the 2022 low, the increase in full-time enrollment looks substantial. Over the full decade, it was small. The same colleges that gained 8,009 full-time students between 2022 and 2025 ended the period just 682 above their 2015 count.
+
+## Building a comparable series
+
+I followed the same 20 reporting units over eleven fall terms. Seven are community colleges and eleven are senior colleges. The Graduate School and University Center and the School of Law enter the university total but sit outside the two-sector comparison. Their graduate and professional programs can have different attendance patterns. For colleges that enroll both undergraduates and graduate students, I kept both groups.
+
+Each observation is a headcount for one reporting unit in one fall. A student counts once at that unit regardless of course load. To calculate the full-time share for a sector, I divided its combined full-time count by its total enrollment. That gives a student at Guttman the same weight as a student at Borough of Manhattan Community College (BMCC). Giving each *college* equal weight answers a different question, which I return to in the campus comparison.
+
+### Data sources and validation
+
+The National Center for Education Statistics’ Integrated Postsecondary Education Data System (IPEDS) supplied the fall 2015 through fall 2024 counts. Our team’s CUNY Student Data Book exports extend the series through 2025. Despite their .csv extension, the exports are tab-delimited and UTF-16 encoded. I removed subtotal rows and stripped the commas from the counts, as part of my data cleaning and standardization process, before matching schools.
+
+In addition, a school in the Data Book and a federal reporting unit do not always correspond one to one. IPEDS groups some schools under a single identifier. Counting each line in the export as its own campus would change the set of institutions in the final year, precisely where the data source changes.
+
+- **Campus roster.** I used the HD2024 directory for every year and excluded the CUNY System Office. A search for names starting with CUNY misses the College of Staten Island, which lists CUNY last. Adding it by UNITID 190558 kept 13,701 students in the 2015 count alone.
+- **Attendance categories.** I selected the original CSV from each annual EF archive, even when it also contained a revision. The rows include overlapping subtotals, so I read EFTOTLT only at EFALEVEL 1 (all students), 21 (full time) and 41 (part time).
+- **School identifiers.** I used the team’s crosswalk to combine City College and the Medical School under the City College identifier. Under the Graduate School identifier, I combined the Graduate School, Journalism, Professional Studies, Labor & Urban Studies and Public Health.
+- **Cross-source check.** The two sources agreed on all 60 counts in fall 2024. I compared total, full-time and part-time enrollment at each of the 20 units because assigning a school to the wrong college could leave the university total unchanged.
+
+All 220 campus-year pairs were unique and complete. Each denominator was positive, and the two attendance counts summed to the reported total in every record.
+
+## Divergence before and after the pandemic
+
+Between 2015 and 2019, the full-time share rose 2.9 percentage points at senior colleges and slipped 0.6 points at community colleges. A comparison beginning in 2020 would miss much of the early increase at senior colleges, while a 2022 baseline would start after the steepest community college decline.
+
+The sharpest drop at community colleges came between fall 2020 and fall 2021. As full-time enrollment fell by 9,283 and part-time enrollment by just 201, the full-time share dropped from 59.2% to 54.2%.
+
+Table 1 pairs the endpoints of the decade with 2019, the last fall before the pandemic, and 2022, the enrollment low. At community colleges both counts fell between those middle years. The decline was much steeper among full-time students.
+
+```{r show-counts, echo=FALSE, results="asis"}
+sq_html(paste0(
+  "<figure class=\"exhibit sq4-figure\" id=\"sq4-counts-figure\" aria-labelledby=\"caption-counts\">",
+  "<div class=\"caption\" id=\"caption-counts\"><b>Table 1:</b> Fall enrollment by sector and attendance status</div>",
+  "<div class=\"scroll\" id=\"counts\">",
+  sq_counts(),
+  "</div>",
+  "<figcaption class=\"note\">Source: IPEDS and CUNY Student Data Book. Counts include graduate students where applicable.</figcaption>",
+  "</figure>"
+))
+```
+
+### The rebound after 2022
+
+Community colleges gained 14,299 students between their 2022 low and fall 2025. Part-time enrollment accounted for 11,612 of those gains, or 81.2%. Part-time students became the majority in 2024, two years after total enrollment bottomed out. Both groups grew the following year, but part-time enrollment grew faster, pulling the full-time share down again.
+
+The senior colleges gained 5,299 students over the same three years. That figure understates the full-time rebound because a loss of 2,710 part-time students offset part of the gain of 8,009 full-time students.
+
+The decade tells a different story. Senior colleges enrolled 13,834 fewer students in 2025 than in 2015, even though their full-time count rose slightly. Most of the increase in the full-time share came from the decline in part-time enrollment.
+
+To check how much the switch to the Data Book mattered, I ended the comparison a year early. In 2024, the last year covered by IPEDS alone, 47.54% of community college students and 69.34% of senior college students attended full time. The gap was already 21.80 points, compared with 22.22 in 2025. The additional year matters mainly for measuring the size and composition of the rebound.
+
+## Campus-level shifts
+
+The full-time share fell at all seven community colleges and rose at eight of the eleven senior colleges. Hunter recorded the largest increase in CUNY, up 12.1 percentage points. Its headcount fell by only 206 students, a small net change for a college that gained 2,621 full-time students and lost 2,827 part-time students.
+
+```{r show-campus, echo=FALSE, results="asis"}
+sq_html(paste0(
+  "<figure class=\"exhibit sq4-figure\" id=\"sq4-campus-figure\" aria-labelledby=\"caption-campus\">",
+  "<div class=\"caption\" id=\"caption-campus\"><b>Figure 2:</b> Change in full-time share by college, <span class=\"sq4-base-period\">2015–2025</span><span id=\"sq4-period\"></span></div>",
+  "<div id=\"sq4-controls\" class=\"chooser\" hidden aria-label=\"College comparison controls\">",
+  "<label>From <select id=\"sq4-first\"></select></label>",
+  "<label>To <select id=\"sq4-last\"></select></label>",
+  "<label>Sector <select id=\"sq4-group\"><option value=\"All\">All units</option><option value=\"Senior\">Senior</option><option value=\"Community\">Community</option><option value=\"Other\">Other</option></select></label>",
+  "<button type=\"button\" id=\"sq4-export\">Download CSV</button></div>",
+  "<div class=\"scroll\" id=\"bars\">",
+  sq_campuses(),
+  "</div>",
+  "<div id=\"sq4-live\" class=\"scroll\" hidden></div>",
+  "<figcaption class=\"note\">Source: IPEDS and CUNY Student Data Book. Navy marks senior colleges, rust community colleges and slate other units. Changes use unrounded shares. pp = percentage points.</figcaption>",
+  "</figure>"
+))
+```
+
+At Queens College, the full-time share rose 7.4 points even as full-time enrollment fell by 1,721. Part-time enrollment fell by more, down 2,885. York and Medgar Evers lost students in both categories as well, with the larger losses among full-time students. Their full-time shares fell 7.6 and 6.7 points, respectively.
+
+Guttman’s 23.3-point decline ranked second only to Kingsborough’s, even though Guttman gained 21 full-time students. With just 824 students at the start of the decade, the addition of 297 part-time students was enough to shift the balance sharply.
+
+Hunter and Queens illustrate the risk of using this ranking to plan course offerings. Both moved up in full-time share. A department deciding whether to add seats in a full-time course sequence would also need to know that Hunter gained full-time students while Queens lost them.
+
+## How much does campus size matter?
+
+### Equal weight for each college
+
+With each college weighted equally, the mean change in full-time share was −14.33 percentage points at community colleges and +4.17 at senior colleges. The corresponding medians were −10.09 and +6.26. Kingsborough and Guttman pulled down the community college mean, but even the middle college in that group saw a double-digit decline.
+
+In the pooled figures, BMCC carries more weight than Guttman because it enrolls more students. Here the two count equally, as do York and Hunter. Under either approach, the full-time share fell at community colleges and rose at senior colleges.
+
+I used an exact permutation test to see how often a different grouping of these 18 colleges would produce a gap as wide as 18.50 points. Each college contributed one change over the decade. Using all eleven fall observations as separate pieces of evidence would treat repeated counts at the same college as independent.
+
+Holding those 18 changes fixed, I tried every way of assigning seven colleges to one group and eleven to the other. For each assignment, I subtracted the mean change in the group of eleven from the mean change in the group of seven and compared the absolute gap with the observed one.
+
+Only five of the 31,824 possible assignments produced a gap at least that large in either direction. The two-sided permutation proportion was about 0.00016.
+
+The changes line up closely with sector membership. Colleges also differ in admissions, degree offerings and the students they serve. Without random assignment to sectors, the result cannot isolate a causal effect of attending a community college.
+
+### Why the university average barely moved
+
+Each college’s weight is its fraction of all CUNY enrollment. A campus that loses students more slowly than the university as a whole can gain weight even as its own headcount falls. I separated changes in those weights from changes in the share attending full time at each of the 20 units.
+
+```{r show-decomp, echo=FALSE, results="asis"}
+sq_html(paste0(
+  "<figure class=\"exhibit sq4-figure\" id=\"sq4-decomp-figure\" aria-labelledby=\"caption-decomp\">",
+  "<div class=\"caption\" id=\"caption-decomp\"><b>Table 2:</b> Contributions to the change in CUNY’s full-time share, 2015–2025</div>",
+  "<div class=\"scroll\" id=\"decomp\">",
+  sq_decomp(),
+  "</div>",
+  "<figcaption class=\"note\">Source: IPEDS and CUNY Student Data Book. Averaging the endpoint weights and shares splits the interaction equally. The unrounded terms sum to the net change. Rounding accounts for the 0.01 pp difference.</figcaption>",
+  "</figure>"
+))
+```
+
+Kingsborough contributed −1.93 points to the within-campus term. Hunter (+1.06) and Baruch (+0.80) together nearly offset that decline, while Guttman’s much smaller enrollment limited its contribution to −0.09 points. Changes within colleges largely canceled each other out, and shifts in where students enrolled made little difference to the university average.
+
+## Kingsborough and the part-time majority
+
+Kingsborough’s full-time share fell 27.6 percentage points, the largest decline in CUNY. Its institutional report, *Degree and Non-Degree Enrollment*, agrees with the panel on total headcount in both 2015 and 2025 and gives a breakdown by program. Over those ten years, degree enrollment fell from 12,847 to 7,883 while College Now enrollment rose from 3,276 to 10,757. By 2025, College Now alone accounted for more than half the campus total.
+
+Between fall 2022 and fall 2023, Kingsborough’s headcount rose by 4,028. The college reported 3,442 more College Now students, and the attendance file showed 3,592 more part-time students. The similarity of those two figures makes it tempting to attribute most of the part-time growth to College Now. Neither table tells us how many students belonged to both groups.
+
+I recalculated the community college share for 2015 and 2025 after subtracting Kingsborough’s full-time count from the numerator and its total enrollment from the denominator. Pooling the other six colleges this way keeps each campus weighted by its enrollment in that fall.
+
+```{r show-sensitivity, echo=FALSE, results="asis"}
+sq_html(paste0(
+  "<figure class=\"exhibit sq4-figure\" id=\"sq4-sensitivity-figure\" aria-labelledby=\"caption-sensitivity\">",
+  "<div class=\"caption\" id=\"caption-sensitivity\"><b>Table 3:</b> Full-time share at community colleges with and without Kingsborough</div>",
+  "<div class=\"scroll\" id=\"sensitivity\">",
+  sq_sensitivity(),
+  "</div>",
+  "<figcaption class=\"note\">Source: IPEDS and CUNY Student Data Book. Changes are in percentage points (pp), calculated before rounding.</figcaption>",
+  "</figure>"
+))
+```
+
+Across those six colleges, the full-time share fell 8.7 points, from 60.8% to 52.1%. The shift toward part-time study extended well beyond Kingsborough. Only with Kingsborough included did part-time students make up a majority in 2025.
+
+### Limitations
+
+I kept Kingsborough in the main estimate because dropping it also removes its degree students. A breakdown by attendance and degree status at every campus in both years would let us measure the change among degree students without assuming that every high school participant attends part time or that every degree student attends full time.
+
+The exact match in 2024 verifies how the two sources fit together that year. It cannot establish that programs classified students consistently throughout the decade. These are repeated fall counts, so a student may appear in several years. There is no way to follow an individual who reduced a course load, transferred or left CUNY.
+
+## What recovered at CUNY?
+
+By fall 2025, CUNY had regained 20,621 enrollments since 2022 and remained 27,856 below its 2015 headcount. Part-time growth at community colleges alone exceeded half the university’s net gain during the rebound. At senior colleges, full-time enrollment grew while the part-time population continued to shrink.
+
+Our team’s work on adult enrollment raises a question about the rebound. How many of the additional part-time students were adults returning to college? The two trends alone cannot establish the overlap. We would need to observe age and attendance status on the same records.
+
+Each campus can forecast full-time and part-time enrollment separately, then check both forecasts against credit loads and registrations. At Kingsborough, distinguishing dual enrollment from degree programs would help estimate advising needs. For an extra evening section, the best evidence is how many students took that course and at what time.
+
+::: {.refs}
+
+## References
+
+National Center for Education Statistics. [IPEDS complete data files](https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx?gotoReportId=7). Institutional directory HD2024 and Fall Enrollment files EF2015A through EF2024A. I used the original release for each year.
+
+City University of New York. [Student Data Book](https://www.cuny.edu/about/administration/offices/oira/institutional/data/). Fall attendance by college, [2024](https://github.com/rojina-adhikari1/CUNY-Nauts/blob/main/data_manual/cuny_attendance_fall2024.csv) and [2025](https://github.com/rojina-adhikari1/CUNY-Nauts/blob/main/data_manual/cuny_attendance_fall2025.csv). The CUNY-Nauts team archived both exports. I adapted the school identifiers from section E of the team's [00_data.R](https://github.com/rojina-adhikari1/CUNY-Nauts/blob/main/00_data.R).
+
+Kingsborough Community College. [Degree and Non-Degree Enrollment](https://kbcc.cuny.edu/irap/documents/enrollmentdata/2026/DegreeandNon-DegreeEnrollment.pdf), page 1. Fall enrollment by degree status and program, 2015–2025.
+
+## AI use
+
+
+```{=html}
+<div class="sq4-note" role="note"><div class="sq4-note-head">ⓘ AI Usage Statement</div>
+<p>I used ChatGPT to develop the code and graphics, and check the calculations against the archived data. I also used it to help format the report so it looks professional. Lastly, I used it to flag grammar errors, so I was able to go in and fix them. I reviewed the code, results, and analyzed findings.</p></div>
+```
+
+:::
+
+::: {.sq4-appendix}
+
+## R appendix
+
+
+```{r show-analysis, echo=FALSE, results="asis"}
+# Show the same analysis that produced the report, without running it twice.
+listing <- knitr::knit_code$get("sq4-rebuild")
+stopifnot(length(listing) > 0L)
+listing <- paste(listing, collapse = "\n")
+listing <- gsub("&", "&amp;", listing, fixed = TRUE)
+listing <- gsub("<", "&lt;", listing, fixed = TRUE)
+listing <- gsub(">", "&gt;", listing, fixed = TRUE)
+sq_html(paste0('<pre><code>', listing, '</code></pre>'))
+```
+
+:::
+
+:::::
+
+
+```{r campus-data, echo=FALSE, results="asis"}
+# This data powers only the optional HTML comparison controls.
+rows_json <- as.character(jsonlite::toJSON(panel, dataframe = "rows", digits = NA))
+rows_json <- gsub("&", "&amp;", rows_json, fixed = TRUE)
+rows_json <- gsub("<", "&lt;", rows_json, fixed = TRUE)
+sq_html(paste0('<div hidden id="sq4-records" aria-hidden="true">',
+               rows_json, '</div>'))
+```
+
+```{=html}
+<script>
+(function () {
+  'use strict';
+  function ready() {
+  const el = id => document.getElementById('sq4-'+id);
+  const payload=el('records');
+  if(!payload || !el('controls') || !el('live')) return;
+  const data = JSON.parse(payload.textContent);
+  if(!Array.isArray(data) || data.length!==220) return;
+  const years = [...new Set(data.map(d => d.year))].sort((a,b) => a-b);
+  const color = {Senior:'#1B365D', Community:'#A63A2B', Other:'#5C6773', CUNY:'#5C6773'};
+  const ink = '#202D38', grid = '#DCE1E6', axis = '#82909C';
+  const pct = n => n.toFixed(1) + '%';
+  const sign = (n,k=1) => (n>0?'+':n<0?'−':'') + Math.abs(n).toFixed(k);
+  const one = (id,year) => data.find(d => d.id===id && d.year===year);
+  function label(x,y,t,a='start',c=ink,size=15,bold=false) {
+    return '<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" fill="'+c+
+      '" font-size="'+size+'" font-weight="'+(bold?700:400)+'">'+t+'</text>';
+  }
+  function line(x,y,x2,y2,c=grid,w=1,dash='') {
+    return '<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+
+      '" stroke-width="'+w+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>';
+  }
+  function svg(h,s,alt) {
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 '+h+
+      '" role="img" aria-label="'+alt+'" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif">'+s+'</svg>';
+  }
+  const menu=years.map(y=>'<option>'+y+'</option>').join('');
+  el('first').innerHTML=menu; el('last').innerHTML=menu;
+  el('first').value='2015'; el('last').value='2025'; el('group').value='All';
+  let exportRows=[];
+  function campus(a,b,group) {
+    const rows=data.filter(r=>r.year===a && (group==='All'||r.sector===group)).map(r=>{
+      const t=one(r.id,b), p=100*r.ft/r.total, q=100*t.ft/t.total;
+      return [r.name,r.sector,p,q,q-p,t.ft-r.ft,t.pt-r.pt];
+    }).sort((l,r)=>l[4]-r[4]);
+    const z=494, dy=22, bottom=63+rows.length*dy, bound=Math.max(5,5*Math.ceil(Math.max(...rows.map(r=>Math.abs(r[4])))/5));
+    const scale=186/bound;
+    let s=line(0,1,800,1,ink,1.35)+label(3,22,'College','start',ink,15,true)+
+      label(187,22,a,'end',ink,15,true)+label(263,22,b,'end',ink,15,true)+
+      label(795,22,'Change (pp)','end',ink,15,true)+line(0,31,800,31,axis);
+    // The scale has its own row beneath the heading.
+    for(const v of [-bound,0,bound]){
+      const x=z+v*scale;
+      s+=label(x,51,v===0?'0':sign(v,0),'middle',color.Other,14);
+      s+=line(x,58,x,bottom,v===0?axis:grid,v===0?1.45:1);
+    }
+    rows.forEach(([n,g,p,q,d],i)=>{
+      const y=74+i*dy;
+      s+=label(3,y+5,n,'start',color[g],15)+label(187,y+5,pct(p),'end')+
+         label(263,y+5,pct(q),'end')+label(795,y+5,sign(d),'end',color[g],15,true);
+      s+='<rect x="'+(z+Math.min(0,d*scale))+'" y="'+(y-6)+'" width="'+Math.abs(d*scale)+
+        '" height="12" fill="'+color[g]+'"><title>'+n+': '+sign(d)+' pp</title></rect>';
+    });
+    s+=line(0,bottom+4,800,bottom+4,ink,1.35);
+    return {chart:svg(bottom+6,s,'Full-time share by college, '+a+' and '+b+', with changes in percentage points.'),rows};
+  }
+
+  function update(){
+    const a=+el('first').value, b=+el('last').value, g=el('group').value;
+    const live=el('live'), show=a!==2015 || b!==2025 || g!=='All';
+    const result=a<b ? campus(a,b,g) : null;
+    el('campus-figure').classList.toggle('sq4-alternate',show);
+    live.hidden=!show;
+    if(!result){
+      live.textContent='Select a later end year.';
+      el('period').textContent='select two different years';
+      exportRows=[]; el('export').disabled=true; return;
+    }
+    if(show) live.innerHTML=result.chart;
+    el('period').textContent=show?a+'–'+b+(g==='All'?'':' ('+g+')'):'';
+    el('export').disabled=false;
+    exportRows=[['College','Sector','FT share '+a,'FT share '+b,'Change pp','FT change','PT change'],...result.rows];
+  }
+  for(const k of ['first','last','group']) el(k).onchange=update;
+  update();
+  el('export').onclick=()=>{
+    if(!exportRows.length)return;
+    const link=document.createElement('a');
+    link.href=URL.createObjectURL(new Blob([exportRows.map(r=>r.join(',')).join('\n')],{type:'text/csv'}));
+    link.download='cuny-comparison.csv';link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+  };
+
+  el('controls').hidden=false;
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});
+  else ready();
+})();
+</script>
+```
+
