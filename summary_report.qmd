@@ -178,7 +178,7 @@ ggplot() +
 
 * **Uncertainty:** Both CUNY (`-7.4%`) and SUNY (`-13.7%`) community colleges were already declining between 2015 and 2019, meaning post-2019 losses reflect both pandemic disruption and pre-existing demographic headwinds. Additionally, finalized 2025 federal IPEDS data for SUNY and private peers are not yet available.
 
-* *For full technical details, see [Carolina Lenes Arreola's Individual Report](https://github.io).*
+* *For full technical details, see [Carolina Lenes Arreola's Individual Report](https://carol-lenesarreola.github.io/STA9750-2026-FALL/individual_report.html).*
 
 ### 2. Immigration Policy and Nonresident Enrollment
 
