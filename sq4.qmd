@@ -1,11 +1,114 @@
-## SQ4: <question title>
+## SQ4. Full-time and part-time enrollment at CUNY
 
-<question in one sentence>
+How did the balance between full-time and part-time enrollment change across CUNY from 2015 to 2025, and which colleges saw the largest shifts?
 
 ```{r}
 #| label: sq4-setup
 #| include: false
-if (!exists("CUNY_NYOD")) source("00_data.R")
+# index.qmd loads the shared data before including this section.
+if (!exists("CUNY_DATABOOK_IDS") || !exists("CUNY_DATABOOK")) {
+  source("00_data.R")
+}
+
+sq4_roster <- CUNY_DATABOOK_IDS |>
+  distinct(institution_id) |>
+  inner_join(NY_COLLEGES, by = "institution_id") |>
+  transmute(institution_id, college = institution_name,
+            group = case_when(
+              institution_id %in% c(190576, 190682) ~ "Other",
+              sector == "Two-year" ~ "Community",
+              TRUE ~ "Senior"
+            ))
+stopifnot(nrow(sq4_roster) == 20, !anyDuplicated(sq4_roster$institution_id),
+          sum(sq4_roster$group == "Community") == 7,
+          sum(sq4_roster$group == "Senior") == 11)
+
+# ENROLL_DETAIL splits attendance by degree level. The individual report
+# uses the original release and the three all-student totals in each ZIP.
+sq4_fall <- function(y) {
+  path <- sprintf("data/ipeds/ef%da.csv.zip", y)
+  members <- unzip(path, list = TRUE)$Name
+  csv <- members[tolower(basename(members)) == sprintf("ef%da.csv", y)]
+  stopifnot(length(csv) == 1)
+  ef <- readr::read_csv(unz(path, csv), show_col_types = FALSE,
+                        col_select = c(UNITID, EFALEVEL, EFTOTLT))
+  ef |>
+    filter(UNITID %in% sq4_roster$institution_id, EFALEVEL %in% c(1, 21, 41)) |>
+    transmute(institution_id = UNITID, year = y, students = EFTOTLT,
+              category = case_when(EFALEVEL == 1 ~ "total",
+                                   EFALEVEL == 21 ~ "ft",
+                                   EFALEVEL == 41 ~ "pt")) |>
+    pivot_wider(names_from = category, values_from = students)
+}
+
+sq4_ipeds <- bind_rows(lapply(2015:2024, sq4_fall))
+sq4_book <- CUNY_DATABOOK |>
+  filter(measure == "attendance", year %in% c(2024, 2025),
+         category %in% c("Grand Total", "Full-time", "Part-time")) |>
+  select(institution_id, year, category, students) |>
+  pivot_wider(names_from = category, values_from = students) |>
+  rename(total = `Grand Total`, ft = `Full-time`, pt = `Part-time`)
+
+# Match by ID and check all 60 counts before switching sources for 2025.
+sq4_check <- inner_join(filter(sq4_ipeds, year == 2024),
+                        filter(sq4_book, year == 2024),
+                        by = c("institution_id", "year"),
+                        suffix = c("_ef", "_book"))
+stopifnot(nrow(sq4_check) == 20, !anyDuplicated(sq4_check$institution_id),
+          all(sq4_check$total_ef == sq4_check$total_book),
+          all(sq4_check$ft_ef == sq4_check$ft_book),
+          all(sq4_check$pt_ef == sq4_check$pt_book))
+
+sq4_panel <- bind_rows(sq4_ipeds, filter(sq4_book, year == 2025)) |>
+  inner_join(sq4_roster, by = "institution_id") |>
+  mutate(share = 100 * ft / total)
+stopifnot(nrow(sq4_panel) == 220, all(sq4_panel$total > 0),
+          !anyDuplicated(sq4_panel[c("institution_id", "year")]),
+          all(sq4_panel$ft + sq4_panel$pt == sq4_panel$total))
+
+sq4_pool <- function(x) {
+  x |> group_by(group, year) |>
+    summarise(across(c(total, ft, pt), sum), .groups = "drop") |>
+    mutate(share = 100 * ft / total)
+}
+sq4_trends <- bind_rows(
+  sq4_pool(filter(sq4_panel, group != "Other")),
+  sq4_pool(mutate(sq4_panel, group = "CUNY"))
+)
+sq4_six <- sq4_pool(filter(sq4_panel, group == "Community", institution_id != 190619))
+sq4_changes <- sq4_panel |>
+  filter(year %in% c(2015, 2025)) |>
+  select(college, group, year, share, ft, pt, total) |>
+  pivot_wider(names_from = year, values_from = c(share, ft, pt, total)) |>
+  mutate(change_pp = share_2025 - share_2015,
+         change_ft = ft_2025 - ft_2015, change_pt = pt_2025 - pt_2015) |>
+  arrange(change_pp)
 ```
 
 ### Findings
+
+CUNY's full-time share fell from 61.9% to 60.9%. All seven community colleges saw their full-time share fall, while eight of eleven senior colleges saw it rise.
+
+```{r}
+#| label: fig-sq4-attendance
+#| echo: false
+#| fig-cap: "Full-time share of fall enrollment, 2015–2025. IPEDS through 2024 and the CUNY Student Data Book for 2025."
+#| fig-width: 8
+#| fig-height: 3.8
+ggplot(sq4_trends, aes(year, share, color = group, linetype = group)) +
+  geom_line(linewidth = 0.85) +
+  geom_point(size = 1.6) +
+  scale_color_manual(values = c(Senior = "#1B365D", Community = "#A63A2B",
+                                CUNY = "#5C6773")) +
+  scale_linetype_manual(values = c(Senior = "solid", Community = "solid",
+                                   CUNY = "dashed")) +
+  scale_x_continuous(breaks = 2015:2025) +
+  scale_y_continuous(labels = scales::label_number(suffix = "%", accuracy = 0.1)) +
+  labs(x = "Fall term", y = "Full-time share", color = NULL, linetype = NULL) +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "bottom", panel.grid.minor = element_blank())
+```
+
+Kingsborough had the largest decline (27.6 percentage points), while Hunter had the largest increase (12.1 points). Excluding Kingsborough, the full-time share across the other six community colleges still fell from 60.8% to 52.1%.
+
+[David Ugalde's technical report](https://davidsebastianugalde.github.io/STA9750-2026-FALL/individual_report.html) includes the campus comparisons, sensitivity checks and statistical analysis. [Full Quarto source](https://github.com/davidsebastianugalde/STA9750-2026-FALL/blob/6bba017fd527801dd8911c24da6e12104049ec25/individual_report.qmd)

@@ -1,0 +1,1760 @@
+---
+title: "Did CUNY Reconnect Bring Adult Students Back?"
+subtitle: "A Comparative Analysis of CUNY and SUNY Enrollment Recovery, 2015–2024"
+author: "Rojina Adhikari"
+date: last-modified
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 3
+    toc-location: left
+    number-sections: true
+    code-fold: true
+    code-tools: true
+    code-summary: "Show R code"
+    fig-cap-location: bottom
+    tbl-cap-location: top
+    grid:
+      body-width: 1100px
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+# Introduction
+
+In Fall 2022, CUNY launched [CUNY Reconnect](https://www.cuny.edu/news/council-speaker-adams-and-cuny-chancellor-matos-rodriguez-launch-program-to-re-engage-thousands-of-former-working-age-students-towards-gaining-degrees-that-increase-earning-potential/) to encourage former adult students to return to college and complete their degrees. 
+
+Our team project addresses the following overarching question (OQ):
+
+**How have major disruptions since 2015 coincided with changes in CUNY enrollment, and which student populations and institutions have experienced the greatest declines and recoveries?**
+
+My analysis focuses on adult learners aged 25 and older, who  often balance work, financial and family responsibilities alongside their studies, which can make it harder to enroll and stay enrolled. 
+
+## Specific Research Question
+
+::: {.callout-note icon=false}
+**SQ3: Institutional Recovery Programs**
+
+After CUNY Reconnect launched in Fall 2022, did adult (25+) undergraduate enrollment at CUNY community colleges grow faster than younger enrollment, relative to the corresponding changes at SUNY community colleges?
+:::
+
+SUNY provides a useful comparison because both systems operate within New York State and faced the pandemic, although they may face different local challenges. The main focus is on community colleges, while four-year colleges are included as an additional comparison.
+
+Using enrollment trends, event-study models and robustness checks, I examine whether the finding supports this expectation without assuming that Reconnect directly caused these changes.
+
+# Program Background and Prior Research
+
+## Institutional Recovery Initiatives
+
+In 2021, the [CUNY Comeback Program](https://www.cuny.edu/news/governor-cuomo-announces-sweeping-125-million-debt-relief-program-for-at-least-50000-students/) reduced financial barriers by clearing outstanding student balances from the pandemic.
+
+CUNY Reconnect was introduced in Fall 2022 to encourage former students to return to college. In Fall 2025, [New York State expanded free community college opportunities](https://hesc.ny.gov/about/news-releases/governor-hochul-welcomes-suny-and-cuny-reconnect-students-community-colleges) at CUNY and SUNY for eligible adults aged 25–55 pursuing degrees in high-demand fields.
+
+Therefore, the main statistical analysis ends in 2024 to avoid the influence of this new statewide initiative.
+
+## Prior Research and Research Gap
+
+A [2026 evaluation of Tennessee Reconnect](https://www.comptroller.tn.gov/office-functions/research-and-education-accountability1/collections/higher-ed-scholarships/tennessee-reconnect-grant-evaluation01.html) found that participation declined from approximately 26,000 students in 2018–19 to 13,000 in 2022–23. More than 90% of potentially eligible students did not apply, highlighting how difficult it can be to encourage adults to rejoin colleges.
+
+Similarly, the [National Student Clearinghouse's 2024 report](https://www.studentclearinghouse.org/news/more-than-36-million-adults-under-65-now-have-some-college-experience-but-no-earned-credential/) found that over 943,000 former students returned to college in 2022–23, representing only 2.6% of the population with previous college experience but no credential.
+
+Unlike these studies, which focus on individual re-enrollment and program participation, my analysis compares enrollment trends at the college level to examine whether CUNY experienced stronger adult enrollment recovery than SUNY.
+
+# Data Sources and Acquisition
+
+This analysis combines two publicly available data sources to examine undergraduate enrollment by age across CUNY and SUNY.
+
+## Integrated Postsecondary Education Data System (IPEDS)
+
+The primary data source is [IPEDS](https://nces.ed.gov/ipeds/), maintained by the National Center for Education Statistics (NCES). Three components are used:
+
+- **Fall Enrollment Part B (EF B):** Undergraduate enrollment counts by age group.
+- **Fall Enrollment Part A (EF A):** Total undergraduate enrollment counts for validating age-specific records.
+- **Institutional Characteristics Directory (HD):** Institutional identifiers, university system affiliations, and college classifications.
+
+Reusable R functions automate downloads, store files locally, and prioritize revised versions. The age-data function checks two possible download locations. A manually downloaded 2024 EF A file serves as a backup.
+
+IPEDS provides a consistent basis for comparing CUNY and SUNY, but optional age reporting in even-numbered years creates gaps in coverage.
+
+## CUNY Student Data Book
+
+The [CUNY Student Data Book](https://insights.cuny.edu/) supplements missing IPEDS age records. Enrollment data by age for Fall 2022–2025 were manually exported from its interactive dashboard and stored in `data_manual/`.
+
+A reusable R function imports these files, handles UTF-16 encoding, and converts enrollment values into numeric counts.
+
+Although the Data Book provides more recent enrollment data, reporting differences require validation before combining it with IPEDS. Its CUNY-only coverage also limits comparisons with SUNY.
+
+```{r}
+#| label: sq3-setup
+#| include: false
+source("03_data_age.R")
+library(scales)
+library(gt)
+
+SYS_COLORS <- c(CUNY = "#1f5aa6", SUNY = "#c8781e")
+```
+
+# Data Cleaning and Quality Control
+
+Combining enrollment data from different sources requires careful validation. I conducted quality checks covering institutional classification, missing values, reporting completeness, cross-source agreement, and final dataset integrity.
+
+## Final Dataset Integrity
+
+```{r}
+#| label: tbl-data-integrity
+#| tbl-cap: "Final enrollment dataset integrity checks"
+#| echo: false
+
+INTEGRITY_CHECKS <- AGE_PANEL |>
+  summarize(
+    duplicate_records = n() -
+      n_distinct(institution_id, year),
+    missing_total = sum(is.na(total)),
+    missing_under25 = sum(is.na(under25)),
+    missing_adults = sum(is.na(age25plus)),
+    nonfinite_counts = sum(
+      !is.finite(total) |
+      !is.finite(under25) |
+      !is.finite(age25plus)
+    ),
+    negative_counts = sum(
+      total < 0 | under25 < 0 | age25plus < 0,
+      na.rm = TRUE
+    ),
+    invalid_shares = sum(
+      share_25plus < 0 | share_25plus > 1,
+      na.rm = TRUE
+    )
+  ) |>
+  pivot_longer(
+    everything(),
+    names_to = "check",
+    values_to = "issues"
+  ) |>
+  mutate(
+    check = recode(
+      check,
+      duplicate_records = "Duplicate college-year records",
+      missing_total = "Missing total enrollment",
+      missing_under25 = "Missing Under 25 enrollment",
+      missing_adults = "Missing adult enrollment",
+      nonfinite_counts = "Non-finite enrollment counts",
+      negative_counts = "Negative enrollment counts",
+      invalid_shares = "Invalid adult enrollment shares"
+    ),
+    status = if_else(issues == 0, "Pass", "Review")
+  )
+
+INTEGRITY_CHECKS |>
+  gt::gt() |>
+  gt::cols_label(
+    check = "Quality Check",
+    issues = "Issues Detected",
+    status = "Status"
+  ) |>
+  gt::tab_style(
+    style = gt::cell_text(
+      color = "#16794B",
+      weight = "bold"
+    ),
+    locations = gt::cells_body(
+      columns = status,
+      rows = status == "Pass"
+    )
+  ) |>
+  gt::cols_align(
+    align = "center",
+    columns = c(issues, status)
+  ) |>
+  gt::tab_options(
+    table.width = gt::pct(100)
+  )
+```
+
+The final dataset contains `r scales::comma(nrow(AGE_PANEL))` college-year observations across `r n_distinct(AGE_PANEL$institution_id)` institutions and passed `r sum(INTEGRITY_CHECKS$status == "Pass")` of `r nrow(INTEGRITY_CHECKS)` integrity checks (@tbl-data-integrity).
+
+These checks confirm the dataset's structural consistency but do not guarantee the accuracy or completeness of the original source records.
+
+## Institutional Coverage and Missing Data
+
+Optional age reporting in even-numbered years creates gaps in IPEDS coverage. I retain IPEDS data only for years when at least 90% of colleges in each university system and college sector meet the reporting requirement.
+
+```{r}
+#| label: tbl-institutional-coverage
+#| tbl-cap: "Institutional coverage by university system and college sector"
+#| echo: false
+
+COVERAGE_TABLE <- AGE_PANEL |>
+  count(year, system, sector, name = "colleges") |>
+  mutate(group = paste(system, sector)) |>
+  select(year, group, colleges) |>
+  pivot_wider(
+    names_from = group,
+    values_from = colleges,
+    values_fill = 0
+  ) |>
+  arrange(year)
+
+COVERAGE_TABLE |>
+  gt::gt() |>
+  gt::tab_spanner(
+    label = "CUNY",
+    columns = c(`CUNY Community`, `CUNY Four-year`)
+  ) |>
+  gt::tab_spanner(
+    label = "SUNY",
+    columns = c(`SUNY Community`, `SUNY Four-year`)
+  ) |>
+  gt::cols_label(
+    year = "Year",
+    `CUNY Community` = "Community",
+    `CUNY Four-year` = "Four-year",
+    `SUNY Community` = "Community",
+    `SUNY Four-year` = "Four-year"
+  ) |>
+  gt::cols_align(align = "center") |>
+  gt::tab_style(
+    style = gt::cell_fill(color = "#E2E8F0"),
+    locations = gt::cells_body(
+      rows = year == 2022
+    )
+  ) |>
+  gt::tab_source_note(
+    source_note = "Zero indicates no retained institutional records, not zero enrollment."
+  ) |>
+  gt::tab_source_note(
+    source_note = "Shaded row indicates the launch year of CUNY Reconnect."
+  ) |>
+  gt::tab_options(
+    table.width = gt::pct(100)
+  )
+```
+
+As shown in @tbl-institutional-coverage, both systems have community college data for `r sum(COVERAGE_TABLE[["CUNY Community"]] > 0 & COVERAGE_TABLE[["SUNY Community"]] > 0)` years. The main community college comparison excludes 2016 and 2018 due to incomplete coverage. The 2025 records support supplementary CUNY analysis only.
+
+In 2020, Finger Lakes Community College reported `r scales::comma(CC_TOTAL |> filter(institution_id == 191199, year == 2020) |> pull(total))` undergraduate students in EF A but had no corresponding EF B age records. SUNY community college coverage remained at `r scales::percent(AGE_COVERAGE |> filter(year == 2020, system == "SUNY", sector == "Community") |> pull(pct_reporting), accuracy = 0.1)`, exceeding the 90% threshold. Therefore, I retain 2020 without imputing missing enrollment counts.
+
+## Cross-Source Validation and Splicing
+
+I use overlapping 2023 records to evaluate reporting differences between IPEDS and the CUNY Data Book. For each institution and enrollment category, I calculate an adjustment ratio:
+
+$$
+\text{Adjustment Ratio} =
+\frac{\text{IPEDS Enrollment}_{2023}}
+{\text{Data Book Enrollment}_{2023}}
+$$
+
+A ratio close to 1 indicates strong agreement. These ratios adjust supplementary Data Book records to better align with IPEDS reporting definitions.
+
+```{r}
+#| label: tbl-splice-validation
+#| tbl-cap: "Cross-source enrollment adjustment ratios by college sector, 2023"
+#| echo: false
+
+SPLICE_SUMMARY <- SPLICE_RATIOS |>
+  left_join(
+    NY_PUBLIC |>
+      select(institution_id, sector),
+    by = "institution_id"
+  ) |>
+  pivot_longer(
+    cols = c(r_total, r_u25, r_25p),
+    names_to = "category",
+    values_to = "ratio"
+  ) |>
+  mutate(
+    category = recode(
+      category,
+      r_total = "Total enrollment",
+      r_u25 = "Under 25",
+      r_25p = "Adults (25+)"
+    ),
+    category = factor(
+      category,
+      levels = c(
+        "Total enrollment",
+        "Under 25",
+        "Adults (25+)"
+      )
+    )
+  ) |>
+  group_by(sector, category) |>
+  summarize(
+    colleges = n_distinct(institution_id),
+    minimum = min(ratio, na.rm = TRUE),
+    median = median(ratio, na.rm = TRUE),
+    maximum = max(ratio, na.rm = TRUE),
+    invalid = sum(!is.finite(ratio) | ratio <= 0),
+    .groups = "drop"
+  )
+
+SPLICE_SUMMARY |>
+  gt::gt(groupname_col = "sector") |>
+  gt::cols_label(
+    category = "Enrollment Category",
+    colleges = "Colleges",
+    minimum = "Minimum",
+    median = "Median",
+    maximum = "Maximum",
+    invalid = "Invalid Ratios"
+  ) |>
+  gt::fmt_number(
+    columns = c(minimum, median, maximum),
+    decimals = 3
+  ) |>
+  gt::tab_style(
+    style = gt::cell_fill(color = "#E2F0E9"),
+    locations = gt::cells_body(
+      columns = c(minimum, median, maximum),
+      rows = category == "Adults (25+)"
+    )
+  ) |>
+  gt::cols_align(
+    align = "center",
+    columns = -category
+  ) |>
+  gt::tab_source_note(
+    source_note = "A ratio of 1.000 indicates identical enrollment counts."
+  ) |>
+  gt::tab_options(
+    table.width = gt::pct(100),
+    row_group.font.weight = "bold"
+  )
+```
+
+@tbl-splice-validation compares adjustment ratios across `r n_distinct(SPLICE_RATIOS$institution_id)` matched CUNY institutions. Community colleges show strong agreement, with a median adult enrollment ratio of `r sprintf("%.3f", SPLICE_SUMMARY |> filter(sector == "Community", category == "Adults (25+)") |> pull(median))`.
+
+Four-year colleges show larger differences. The largest downward adult enrollment adjustment is `r scales::percent(1 - min(SPLICE_RATIOS$r_25p), accuracy = 0.1)` at `r NY_PUBLIC |> inner_join(SPLICE_RATIOS, by = "institution_id") |> slice_min(r_25p, n = 1, with_ties = FALSE) |> pull(institution_name)`.
+
+All ratios are positive and finite. Strong agreement among community colleges supports using the Data Book to fill missing IPEDS records. However, this method assumes reporting differences remain stable over time, a concern addressed through sensitivity analysis.
+
+## Missing Values and Institutional Harmonization
+
+I match Data Book institution names to IPEDS identifiers and combine separately reported sub-schools with their parent institutions.
+
+An audit of the 2022–2025 Data Book exports identified six missing enrollment values, all associated with Journalism and Law schools. Replacing missing values with zero may affect four-year college results but does not directly affect the primary community college analysis.
+
+All `r nrow(AGE_CC)` processed IPEDS college-year records contain both age categories. Therefore, remaining coverage gaps reflect missing institutional records rather than missing age fields within available records.
+
+# Exploratory Data Analysis
+
+## Changes in Student Age Composition
+<!-- Supporting calculations for the adult enrollment share visualization. -->
+```{r}
+#| label: sq3-adult-share-setup
+#| include: false
+#| fig-cap: "Adult undergraduate enrollment shares across CUNY and SUNY by college sector, 2015–2025."
+#| fig-width: 13
+#| fig-height: 6
+#| out-width: "100%"
+#| code-fold: true
+#| message: false
+
+# Load SQ3 data and colors if they are not in memory yet
+if (!exists("AGE_PANEL")) source("03_data_age.R")
+if (!exists("SYS_COLORS")) {
+  SYS_COLORS <- c(CUNY = "#1f5aa6", SUNY = "#c8781e")
+}
+
+# Program dates (context lines, not tested effects)
+EVENT_LINES_2 <- tibble(
+  year = c(2021, 2022, 2025),
+  label = c("Comeback", "Reconnect", "Free CC"),
+  hjust = c(1.05, -0.05, 1.05)
+)
+
+# Share of adults (25+) per system x sector x year
+SHARE_SECTORS <- AGE_PANEL |>
+  group_by(system, sector, year) |>
+  summarize(
+    share = sum(age25plus) / sum(total),
+    source = first(source),
+    .groups = "drop"
+  ) |>
+  complete(system, sector, year = 2015:2025) |>
+  mutate(
+    source = if_else(
+      str_detect(coalesce(source, ""), "Data Book"),
+      "CUNY Data Book (spliced)",
+      "IPEDS"
+    )
+  )
+
+# Adult enrollment share visualization
+p_sectors <- ggplot(
+  SHARE_SECTORS,
+  aes(year, share, color = system)
+) +
+  geom_vline(
+    data = EVENT_LINES_2,
+    aes(xintercept = year),
+    linetype = "dotted",
+    color = "grey45"
+  ) +
+  geom_text(
+    data = EVENT_LINES_2,
+    aes(x = year, y = Inf, label = label, hjust = hjust),
+    inherit.aes = FALSE,
+    vjust = 1.6,
+    size = 3.2,
+    color = "grey30"
+  ) +
+  geom_line(
+    linewidth = 1.1,
+    na.rm = TRUE
+  ) +
+  geom_point(
+    aes(shape = source),
+    size = 2.8,
+    stroke = 1.2,
+    fill = "white",
+    na.rm = TRUE
+  ) +
+  scale_shape_manual(
+    values = c(
+      "IPEDS" = 16,
+      "CUNY Data Book (spliced)" = 21
+    ),
+    name = NULL
+  ) +
+  scale_color_manual(
+    values = SYS_COLORS,
+    name = NULL
+  ) +
+  scale_y_continuous(
+    labels = scales::percent_format(accuracy = 1),
+    expand = expansion(mult = c(0.05, 0.18))
+  ) +
+  scale_x_continuous(
+    breaks = seq(2015, 2025, 2)
+  ) +
+  facet_wrap(
+    ~ sector,
+    labeller = as_labeller(
+      c(
+        Community = "Community colleges",
+        `Four-year` = "Four-year colleges"
+      )
+    )
+  ) +
+  labs(
+    title = "Adult Enrollment Shares Differed Between CUNY and SUNY",
+    subtitle = "Undergraduates aged 25+, by college sector, Fall 2015–2025",
+    x = NULL,
+    y = "Share of adults (25+)",
+    caption = paste0(
+      "Sources: IPEDS Fall Enrollment Part B and CUNY Student Data Book.\n",
+      "Hollow markers indicate adjusted Data Book records (2022, 2024, 2025).\n",
+      "Gaps indicate unavailable or insufficient institutional coverage. ",
+      "SUNY 2025 data are unavailable.\n",
+      "Free CC = free community college for eligible adults aged 25–55 at CUNY and SUNY.\n",
+      "Vertical dotted lines mark program dates, not estimated program effects."
+    )
+  ) +
+  theme_minimal(base_size = 13) +
+  theme(
+    legend.position = "bottom",
+    panel.grid.minor = element_blank(),
+    panel.spacing = unit(2, "lines"),
+    plot.title.position = "plot",
+    plot.title = element_text(face = "bold", size = 17),
+    plot.subtitle = element_text(size = 11, color = "#64748B"),
+    plot.caption = element_text(
+      hjust = 0,
+      color = "grey40",
+      size = 9
+    ),
+    strip.text = element_text(face = "bold", size = 13)
+  )
+
+p_sectors
+
+# Supporting enrollment shares for interpretation
+SHARE_SUMMARY <- SHARE_SECTORS |>
+  filter(
+    !is.na(share),
+    year %in% c(2019, 2021, 2022, 2023, 2024, 2025)
+  ) |>
+  select(sector, system, year, share)
+
+# Save visualization
+dir.create("figures", showWarnings = FALSE)
+
+ggsave(
+  "figures/sq3_adult_share_sectors.png",
+  p_sectors,
+  width = 13,
+  height = 6,
+  dpi = 300,
+  bg = "white"
+)
+```
+
+
+```{r}
+#| label: fig-sq3-adult-share-bar
+#| fig-cap: "Adult undergraduate enrollment shares at CUNY and SUNY by college sector in selected years."
+#| fig-width: 13
+#| fig-height: 7
+#| out-width: "100%"
+#| code-fold: true
+#| message: false
+
+# Prepare selected years for comparison
+SHARE_BAR_DATA <- SHARE_SUMMARY |>
+  complete(system, sector, year) |>
+  mutate(
+    year = factor(year, levels = sort(unique(year), decreasing = TRUE))
+  )
+
+# Consistent positioning for bars and labels
+bar_position <- position_dodge(
+  width = 0.85,
+  reverse = TRUE
+)
+
+p_sectors_bar <- ggplot(
+  SHARE_BAR_DATA,
+  aes(x = year, y = share, fill = system)
+) +
+  geom_hline(
+    yintercept = 0,
+    color = "grey70"
+  ) +
+  geom_vline(
+    xintercept = 4.5,
+    linetype = "dashed",
+    color = "grey50"
+  ) +
+  geom_col(
+    position = bar_position,
+    width = 0.75,
+    na.rm = TRUE
+  ) +
+  geom_text(
+    aes(label = scales::percent(share, accuracy = 0.1)),
+    position = bar_position,
+    hjust = -0.15,
+    size = 3.5,
+    na.rm = TRUE
+  ) +
+  scale_fill_manual(
+    values = SYS_COLORS,
+    name = NULL
+  ) +
+  scale_y_continuous(
+    labels = scales::percent_format(accuracy = 1),
+    expand = expansion(mult = c(0, 0.20))
+  ) +
+  facet_wrap(
+    ~ sector,
+    labeller = as_labeller(
+      c(
+        Community = "Community colleges",
+        `Four-year` = "Four-year colleges"
+      )
+    )
+  ) +
+  coord_flip() +
+  labs(
+    title = "CUNY Experienced a Steeper Decline in Adult Enrollment Share",
+   subtitle = "Undergraduates aged 25+ in selected years, 2019–2025",
+    x = NULL,
+    y = "Share of adults (25+)",
+    caption = paste0(
+      "Sources: IPEDS Fall Enrollment Part B and CUNY Student Data Book.\n",
+      "CUNY 2022, 2024 and 2025 use adjusted Data Book records.\n",
+      "SUNY 2025 data are unavailable.\n",
+      "The dashed line separates pre-Reconnect years from 2022 onward.\n",
+      "Comeback launched in 2021, Reconnect in 2022, and Free CC in 2025.\n",
+      "Free CC = free community college for eligible adults aged 25–55 at CUNY and SUNY."
+    )
+  ) +
+  theme_minimal(base_size = 13) +
+  theme(
+    legend.position = "bottom",
+    panel.grid.minor = element_blank(),
+    panel.grid.major.y = element_blank(),
+    panel.spacing = unit(2, "lines"),
+    plot.title.position = "plot",
+    plot.title = element_text(face = "bold", size = 17),
+    plot.subtitle = element_text(size = 11, color = "#64748B"),
+    plot.caption = element_text(hjust = 0, color = "grey40", size = 9),
+    strip.text = element_text(face = "bold", size = 13)
+  )
+
+p_sectors_bar
+
+ggsave(
+  "figures/sq3_adult_share_sectors_bar.png",
+  p_sectors_bar,
+  width = 13,
+  height = 7,
+  dpi = 300,
+  bg = "white"
+)
+```
+
+Before Reconnect, CUNY community colleges had a higher adult enrollment share than SUNY. In 2021, adults represented `r scales::percent(SHARE_SUMMARY |> filter(system == "CUNY", sector == "Community", year == 2021) |> pull(share), accuracy = 0.1)` of CUNY enrollment, compared with `r scales::percent(SHARE_SUMMARY |> filter(system == "SUNY", sector == "Community", year == 2021) |> pull(share), accuracy = 0.1)` at SUNY. Both shares declined in 2022, with a larger decline at CUNY.
+
+CUNY's community college adult share recovered to `r scales::percent(SHARE_SUMMARY |> filter(system == "CUNY", sector == "Community", year == 2025) |> pull(share), accuracy = 0.1)` in 2025 but remained below its 2019 level. Meanwhile, its four-year college adult share continued to decline.
+
+Enrollment shares alone cannot distinguish declining adult enrollment from faster recovery among younger students. Therefore, the next section examines actual enrollment counts.
+
+## Enrollment Recovery Relative to 2019
+<!-- Supporting calculations and base chart for the indexed enrollment visualization. -->
+```{r}
+#| label: fig-sq3-age-counts
+#| fig-width: 12
+#| fig-height: 6
+#| include: false
+#| code-fold: true
+#| message: false
+
+# Load SQ3 data if it is not in memory yet
+if (!exists("AGE_PANEL")) source("03_data_age.R")
+
+# Consistent colors for student age groups
+AGE_COLORS <- c(
+  "Adults (25+)" = "#7b3294",
+  "Under 25" = "#008837"
+)
+
+# Program dates (context lines, not tested effects)
+EVENT_LINES_3 <- tibble(
+  system = c("CUNY", "CUNY", "CUNY", "SUNY"),
+  year = c(2021, 2022, 2025, 2025),
+  label = c("Comeback", "Reconnect", "Free CC", "Free CC"),
+  hjust = c(1.05, -0.05, 1.05, 1.05)
+)
+
+# Community college enrollment indexed to Fall 2019 = 100
+COUNT_DATA <- AGE_PANEL |>
+  filter(sector == "Community") |>
+  group_by(system, year) |>
+  summarize(
+    n_colleges = n(),
+    age25plus = sum(age25plus),
+    under25 = sum(under25),
+    source = first(source),
+    .groups = "drop"
+  ) |>
+  group_by(system) |>
+  filter(n_colleges == max(n_colleges)) |>
+  ungroup() |>
+  pivot_longer(
+    c(age25plus, under25),
+    names_to = "group",
+    values_to = "students"
+  ) |>
+  group_by(system, group) |>
+  mutate(index = students / students[year == 2019] * 100) |>
+  ungroup() |>
+  complete(system, group, year = 2015:2025) |>
+  mutate(
+    group = recode(
+      group,
+      age25plus = "Adults (25+)",
+      under25 = "Under 25"
+    ),
+    source = if_else(
+      str_detect(coalesce(source, ""), "Data Book"),
+      "CUNY Data Book (spliced)",
+      "IPEDS"
+    )
+  )
+
+# Base enrollment recovery chart
+p_counts <- ggplot(
+  COUNT_DATA,
+  aes(year, index, color = group)
+) +
+  geom_hline(
+    yintercept = 100,
+    color = "grey70"
+  ) +
+  geom_vline(
+    data = EVENT_LINES_3,
+    aes(xintercept = year),
+    linetype = "dotted",
+    color = "grey45"
+  ) +
+  geom_text(
+    data = EVENT_LINES_3,
+    aes(
+      x = year,
+      y = Inf,
+      label = label,
+      hjust = hjust
+    ),
+    inherit.aes = FALSE,
+    vjust = 1.6,
+    size = 3.4,
+    color = "grey30"
+  ) +
+  geom_line(
+    linewidth = 1.1,
+    na.rm = TRUE
+  ) +
+  geom_point(
+    aes(shape = source),
+    size = 2.8,
+    stroke = 1.2,
+    fill = "white",
+    na.rm = TRUE
+  ) +
+  scale_color_manual(
+    values = AGE_COLORS,
+    name = NULL
+  ) +
+  scale_shape_manual(
+    values = c(
+      "IPEDS" = 16,
+      "CUNY Data Book (spliced)" = 21
+    ),
+    name = NULL
+  ) +
+  scale_y_continuous(
+    expand = expansion(mult = c(0.05, 0.18))
+  ) +
+  scale_x_continuous(
+    breaks = 2015:2025
+  ) +
+  facet_wrap(
+    ~ system,
+    labeller = as_labeller(
+      c(
+        CUNY = "CUNY community colleges",
+        SUNY = "SUNY community colleges"
+      )
+    )
+  ) +
+  labs(
+    title = "Adult Enrollment Remained Further Below 2019 Levels Than Younger Enrollment",
+    subtitle = "Undergraduate enrollment relative to Fall 2019, 2015–2025",
+    x = NULL,
+    y = "Index (Fall 2019 = 100)"
+  ) +
+  theme_minimal(base_size = 13) +
+  theme(
+    legend.position = "bottom",
+    panel.grid.minor = element_blank(),
+    panel.spacing = unit(2, "lines"),
+    plot.title.position = "plot",
+    plot.title = element_text(
+      face = "bold",
+      size = 17,
+      color = "#17324D"
+    ),
+    plot.subtitle = element_text(
+      size = 11,
+      color = "#64748B"
+    ),
+    plot.caption = element_text(
+      hjust = 0,
+      color = "grey40",
+      size = 9
+    ),
+    strip.text = element_text(
+      face = "bold",
+      hjust = 0,
+      size = 13,
+      color = "#17324D",
+      margin = margin(6, 6, 6, 6)
+    ),
+    strip.background = element_rect(
+      fill = "#F3F4F6",
+      color = NA
+    )
+  )
+
+# Supporting enrollment values for interpretation
+COUNT_SUMMARY <- COUNT_DATA |>
+  filter(
+    !is.na(index),
+    year %in% c(2019, 2021, 2022, 2023, 2024, 2025)
+  ) |>
+  select(system, group, year, students, index)
+
+dir.create("figures", showWarnings = FALSE)
+```
+
+To avoid artificial declines caused by missing records, I include only years with full community college coverage within each system. Setting 2019 enrollment to 100 provides a common baseline for comparing recovery across systems and age groups.
+
+```{r}
+#| label: fig-sq3-age-counts-full
+#| fig-cap: "Adult and younger student enrollment at CUNY and SUNY community colleges relative to Fall 2019."
+#| fig-width: 13
+#| fig-height: 6
+#| out-width: "100%"
+#| code-fold: true
+#| message: false
+
+# Identify gaps between available enrollment observations
+COUNT_GAPS <- COUNT_DATA |>
+  filter(!is.na(index)) |>
+  group_by(system, group) |>
+  arrange(year, .by_group = TRUE) |>
+  mutate(
+    next_year = lead(year),
+    next_index = lead(index)
+  ) |>
+  filter(next_year - year > 1) |>
+  ungroup()
+
+# Add dashed lines only across missing years
+p_counts_full <- p_counts +
+  geom_segment(
+    data = COUNT_GAPS,
+    aes(
+      x = year,
+      xend = next_year,
+      y = index,
+      yend = next_index,
+      color = group
+    ),
+    inherit.aes = FALSE,
+    linetype = "dashed",
+    linewidth = 0.7
+  ) +
+  labs(
+    caption = paste0(
+      "Sources: IPEDS Fall Enrollment Part B and CUNY Student Data Book.\n",
+      "Hollow markers indicate adjusted Data Book records (2022, 2024, 2025).\n",
+      "Solid lines connect consecutive years with full college coverage within the dataset.\n",
+      "Dashed lines bridge missing years and do not represent observed enrollment.\n",
+      "SUNY 2025 data are unavailable. Dotted vertical lines mark program dates, not estimated effects.\n",
+      "Free CC = free community college for eligible adults aged 25–55 at CUNY and SUNY."
+    )
+  )
+
+p_counts_full
+
+ggsave(
+  "figures/sq3_age_counts_full.png",
+  p_counts_full,
+  width = 13,
+  height = 6,
+  dpi = 300,
+  bg = "white"
+)
+```
+
+
+After a sharp decline in 2022, CUNY's adult enrollment began recovering. By 2024, adult enrollment reached `r round(COUNT_SUMMARY |> filter(system == "CUNY", group == "Adults (25+)", year == 2024) |> pull(index), 1)`% of its 2019 level, compared with `r round(COUNT_SUMMARY |> filter(system == "CUNY", group == "Under 25", year == 2024) |> pull(index), 1)`% among younger students. This explains why the adult share remained low despite recovering enrollment.
+
+SUNY's adult enrollment reached `r round(COUNT_SUMMARY |> filter(system == "SUNY", group == "Adults (25+)", year == 2024) |> pull(index), 1)`% of its 2019 level. Although CUNY gained more index points between 2022 and 2024, it remained further below its pre-pandemic level.
+
+CUNY's recovery continued in 2025, but SUNY data are unavailable for comparison. These trends alone cannot establish Reconnect's impact.
+
+
+# Main Analysis: Event-Study Model
+
+## Analytical Approach
+
+I use an event-study model to examine whether adult enrollment recovered more strongly at CUNY than at SUNY after Reconnect. College and year fixed effects account for stable institutional differences and common annual changes. Standard errors are clustered by college to account for related observations over time.
+
+The primary outcome is the logarithm of the adult-to-younger enrollment ratio. Separate age-group models help explain changes in this ratio.
+
+I use 2019 as the pre-pandemic baseline and 2021 to test sensitivity to the reference year. Community colleges are the main focus, while four-year colleges provide an additional comparison. The model measures relative enrollment changes rather than causal effects.
+
+## Did CUNY adult enrollment change faster than SUNY's after 2022?
+
+```{r}
+#| label: sq3-model
+#| code-fold: true
+#| message: false
+#| warning: false
+
+# ===== MODEL SETUP =====================================================
+# fixest is needed for the event-study models
+library(fixest)
+
+if (!exists("AGE_PANEL")) source("03_data_age.R")
+
+MODEL_YEARS <- 2015:2024   # SUNY 2025 age data is not available
+
+# One row per college per year, log outcomes
+MODEL_DATA <- AGE_PANEL |>
+  filter(year %in% MODEL_YEARS, age25plus > 0, under25 > 0) |>
+  mutate(cuny       = as.integer(system == "CUNY"),
+         adult_gap  = log(age25plus) - log(under25),
+         log_adults = log(age25plus),
+         log_young  = log(under25))
+
+# ===== EXCLUDE VERY SMALL COLLEGES =====================================
+# Rule: drop any college whose adult count ever falls below 100
+# (percent changes are unstable on tiny counts)
+SMALL_COLLEGES <- MODEL_DATA |>
+  group_by(institution_id, institution_name) |>
+  summarize(min_adults = min(age25plus), .groups = "drop") |>
+  filter(min_adults < 100)
+
+MODEL_DATA_NG <- MODEL_DATA |>
+  filter(!institution_id %in% SMALL_COLLEGES$institution_id)
+
+# ===== EVENT-STUDY MODEL ===============================================
+# College + year fixed effects, CUNY x year interactions,
+# standard errors clustered by college
+run_event3 <- function(data, outcome, sector_name, base) {
+  fml <- as.formula(paste0(outcome, " ~ i(year, cuny, ref = ", base,
+                           ") | institution_id + year"))
+  feols(fml, data = filter(data, sector == sector_name),
+        cluster = ~ institution_id)
+}
+
+# Tidy table of percent differences with 95% confidence intervals
+event_table3 <- function(model, outcome, sector_name, base) {
+  ct <- coeftable(model)
+  tibble(year     = as.integer(str_extract(rownames(ct), "\\d{4}")),
+         estimate = ct[, "Estimate"],
+         se       = ct[, "Std. Error"]) |>
+    bind_rows(tibble(year = base, estimate = 0, se = 0)) |>
+    mutate(lo = estimate - qt(0.975, df = fixest::degrees_freedom(model, "t")) * se,
+          hi = estimate + qt(0.975, df = fixest::degrees_freedom(model, "t")) * se,
+           across(c(estimate, lo, hi), ~ (exp(.x) - 1) * 100),
+           outcome = outcome, sector = sector_name, baseline = base) |>
+    arrange(year)
+}
+
+
+# ===== RUN ALL MODELS ==================================================
+# 3 outcomes x 2 sectors x 2 baseline years = 12 models
+EVENT_FINAL <- expand_grid(outcome     = c("adult_gap", "log_adults", "log_young"),
+                           sector_name = c("Community", "Four-year"),
+                           base        = c(2019, 2021)) |>
+  pmap(function(outcome, sector_name, base)
+         suppressMessages(
+           event_table3(run_event3(MODEL_DATA_NG, outcome, sector_name, base),
+                        outcome, sector_name, base))) |>
+  bind_rows()
+```
+
+```{r}
+#| label: sq3-model-sample-summary
+#| include: false
+
+MODEL_SAMPLE_SUMMARY <- bind_rows(
+  MODEL_DATA |>
+    mutate(sample = "Before exclusion"),
+  MODEL_DATA_NG |>
+    mutate(sample = "After exclusion")
+) |>
+  group_by(sample, sector, system) |>
+  summarize(
+    colleges = n_distinct(institution_id),
+    observations = n(),
+    years = n_distinct(year),
+    .groups = "drop"
+  )
+
+MODEL_YEAR_COVERAGE <- MODEL_DATA_NG |>
+  group_by(year, sector, system) |>
+  summarize(
+    colleges = n_distinct(institution_id),
+    .groups = "drop"
+  ) |>
+  pivot_wider(
+    names_from = c(sector, system),
+    values_from = colleges,
+    values_fill = 0
+  ) |>
+  arrange(year)
+
+COMMON_CC_YEARS <- MODEL_YEAR_COVERAGE |>
+  filter(Community_CUNY > 0, Community_SUNY > 0) |>
+  pull(year)
+```
+
+```{r}
+#| label: tbl-sq3-model-sample
+#| tbl-cap: "Event-study sample before and after small-college exclusion."
+#| code-fold: true
+
+MODEL_SAMPLE_TABLE <- MODEL_SAMPLE_SUMMARY |>
+  select(-years) |>
+  mutate(
+    sample = recode(
+      sample,
+      "Before exclusion" = "before",
+      "After exclusion" = "after"
+    )
+  ) |>
+  pivot_wider(
+    names_from = sample,
+    values_from = c(colleges, observations)
+  ) |>
+  mutate(
+    sector = factor(
+      sector,
+      levels = c("Community", "Four-year"),
+      labels = c(
+        "Community colleges — Main analysis",
+        "Four-year colleges — Secondary analysis"
+      )
+    )
+  ) |>
+  arrange(sector, system)
+
+MODEL_SAMPLE_TABLE |>
+  gt::gt(
+    groupname_col = "sector",
+    rowname_col = "system"
+  ) |>
+  gt::tab_header(
+    title = gt::md("**Event-Study Model Sample**"),
+    subtitle = "College and observation counts before and after exclusion"
+  ) |>
+  gt::tab_spanner(
+    label = "Before exclusion",
+    columns = c(colleges_before, observations_before)
+  ) |>
+  gt::tab_spanner(
+    label = "After exclusion",
+    columns = c(colleges_after, observations_after)
+  ) |>
+  gt::cols_move_to_start(
+    columns = c(colleges_before, observations_before)
+  ) |>
+  gt::cols_label(
+    colleges_before = "Colleges",
+    observations_before = "Observations",
+    colleges_after = "Colleges",
+    observations_after = "Observations"
+  ) |>
+  gt::fmt_number(
+    columns = where(is.numeric),
+    decimals = 0
+  ) |>
+  gt::summary_rows(
+    groups = TRUE,
+    columns = where(is.numeric),
+    fns = list(Subtotal = ~sum(.))
+  ) |>
+  gt::grand_summary_rows(
+    columns = where(is.numeric),
+    fns = list(Total = ~sum(.))
+  ) |>
+  gt::tab_style(
+    style = list(
+      gt::cell_fill(color = "#17324D"),
+      gt::cell_text(color = "white", weight = "bold")
+    ),
+    locations = gt::cells_row_groups()
+  ) |>
+  gt::tab_style(
+    style = gt::cell_text(
+      color = "#1f5aa6",
+      weight = "bold"
+    ),
+    locations = gt::cells_stub(rows = system == "CUNY")
+  ) |>
+  gt::tab_style(
+    style = gt::cell_text(
+      color = "#c8781e",
+      weight = "bold"
+    ),
+    locations = gt::cells_stub(rows = system == "SUNY")
+  ) |>
+  gt::tab_style(
+    style = gt::cell_fill(color = "#F3F4F6"),
+    locations = gt::cells_body(
+      columns = c(colleges_after, observations_after)
+    )
+  ) |>
+  gt::tab_source_note(
+    source_note = paste(
+      "Observations represent college-year records.",
+      "Colleges with fewer than 100 adult students",
+      "in any observed model year are excluded."
+    )
+  ) |>
+  gt::tab_source_note(
+    source_note = paste(
+      "Source: IPEDS and adjusted CUNY",
+      "Student Data Book records, 2015–2024."
+    )
+  ) |>
+  gt::tab_options(
+    table.width = gt::pct(100),
+    table.font.size = gt::px(14),
+    heading.align = "left",
+    data_row.padding = gt::px(7)
+  )
+```
+
+The model uses 2015–2024 enrollment data, excluding zero counts because logarithms require positive values. Colleges with fewer than 100 adult students in any retained year are excluded to reduce unstable percentage changes.
+
+This removes `r nrow(SMALL_COLLEGES)` colleges: Guttman Community College and `r nrow(SMALL_COLLEGES) - 1` SUNY four-year colleges. The final sample includes `r n_distinct(MODEL_DATA_NG$institution_id[MODEL_DATA_NG$sector == "Community"])` community colleges with `r sum(MODEL_DATA_NG$sector == "Community")` observations and `r n_distinct(MODEL_DATA_NG$institution_id[MODEL_DATA_NG$sector == "Four-year"])` four-year colleges with `r sum(MODEL_DATA_NG$sector == "Four-year")` observations.
+
+Both community college systems have data in `r length(COMMON_CC_YEARS)` common years, with complete coverage among retained colleges from 2021 through 2024.
+
+
+```{r}
+#| label: sq3-comparable-year-check
+#| include: false
+
+# Restrict the community college sample to years
+# with observations from both systems
+MODEL_CC_COMMON <- MODEL_DATA_NG |>
+  filter(
+    sector == "Community",
+    year %in% COMMON_CC_YEARS
+  )
+
+# Re-estimate the primary adult-gap model
+COMMON_YEAR_RESULTS <- event_table3(
+  run_event3(
+    MODEL_CC_COMMON,
+    "adult_gap",
+    "Community",
+    2019
+  ),
+  "adult_gap",
+  "Community",
+  2019
+)
+
+# Compare estimates and confidence intervals
+COMMON_YEAR_COMPARISON <- EVENT_FINAL |>
+  filter(
+    sector == "Community",
+    outcome == "adult_gap",
+    baseline == 2019
+  ) |>
+  select(
+    year,
+    original = estimate,
+    original_lo = lo,
+    original_hi = hi
+  ) |>
+  left_join(
+    COMMON_YEAR_RESULTS |>
+      select(
+        year,
+        restricted = estimate,
+        restricted_lo = lo,
+        restricted_hi = hi
+      ),
+    by = "year"
+  ) |>
+  mutate(
+    difference = restricted - original,
+    original_significant = original_lo > 0 | original_hi < 0,
+    restricted_significant = restricted_lo > 0 | restricted_hi < 0
+  )
+```
+
+Restricting the community college adult-gap model to the `r length(COMMON_CC_YEARS)` common years produces a maximum difference of only `r round(max(abs(COMMON_YEAR_COMPARISON$difference)), 2)` percentage points. Post-Reconnect estimates and statistical conclusions remain nearly unchanged, suggesting that missing years do not drive the main findings.
+
+
+```{r}
+#| label: sq3-small-college-check
+#| include: false
+
+ROBUST_ALL <- event_table3(
+  run_event3(MODEL_DATA, "adult_gap", "Community", 2019),
+  "adult_gap", "Community", 2019
+)
+```
+
+Including Guttman Community College changes the 2024 estimate from `r sprintf("%+.1f%%", EVENT_FINAL |> filter(outcome == "adult_gap", sector == "Community", baseline == 2019, year == 2024) |> pull(estimate))` to `r sprintf("%+.1f%%", ROBUST_ALL |> filter(year == 2024) |> pull(estimate))`. Its small adult population makes percentage changes particularly sensitive to enrollment growth. Although the direction and magnitude change, all post-Reconnect confidence intervals still include zero.
+
+```{r}
+#| label: sq3-pretrend-tests
+#| include: false
+
+PRETREND_MODEL <- run_event3(
+  MODEL_DATA_NG,
+  "adult_gap",
+  "Community",
+  2019
+)
+
+PRETREND_ALL <- fixest::wald(
+  PRETREND_MODEL,
+  keep = "^year::(2015|2017|2020|2021):cuny$",
+  print = FALSE
+)
+
+PRETREND_EARLY <- fixest::wald(
+  PRETREND_MODEL,
+  keep = "^year::(2015|2017):cuny$",
+  print = FALSE
+)
+
+PRETREND_RECENT <- fixest::wald(
+  PRETREND_MODEL,
+  keep = "^year::(2020|2021):cuny$",
+  print = FALSE
+)
+```
+
+Joint Wald tests identify significant pre-Reconnect differences (`r ifelse(PRETREND_ALL$p < 0.001, "p < 0.001", paste0("p = ", round(PRETREND_ALL$p, 3)))`). However, differences in 2020 and 2021 relative to 2019 are not statistically significant (p = `r round(PRETREND_RECENT$p, 3)`). These earlier differences make SUNY an imperfect comparison group and limit causal interpretation.
+
+```{r}
+#| label: sq3-event-plot-helper
+#| code-fold: true
+
+# ===== SHARED STYLE FOR ALL EVENT-STUDY CHARTS ==========================
+if (!exists("SYS_COLORS")) SYS_COLORS <- c(CUNY = "#1d4e89", SUNY = "#d1495b")
+SYS_BLUE <- "#008F8C"  # Post-Reconnect
+PRE_COL <- "#C46A45"  # Before Reconnect: burnt orange  
+REC_YEAR <- 2022               # first Reconnect year
+
+event_plot <- function(data, facet_col, ylim, ylab) {
+  d <- data |>
+    mutate(period  = if_else(year >= REC_YEAR, "post", "pre"),
+           is_base = estimate == 0 & lo == 0 & hi == 0,
+           # significant = 95% interval excludes 0
+           sig     = !is_base & (lo > 0 | hi < 0),
+           pt_fill = case_when(is_base                ~ "white",
+                               sig & period == "post" ~ SYS_BLUE,
+                               sig                    ~ PRE_COL,
+                               TRUE                   ~ "white"))
+
+  # Reconnect label: drawn once, in the first panel only
+  lvls <- levels(factor(d[[facet_col]]))
+  lab <- tibble(year = REC_YEAR - 0.4, estimate = ylim[2] - 4,
+              txt = "CUNY Reconnect\n(Fall 2022)")
+  lab[[facet_col]] <- factor(lvls[1], levels = lvls)
+
+  ggplot(d, aes(year, estimate)) +
+    # shaded zone = years after Reconnect launched
+    annotate("rect", xmin = REC_YEAR - 0.5, xmax = max(d$year) + 0.5,
+             ymin = -Inf, ymax = Inf, fill = SYS_BLUE, alpha = 0.07) +
+   geom_hline(yintercept = 0, color = "#64748B", linewidth = 0.6) +
+    geom_vline(xintercept = REC_YEAR - 0.5, linetype = "dashed", color = "grey35") +
+    geom_text(data = lab, aes(label = txt), hjust = 0, vjust = 0, size = 3.2,
+              color = SYS_BLUE, fontface = "bold", lineheight = 0.9) +
+    geom_line(color = "#17324D", linewidth = 0.7) +
+    geom_linerange(aes(ymin = lo, ymax = hi, color = period),
+                   linewidth = 1.2, alpha = 0.45) +
+   # Solid points for all estimates; color indicates period
+    geom_point(aes(color = period), shape = 16,
+           size = 3.6) +
+    # ring = the baseline year (always 0 by construction)
+    geom_point(data = filter(d, is_base), shape = 21, fill = "white",
+               color = "grey35", size = 3.6, stroke = 1.2) +
+    # value labels on the post-Reconnect points
+    geom_text(data = filter(d, period == "post"),
+              aes(y = hi, label = sprintf("%+.0f%%", estimate), color = period),
+              vjust = -0.7, size = 3.3, fontface = "bold", show.legend = FALSE) +
+    scale_color_manual(
+    values = c(pre = PRE_COL, post = SYS_BLUE),
+    breaks = c("pre", "post"),
+    labels = c("Before Reconnect", "After Reconnect"),
+    name = NULL) +
+    scale_fill_identity() +
+    facet_wrap(as.formula(paste("~", facet_col))) +
+    scale_x_continuous(breaks = 2015:2024, expand = expansion(add = 0.5)) +
+    scale_y_continuous(labels = scales::label_number(suffix = "%")) + coord_cartesian(ylim = ylim) +
+    labs(x = NULL, y = ylab) +
+    theme_minimal(base_size = 12) +
+    theme(panel.grid.minor    = element_blank(),
+          panel.grid.major.x  = element_blank(),
+          panel.grid.major.y  = element_line(color = "grey90"),
+          panel.spacing.x     = unit(1.2, "lines"),
+          plot.margin         = margin(12, 16, 8, 12),
+          plot.title.position = "plot",
+          plot.title = element_text(face = "bold", size = 17),
+          plot.subtitle = element_text(size = 11, color = "#475569"),
+          strip.background    = element_rect(fill = "grey95", color = NA),
+          strip.text = element_text(face = "bold", hjust = 0, size = 13,
+                          color = "#17324D",
+                          margin = margin(6, 6, 6, 6)),
+          axis.text.x         = element_text(size = 8.5),
+         axis.title.y = element_text(size = 12, color = "#475569"))
+}
+```
+
+```{r}
+#| label: fig-sq3-event-adult-gap
+#| code-fold: true
+#| fig-width: 12
+#| fig-height: 6
+#| out-width: "100%"
+#| fig-cap: "Relative changes in the adult-to-younger enrollment ratio at CUNY compared with SUNY, using 2019 as the baseline. Vertical lines represent 95% confidence intervals; hollow circles mark the reference year. Estimates are unavailable for community colleges in 2016 and for both college sectors in 2018."
+#| 
+PLOT_DATA <- EVENT_FINAL |>
+  filter(outcome == "adult_gap", baseline == 2019) |>
+  mutate(sector = factor(sector, levels = c("Community", "Four-year"),
+                         labels = c("Community colleges (main)",
+                                    "Four-year colleges (side check)")))
+
+p_event <- event_plot(PLOT_DATA, "sector", ylim = c(-40, 32),
+                      ylab = "CUNY vs SUNY: adult-to-younger enrollment ratio\n(% relative change since 2019)") +
+    labs(
+    title = "Adult-to-Younger Enrollment Ratios Show Different Patterns Across College Types",
+    subtitle = "Community colleges are the main comparison; four-year colleges are a side check"
+  )
+p_event
+ggsave("figures/sq3_event_adult_gap.png", p_event, width = 10, height = 4.8, dpi = 200)
+```
+
+Figure 3 shows no clear improvement in CUNY's adult-to-younger enrollment ratio relative to SUNY. Community colleges show an estimated relative change of `r sprintf("%+.1f%%", EVENT_FINAL |> filter(sector == "Community", outcome == "adult_gap", baseline == 2019, year == 2022) |> pull(estimate))` in 2022, followed by negative estimates in 2023 and 2024. All three confidence intervals include zero. Four-year colleges show statistically significant negative differences in all three post-Reconnect years.
+
+```{=html}
+<style>
+@media print {
+  #fig-sq3-event-interactive {
+    break-inside: avoid !important;
+  }
+  #fig-sq3-event-interactive .html-widget {
+    zoom: 0.80 !important;
+  }
+  #fig-sq3-event-interactive .modebar {
+    display: none !important;
+  }
+  .quarto-float-tbl {
+  break-inside: avoid !important;
+  }
+}
+</style>
+```
+
+## Interactive Figure 4: Enrollment Changes by Age Group
+
+Explore how adult and younger student enrollment changed at CUNY relative to SUNY across college sectors and reference years.
+
+```{r}
+#| label: fig-sq3-event-interactive
+#| fig-cap: "Relative enrollment changes at CUNY compared with SUNY by age group, college sector, and reference year."
+#| out-width: "100%"
+#| code-fold: true
+#| message: false
+#| warning: false
+
+library(plotly)
+
+REC_YEAR <- 2022
+SYS_BLUE <- "#008F8C"
+PRE_COL <- "#C46A45"
+
+# Reuse existing event-study estimates
+INTERACTIVE_DATA <- EVENT_FINAL |>
+  filter(outcome %in% c("log_adults", "log_young")) |>
+  mutate(
+    outcome = recode(outcome,
+      log_adults = "Adults (25+)",
+      log_young = "Under 25"
+    ),
+    is_base = year == baseline,
+    period = if_else(year >= REC_YEAR,
+                     "After Reconnect", "Before Reconnect"),
+    significance = case_when(
+      is_base ~ "Reference year",
+      lo > 0 | hi < 0 ~ "Statistically significant",
+      TRUE ~ "Not statistically significant"
+    ),
+    tooltip = if_else(
+      is_base,
+      paste0(outcome, "<br>Year: ", year,
+             "<br>Reference year (0% by construction)"),
+      paste0(
+        outcome,
+        "<br>Year: ", year,
+        "<br>Baseline: ", baseline,
+        "<br>Relative change: ", sprintf("%+.1f%%", estimate),
+        "<br>95% CI: [", sprintf("%.1f%%", lo),
+        ", ", sprintf("%.1f%%", hi), "]",
+        "<br>", significance,
+        "<br>", period
+      )
+    )
+  )
+
+# Common scale across all selections
+EVENT_RANGE <- c(
+  min(INTERACTIVE_DATA$lo) - 5,
+  max(INTERACTIVE_DATA$hi) + 5
+)
+
+EVENT_OPTIONS <- tidyr::expand_grid(
+  sector = c("Community", "Four-year"),
+  baseline = c(2019, 2021)
+)
+
+# Reusable interactive panel
+interactive_panel <- function(age_group) {
+
+  p <- plotly::plot_ly()
+
+  for (i in seq_len(nrow(EVENT_OPTIONS))) {
+
+    d <- INTERACTIVE_DATA |>
+      filter(
+        outcome == age_group,
+        sector == EVENT_OPTIONS$sector[i],
+        baseline == EVENT_OPTIONS$baseline[i]
+      ) |>
+      select(year, estimate, lo, hi, is_base, tooltip) |>
+      tidyr::complete(year = 2015:2024) |>
+      arrange(year)
+
+    p <- p |>
+      add_trace(
+        data = d,
+        x = ~year,
+        y = ~estimate,
+        type = "scatter",
+        mode = "lines+markers",
+        connectgaps = FALSE,
+        line = list(color = "#17324D", width = 2),
+        marker = list(
+          size = 9,
+          color = ifelse(d$is_base, "white",
+                         ifelse(d$year >= REC_YEAR,
+                                SYS_BLUE, PRE_COL)),
+          line = list(
+            color = ifelse(d$year >= REC_YEAR,
+                           SYS_BLUE, PRE_COL),
+            width = 1.5
+          )
+        ),
+        error_y = list(
+          type = "data",
+          symmetric = FALSE,
+          array = d$hi - d$estimate,
+          arrayminus = d$estimate - d$lo,
+          color = "#94A3B8",
+          thickness = 1.5,
+          width = 4
+        ),
+        text = ~tooltip,
+        hoverinfo = "text",
+        visible = i == 1,
+        showlegend = FALSE
+      )
+  }
+
+  p |>
+    layout(
+      xaxis = list(
+        title = "",
+        tickmode = "linear",
+        tick0 = 2015,
+        dtick = 1,
+        range = c(2014.5, 2024.5),
+        showgrid = FALSE
+      ),
+      yaxis = list(
+        title = "",
+        ticksuffix = "%",
+        range = EVENT_RANGE,
+        zeroline = TRUE,
+        zerolinecolor = "#64748B",
+        gridcolor = "#E5E7EB"
+      )
+    )
+}
+
+# Combine the two age-group panels
+p_interactive <- subplot(
+  interactive_panel("Adults (25+)"),
+  interactive_panel("Under 25"),
+  nrows = 1,
+  shareY = TRUE,
+  margin = 0.05
+)
+p_interactive$height <- 550
+
+# Dropdown switches both panels simultaneously
+# Dropdown switches both panels simultaneously
+EVENT_BUTTONS <- lapply(
+  seq_len(nrow(EVENT_OPTIONS)),
+  function(i) {
+
+    active <- seq_len(nrow(EVENT_OPTIONS)) == i
+
+    list(
+      method = "restyle",
+      args = list("visible", c(active, active)),
+      label = paste0(
+        EVENT_OPTIONS$sector[i], " colleges — ",
+        EVENT_OPTIONS$baseline[i], " baseline"
+      )
+    )
+  }
+)
+
+# Reconnect shading and intervention marker
+# Reconnect shading and intervention marker
+EVENT_SHAPES <- do.call(c, lapply(c("x", "x2"), function(axis) {
+  list(
+    list(
+      type = "rect",
+      xref = axis, yref = "paper",
+      x0 = REC_YEAR - 0.5, x1 = 2024.5,
+      y0 = 0, y1 = 1,
+      fillcolor = SYS_BLUE,
+      opacity = 0.09,
+      line = list(width = 0),
+      layer = "below"
+    ),
+    list(
+      type = "line",
+      xref = axis, yref = "paper",
+      x0 = REC_YEAR - 0.5,
+      x1 = REC_YEAR - 0.5,
+      y0 = 0, y1 = 1,
+      line = list(
+        color = SYS_BLUE,
+        dash = "dash",
+        width = 1.5
+      )
+    )
+  )
+}))
+
+p_final <- p_interactive |>
+  layout(
+    title = list(
+      text = paste0(
+        "<b>Enrollment Recovery by Age Group</b>",
+        "<br><sup>CUNY relative to SUNY, 2015–2024</sup>"
+      ),
+      x = 0.02,
+      y = 0.95,
+      font = list(size = 20)
+    ),
+    font = list(
+      family = "Arial",
+      color = "#17324D"
+    ),
+    annotations = list(
+      list(
+        text = "<b>Adults (25+)</b>",
+        x = 0.23, y = 1.04,
+        xref = "paper", yref = "paper",
+        showarrow = FALSE,
+        font = list(size = 14)
+      ),
+      list(
+        text = "<b>Under 25</b>",
+        x = 0.77, y = 1.04,
+        xref = "paper", yref = "paper",
+        showarrow = FALSE,
+        font = list(size = 14)
+      ),
+      list(
+        text = "<b>CUNY Reconnect<br>(Fall 2022)</b>",
+        x = REC_YEAR - 0.4, y = 0.98,
+        xref = "x", yref = "paper",
+        xanchor = "left",
+        yanchor = "top",
+        showarrow = FALSE,
+        font = list(color = SYS_BLUE, size = 10)
+      ),
+      list(
+        text = paste0(
+          "<span style='color:", PRE_COL,
+          "'>● Before Reconnect</span>",
+          " &nbsp;&nbsp; ",
+          "<span style='color:", SYS_BLUE,
+          "'>● After Reconnect</span>",
+          " &nbsp;&nbsp; ○ Reference year",
+          " &nbsp;&nbsp; │ 95% CI"
+        ),
+        x = 0.5, y = -0.12,
+        xref = "paper", yref = "paper",
+        showarrow = FALSE,
+        font = list(size = 12)
+      )
+    ),
+    updatemenus = list(
+      list(
+        type = "dropdown",
+        active = 0,
+        buttons = EVENT_BUTTONS,
+        x = 0, y = 1.18,
+        xanchor = "left",
+        yanchor = "top"
+      )
+    ),
+    shapes = EVENT_SHAPES,
+    yaxis = list(
+      title = "CUNY–SUNY relative enrollment difference (%)"
+    ),
+    margin = list(l = 85, r = 25, t = 165, b = 90),
+    height = 550,
+    hovermode = "closest",
+    paper_bgcolor = "white",
+    plot_bgcolor = "white"
+  ) |>
+  config(
+    displaylogo = FALSE,
+    responsive = TRUE
+  )
+p_final <- plotly::plotly_build(p_final)
+p_final$x$layout$shapes <- EVENT_SHAPES
+
+p_final
+```
+
+Use the dropdown to select a college sector and reference year. Hover over points to view estimates, 95% confidence intervals, and statistical significance.
+
+Orange and teal represent the periods before and after Reconnect, respectively. Hollow circles indicate the reference year, while gaps indicate unavailable estimates. Both panels share the same vertical scale for comparison.
+
+*Note: Estimates are unavailable for community colleges in 2016 and for both college sectors in 2018 due to insufficient age-specific enrollment data. Connecting lines are intentionally interrupted to reflect these gaps.*
+
+```{r}
+#| label: sq3-table-helper
+#| code-fold: true
+
+# ===== RESULTS TABLE HELPER =============================================
+library(gt)
+
+make_results_table <- function(sector_name, base) {
+  wide <- EVENT_FINAL |>
+    filter(sector == sector_name, baseline == base) |>
+    mutate(outcome = recode(outcome, log_adults = "adults",
+                            log_young = "young", adult_gap = "gap")) |>
+    select(year, outcome, estimate, lo, hi) |>
+    pivot_wider(names_from = outcome, values_from = c(estimate, lo, hi),
+                names_glue = "{outcome}_{.value}")
+
+  fmt <- function(e, l, h, yr)
+    if_else(yr == base, "baseline", sprintf("%.1f [%.1f, %.1f]", e, l, h))
+
+  wide |>
+    mutate(Adults      = fmt(adults_estimate, adults_lo, adults_hi, year),
+           Under25     = fmt(young_estimate,  young_lo,  young_hi,  year),
+           AdultGap    = fmt(gap_estimate,    gap_lo,    gap_hi,    year),
+           # TRUE when the 95% interval excludes 0 (and not the baseline row)
+           sig_adults  = year != base & (adults_lo > 0 | adults_hi < 0),
+           sig_young   = year != base & (young_lo  > 0 | young_hi  < 0),
+           sig_gap     = year != base & (gap_lo    > 0 | gap_hi    < 0),
+           is_post     = year >= 2022,
+           is_baseline = year == base) |>
+    select(year, Adults, Under25, AdultGap,
+           sig_adults, sig_young, sig_gap, is_post, is_baseline) |>
+    gt() |>
+    cols_hide(c(sig_adults, sig_young, sig_gap, is_post, is_baseline)) |>
+    cols_label(year = "Year", Adults = "Adults (25+)",
+           Under25 = "Under 25", AdultGap = "Adult-to-younger ratio") |>
+    cols_align("center", columns = c(Adults, Under25, AdultGap)) |>
+    # explicit fill on EVERY row
+    tab_style(cell_fill(color = "#ffffff"), cells_body(rows = !is_post)) |>
+    tab_style(cell_fill(color = "#eef1f8"), cells_body(rows = is_post)) |>
+    # bold = 95% interval excludes 0
+    tab_style(cell_text(weight = "bold"),
+              cells_body(columns = Adults,   rows = sig_adults)) |>
+    tab_style(cell_text(weight = "bold"),
+              cells_body(columns = Under25,  rows = sig_young)) |>
+    tab_style(cell_text(weight = "bold"),
+              cells_body(columns = AdultGap, rows = sig_gap)) |>
+    # baseline row: grey italic
+    tab_style(cell_text(color = "grey50", style = "italic"),
+              cells_body(rows = is_baseline)) |>
+    # switch off the page's zebra striping (it is drawn with a box-shadow)
+    opt_css(css = "table.gt_table tbody tr > * { box-shadow: none !important; }") |>
+    opt_table_font(font = "system-ui")
+}
+```
+
+```{=html}
+<style>
+/* switch off Bootstrap zebra striping inside gt tables */
+.gt_table {
+  --bs-table-bg-type: transparent !important;
+  --bs-table-accent-bg: transparent !important;
+  --bs-table-striped-bg: transparent !important;
+}
+.gt_table tbody tr > * {
+  box-shadow: none !important;
+  background-image: none !important;
+}
+</style>
+```
+
+
+**Reading the results:** Estimates show percentage changes at CUNY relative to SUNY since the selected baseline. Brackets indicate 95% confidence intervals, and bold values indicate statistical significance at the 5% level.
+
+
+```{r}
+#| label: tbl-sq3-community-main
+#| code-fold: true
+#| tbl-cap: "Community college enrollment changes: CUNY versus SUNY (2019 baseline)"
+
+# MAIN RESULT: community colleges, 2019 baseline
+make_results_table("Community", 2019)
+```
+
+Although the adult-to-younger enrollment ratio shows no significant post-Reconnect differences, adult enrollment estimates are significantly negative in all three years. By 2024, the relative change was `r sprintf("%.1f%%", EVENT_FINAL |> filter(sector == "Community", outcome == "log_adults", baseline == 2019, year == 2024) |> pull(estimate))`. This indicates weaker recovery relative to SUNY, not necessarily an absolute enrollment decline.
+
+```{r}
+#| label: tbl-sq3-community-robust
+#| code-fold: true
+#| tbl-cap: "Baseline sensitivity analysis for community colleges (2021 baseline)"
+# ROBUSTNESS: community colleges, 2021 baseline
+make_results_table("Community", 2021)
+```
+
+Using 2021 as the baseline produces significantly negative adult-to-younger enrollment ratio estimates in 2023 and 2024, reaching `r sprintf("%.1f%%", EVENT_FINAL |> filter(sector == "Community", outcome == "adult_gap", baseline == 2021, year == 2024) |> pull(estimate))` in 2024. Despite differences in magnitude and significance, neither baseline supports stronger relative adult enrollment recovery at CUNY.
+
+
+```{r}
+#| label: tbl-sq3-fouryear
+#| code-fold: true
+#| tbl-cap: "Four-year college enrollment changes: CUNY versus SUNY (2019 baseline)"
+
+# SIDE CHECK: four-year colleges, 2019 baseline
+make_results_table("Four-year", 2019)
+```
+
+Four-year colleges show larger negative differences, with a relative change in the adult-to-younger enrollment ratio of `r sprintf("%.1f%%", EVENT_FINAL |> filter(sector == "Four-year", outcome == "adult_gap", baseline == 2019, year == 2024) |> pull(estimate))` in 2024. All three post-Reconnect differences are statistically significant, suggesting that adult enrollment challenges extended beyond community colleges.
+
+## Overall Findings
+
+Adult enrollment at CUNY community colleges began recovering after the launch of CUNY Reconnect in 2022. However, this recovery does not necessarily indicate that the program was more effective than the broader enrollment recovery observed at SUNY. The event-study results do not provide statistically significant evidence that CUNY's adult-to-younger enrollment ratio improved relative to SUNY using the 2019 baseline. The alternative 2021 baseline also does not support stronger relative recovery at CUNY. Although including Guttman Community College changes the estimated recovery pattern, the statistical conclusion remains unchanged. Overall, the findings suggest that adult enrollment recovery is underway, but the available evidence is insufficient to attribute this recovery directly to CUNY Reconnect.
+
+# Limitations
+
+Several limitations should be considered when interpreting these findings.
+
+First, CUNY and SUNY had different enrollment trends before Reconnect, making SUNY an imperfect comparison group. Other factors, including the pandemic, CUNY Comeback, and changes in local economic conditions, may also have influenced enrollment recovery.
+
+Second, the analysis uses institution-level enrollment rather than individual program participation records. Therefore, it cannot determine how many students returned specifically because of Reconnect.
+
+Third, missing enrollment records and differences between IPEDS and the CUNY Student Data Book required adjustments. These adjustments assume that differences in reporting practices remain relatively stable over time.
+
+Fourth, excluding colleges with small adult populations affects the estimated recovery pattern. The exclusion rule also uses enrollment information from after the program began, which may introduce selection bias. Including Guttman changes the estimates substantially, although the statistical conclusion remains unchanged.
+
+Finally, comparable SUNY enrollment data for 2025 are unavailable in the current dataset, limiting the assessment of longer-term recovery and the introduction of the statewide free community college initiative.
+
+# Contribution to the Overall Research Question
+
+This analysis contributes to the overall research question by showing that enrollment recovery following major disruptions has not been uniform across student age groups or college types. While adult enrollment at CUNY community colleges has started recovering, the recovery remains incomplete compared with pre-pandemic levels. The findings also show that an increase in enrollment after a policy initiative does not necessarily mean that the initiative caused the improvement.
+
+By comparing CUNY with SUNY, this study provides a broader perspective on whether CUNY's recovery reflects institution-specific initiatives or more general enrollment trends. It also highlights the importance of examining different student populations separately rather than relying only on overall enrollment figures. These findings help the team better understand which student populations continue to face enrollment recovery challenges.
+
+# References
+
+Bergé, L. R., Butts, K., & McDermott, G. (2026). *[Fast and user-friendly econometrics estimations: The R package fixest](https://doi.org/10.48550/arXiv.2601.21749).* arXiv preprint.
+
+City University of New York. (n.d.). *[CUNY Student Data Book](https://insights.cuny.edu/).* Fall 2022–2025 enrollment data.
+
+City University of New York. (2021, July 28). *[Governor Cuomo announces sweeping \$125 million debt relief program for at least 50,000 students](https://www.cuny.edu/news/governor-cuomo-announces-sweeping-125-million-debt-relief-program-for-at-least-50000-students/).*
+
+City University of New York. (2022, August 30). *[Council Speaker Adams and CUNY Chancellor Matos Rodríguez launch program to re-engage thousands of former working-age students towards gaining degrees that increase earning potential](https://www.cuny.edu/news/council-speaker-adams-and-cuny-chancellor-matos-rodriguez-launch-program-to-re-engage-thousands-of-former-working-age-students-towards-gaining-degrees-that-increase-earning-potential/).*
+
+National Center for Education Statistics. (n.d.). *[Integrated Postsecondary Education Data System (IPEDS)](https://nces.ed.gov/ipeds/).* U.S. Department of Education. Fall Enrollment and Institutional Characteristics data, 2015–2024.
+
+National Student Clearinghouse. (2024, June 6). *[More than 36 million adults under 65 now have some college experience but no earned credential](https://www.studentclearinghouse.org/news/more-than-36-million-adults-under-65-now-have-some-college-experience-but-no-earned-credential/).*
+
+New York State Higher Education Services Corporation. (2025, August 26). *[Governor Hochul welcomes SUNY and CUNY Reconnect students to community colleges throughout New York State](https://hesc.ny.gov/about/news-releases/governor-hochul-welcomes-suny-and-cuny-reconnect-students-community-colleges).*
+
+Veach, M. (2026, May). *[Tennessee Reconnect grant evaluation](https://www.comptroller.tn.gov/office-functions/research-and-education-accountability1/collections/higher-ed-scholarships/tennessee-reconnect-grant-evaluation01.html).* Tennessee Comptroller of the Treasury, Office of Research and Education Accountability.
+
+
+::: {.callout-note}
+## AI Usage Statement
+
+ChatGPT was used to assist with R programming, debugging, data validation, statistical analysis, visualization development, and report organization. It also helped structure the writing providing relevant hints. I reviewed the suggested code, tested it in RStudio, and evaluated the results before including them in the report. I take responsibility for the final analysis, interpretations, and conclusions.
+
+
+:::
