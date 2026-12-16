@@ -229,9 +229,27 @@ At community colleges, adult enrollment changes lagged SUNY by **12%, 12%, and 1
 #| label: fig-summary-sq3-age-group
 #| fig-cap: "Relative enrollment changes at CUNY compared with SUNY community colleges by age group since 2019."
 #| echo: false
-#| out-width: "100%"
+#| results: asis
 
-knitr::include_graphics("figures/sq3_figure4_final_corrected.gif")
+knitr::asis_output('
+<style>
+.sq3-print { display: none; }
+
+@media print {
+  .sq3-screen { display: none !important; }
+  .sq3-print { display: block !important; }
+}
+</style>
+
+<img class="sq3-screen"
+     src="figures/sq3_figure4_final_corrected.gif"
+     style="width:100%;">
+
+<img class="sq3-print"
+     src="figures/sq3_figure4_static.png"
+     style="width:100%;">
+')
+```
 ```
 
 * **Uncertainty:** The overall conclusion remains similar using a 2021 baseline. Earlier enrollment trends, college selection, and the lack of participant-level data prevent us from establishing Reconnect's direct impact.
