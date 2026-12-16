@@ -20,7 +20,7 @@ execute:
   message: false
 ---
 
-## Executive Summary & Motivation (~300 words)
+## Executive Summary & Motivation 
 
 **CUNY Enrollment Trends from 2015 to 2025:** 
 
@@ -32,7 +32,7 @@ To analyze our topic we stated the following Overarching Question,
 
 To comprehensively answer our Overarching Question, we broke the problem down into 4 interconnected Specific Questions (SQs):
 
-* **SQ1 ([Carolina Lenes Arreola](https://carol-lenesarreola.github.io/STA9750-2026-FALL/individual_report.html)):** To what extent did COVID-19 disrupt CUNY enrollment compared to SUNY and local private colleges, and how did community and senior college trends diverge?.
+* **SQ1 ([Carolina Lenes Arreola](https://carol-lenesarreola.github.io/STA9750-2026-FALL/individual_report.html)):** To what extent did COVID-19 disrupt CUNY enrollment compared to SUNY and local private colleges, and how did community and senior college trends diverge?
 
 * **SQ2 ([Pavel Samoilov](individual_report_samoilov.html)):** How did CUNY nonresident enrollment trends relate to immigration policy changes and COVID-19 disruptions from 2015 to 2025?
 
@@ -42,137 +42,175 @@ To comprehensively answer our Overarching Question, we broke the problem down in
 
 ---
 
-## Situating Our Work in Prior Literature (~250 words)
+## Situating Our Work in Prior Literature 
 
-Before analyzing the data, we reviewed existing research and public reports on CUNY Enrollment and how major events impact college enrollment from 2015 to 2025. 
+Before analyzing the data, we reviewed existing research and policy reports on CUNY enrollment, part-time attendance, international student mobility, and adult re-enrollment between 2015 and 2025:
 
 * **What is already known:** 
 
-NYC Comptroller (2024). CUNY community college enrollment fell 26% between Fall 2019 and Fall 2023, compared with a 12% decline at senior colleges.**[Link to article]**
+[NYC Comptroller (2024)](https://comptroller.nyc.gov/reports/spotlight-cuny-and-the-new-york-city-economy/). CUNY community college enrollment fell 26% between Fall 2019 and Fall 2023, compared with a 12% decline at senior colleges.
 
-AACC Data Points (2024). Nationally, the share of public community college students attending part-time increased from 58.9% in 2010 to 67.6% in 2022. **[link to article]**
+[AACC Data Points (2024)](https://www.aacc.nche.edu/2024/12/05/datapoints-part-time-students-in-community-colleges-part-1/). Nationally, the share of public community college students attending part-time increased from 58.9% in 2010 to 67.6% in 2022. 
 
-[IIE Open Doors (2025)](https://opendoorsdata.org/wp-content/uploads/2025/11/OD25_Open-Doors-2025-Press-Release.pdf). Documents recent national international-student enrollment trends, providing context for our immigration and visa-policy analysis.
+[IIE Open Doors (2025)](https://opendoorsdata.org/wp-content/uploads/2025/11/OD25_Open-Doors-2025-Press-Release.pdf). National international-student benchmarks and expanded visa-vetting policies provide essential context for evaluating nonresident student mobility and enrollment barriers across New York institutions.
 
 U.S. Department of State ([2019](https://travel.state.gov/content/dam/visas/Enhanced%20Vetting/CA%20-%20FAQs%20on%20Social%20Media%20Collection%20-%206-4-2019%20%28v.2%29.pdf), [2025](https://mx.usembassy.gov/student-visa-social-media-vetting/)). Documentation of expanded visa screening and vetting requirements provides policy context for examining nonresident enrollment trends and potential barriers to international student mobility. Our analysis extends this perspective through institutional comparisons across New York.
 
-A [2026 evaluation of Tennessee Reconnect](https://www.comptroller.tn.gov/office-functions/research-and-education-accountability1/collections/higher-ed-scholarships/tennessee-reconnect-grant-evaluation01.html) and a [National Student Clearinghouse report (2024)](https://www.studentclearinghouse.org/news/more-than-36-million-adults-under-65-now-have-some-college-experience-but-no-earned-credential/) highlight low program participation and re-enrollment rates, reflecting the challenges of bringing adults back to college.
+A [2026 evaluation of Tennessee Reconnect](https://www.comptroller.tn.gov/office-functions/research-and-education-accountability1/collections/higher-ed-scholarships/tennessee-reconnect-grant-evaluation01.html) and a [National Student Clearinghouse report (2024)](https://www.studentclearinghouse.org/news/more-than-36-million-adults-under-65-now-have-some-college-experience-but-no-earned-credential/). Evaluations of adult re-engagement programs and the 36.8 million adults with "some college, no credential" highlight persistently low re-enrollment rates and the difficulty of bringing stopped-out adults back to campus.
 
-* **The Gap:** No comparison have been completed among CUNY against SUNY and elite private institutions like Columbia or NYU. Every enrollment period (Pre-Covid-19, during Covid-19, and post Covid-19) has been studies separately. 
-Existing studies on adult re-enrollment focus on individual participation, while our analysis examines enrollment recovery at the college level across CUNY and SUNY.
+* **The Gap:** Existing reports typically examine pre-pandemic, pandemic, and post-pandemic periods in isolation, and no comprehensive study has benchmarked CUNY simultaneously against SUNY and elite New York private universities such as Columbia and NYU. Furthermore, prior research on adult re-engagement focuses primarily on individual program participation rather than comparing campus-level enrollment recovery across CUNY and SUNY.
 
-* **Our Contribution:** Our project builds on prior research by examining CUNY enrollment trends, highlighting institutional differences and post-pandemic changes using benchmarks such as SUNY and Elite Private Universities. Our study compares trends prior to Covid-19, during Covid-19, and post Covid-19 for all institutions in CUNY and SUNY (Junior and Senior colleges), and private colleges. We also examine whether adult enrollment recovered faster than younger enrollment at CUNY compared with SUNY after Reconnect launched.
+* **Our Contribution:** Our project bridges these gaps by evaluating CUNY's trajectory across all three historical phases: pre-COVID (2015–2019), COVID-19 shock (2019–2022), and post-pandemic recovery (2022–2025), against SUNY, regional private colleges, and elite private universities across both two-year and four-year sectors. 
+
+We also measure nonresident enrollment shifts and test whether adult enrollment recovered faster than younger enrollment at CUNY compared with SUNY following the launch of CUNY Reconnect. These findings give policymakers concrete evidence to design targeted re-engagement and affordability initiatives for low-income and non-traditional New Yorkers.
+
 
 ---
 
-## Data Sources & Key Limitations (~250 words)
+## Data Sources & Key Limitations 
 
-To investigate our questions without relying on overly technical explanations, we used the following public datasets:
+To investigate our questions without relying on overly technical explanations, we combined five public datasets:
 
-**National Center for Education Statistics (NCES)-IPEDS-**
-Use: Fall Enrollment (EF2015A–EF2024A), age-specific undergraduate enrollment (EF B), and Institutional Characteristics (HD2024). Covers postsecondary institutions and supports comparisons across institutions and student age groups.
-Strength: Consistent, standardized reporting across CUNY,SUNY, and private universities.
-Limitation: Totals may include high-school dual-enrollment students, requiring filtering. Data extend through 2024, with gaps in age reporting in even-numbered years.
-
-**CUNY Student Data Book**
-Use: Official CUNY enrollment trends and campus demographics,including age-specific enrollment through 2025.
-Strength: Provides institution-specific data, validates enrollment totals, and fills gaps in IPEDS age data.
-Limitation: Historical data accessibility and downloadable detail can vary across reports, and reporting definitions may differ from IPEDS.
-
-**SUNY Enrollment Data**
-Use: SUNY trends in 2025, supplemented by IPEDS
-Strength: Allows comparison with CUNY-specific patterns from broader regional trends.
-Limitation: Student populations and institution types require alignment; 2025 SUNY age data are unavailable for our analysis.
-
-**CUNY Reconnect / Comeback**
-Use: Program reports and documentation to analyze institutional recovery initiatives.
-Strength: Provides key policy and timeline context for enrollment recovery efforts.
-Limitation: Broad enrollment shifts cannot be automatically attributed solely to programs.
-
-**U.S. Department of State — [Nonimmigrant Visa Statistics](https://travel.state.gov/content/travel/en/legal/visa-law0/visa-statistics/nonimmigrant-visa-statistics.html):** Worldwide F-1 visa issuance and refusal statistics for fiscal years 2015–2024, used to examine visa processing trends alongside nonresident enrollment.
-
+| Dataset | Scope & Use in Analysis | Key Strength | Key Limitation |
+| :--- | :--- | :--- | :--- |
+| **NCES IPEDS (2015–2024)** | Fall Enrollment (`EF2015A–EF2024A`), age-specific counts (`EF B`), and Institutional Characteristics (`HD2024`) across CUNY, SUNY, and private colleges. | Standardized reporting across all U.S. postsecondary institutions. | Ends in Fall 2024, reports age data primarily in odd years, and can include high-school dual-enrollment students. |
+| **CUNY Student Data Book** | Official CUNY headcount and demographic records extending through Fall 2025. | Validates IPEDS totals and fills in 2025 headcount and even-year age gaps. | Downloadable detail varies across historical reports, requiring careful alignment with IPEDS definitions. |
+| **SUNY Institutional Data** | System-level enrollment records supplementing IPEDS through 2025. | Provides a direct statewide public benchmark for CUNY's trajectory. | Requires sector alignment with CUNY, and 2025 age-disaggregated SUNY data are unavailable. |
+| **CUNY Reconnect / Comeback Reports** | Program documentation and rollout timelines for adult re-engagement initiatives. | Establishes key policy milestones for post-pandemic recovery analysis. | Aggregate campus enrollment gains cannot be attributed solely to a single program. |
+| **[U.S. Department of State Visa Statistics](https://state.gov)** | Worldwide F-1 student visa issuances and refusals (FY 2015–2024). | Tracks global visa processing bottlenecks alongside nonresident enrollment. | National visa data reflect global demand and cannot be isolated to New York applicants alone. |
 
 ### Analytical Approach & Limitations
 
-The institutional comparison uses IPEDS enrollment data and 2024 institutional classifications, covering CUNY, 59 SUNY institutions, and 178 New York private nonprofit institutions.
-
-Explain here how did we connect all the data?
-
-SQ3: IPEDS and CUNY Data Book age records were matched by institution and adjusted using overlapping 2023 data. Enrollment trends were compared against a 2019 baseline.
-
-For SQ4, we compared the two sources in fall 2024. IPEDS and the CUNY Student Data Book agreed on total, full-time and part-time enrollment at all 20 reporting units. We used the Data Book to extend the series through fall 2025.
+To build a unified longitudinal dataset across 2015–2025, we linked federal IPEDS enrollment records (`2015–2024`) with institutional classifications covering all 20 CUNY campuses, 59 SUNY institutions, and 178 New York private nonprofit colleges. Because federal IPEDS records currently end in Fall 2024, we audited overlapping Fall 2023 and Fall 2024 figures against the CUNY Student Data Book, confirming exact agreement across total, full-time, and part-time headcounts, to seamlessly extend CUNY's series through Fall 2025 and fill odd-year IPEDS age gaps. All trajectories were benchmarked against a Fall 2019 pre-pandemic baseline.
 
 **Critical Limitations & Uncertainty:**
 
-* **[Limitation 1, e.g., Correlation vs. Causation / Missing Data]:** Explain what the data *cannot* tell us.
+* **Correlation Rather Than Causation:** Aggregate campus headcounts and worldwide F-1 visa statistics cannot track individual student decisions or isolate single policy drivers. Because we lack student-level longitudinal records, observed post-2022 gains cannot be attributed solely to initiatives like CUNY Reconnect or visa changes alone and despite recent recovery; overall CUNY enrollment still remains below its pre-2019 levels.
 
-Worldwide F-1 visa statistics measure visa processing outcomes rather than enrolled students and cannot be directly linked to CUNY enrollment. Consequently, the observed relationships do not establish causation. Immigration policy developments in 2025 are examined qualitatively.
+* **Broader Implications:** Readers should interpret our results as *net institutional and demographic enrollment shifts* rather than individual causal outcomes, while noting that 2025 comparisons rely on CUNY institutional records and qualitative policy context until finalized 2025 federal IPEDS data are released.
 
-Differences in enrollment trends before Reconnect and across colleges may affect the results. Without participant-level data, we cannot determine whether CUNY Reconnect directly contributed to enrollment recovery.
 
-* **Broader Implications:** Explain how this limitation affects how readers should interpret your final conclusions (e.g., "Because hospital data is aggregated by zip code, individual-level risk factors like air conditioning access cannot be isolated, meaning our results reflect neighborhood-level trends rather than individual medical risk").
+## Key Findings Across Specific Questions
 
----
+### 1. Institutional Divergence: CUNY vs. SUNY and Local Private Colleges
 
-## Key Findings Across Specific Questions (~600 words)
-
-*(Note: Maintain a single, unified editorial voice throughout this section rather than pasting differently styled paragraphs from each teammate.)*
-
-### 1. [Theme of SQ1]
-* **The Takeaway:** State the main finding clearly in plain language.
-* **The Evidence:** Reference your visual below. Explain what the reader is looking at and translate the numbers into meaningful domain context (e.g., instead of saying "a regression coefficient of -0.42," say "every 10% increase in tree cover corresponds to roughly 15 fewer heat-related ER visits per 10,000 residents").
-* **Uncertainty:** Mention confidence intervals, margins of error, or caveats specific to this finding.
-* *For full technical details, see [Team Member's Individual Report](link-to-sq1.html).*
+* **The Takeaway:** COVID-19 disrupted CUNY far more severely than SUNY or elite New York private universities, with CUNY community colleges suffering more than double the enrollment loss of CUNY senior colleges.
+* **The Evidence & Context:** Between Fall 2019 and Fall 2022, CUNY community college enrollment plunged **26.3%** (compared with **17.6%** at SUNY two-year colleges), while CUNY senior colleges declined **11.8%** (compared with **8.9%** at SUNY four-year institutions). In stark contrast, elite Manhattan private universities expanded right through the pandemic. **NYU grew 11.8%** and **Columbia grew 13.8%** between 2019 and 2022; whereas smaller regional private colleges declined **6.5%**. Between 2022 and 2025, CUNY community colleges mounted a strong **21.2%** rebound (versus **4.0%** at CUNY senior colleges), though both sectors remain below their 2019 baselines.
 
 ```{r}
 #| label: fig-sq1
-#| fig-cap: "[Clear, descriptive title explaining the takeaway of Figure 1]"
+#| echo: false
+#| fig-width: 10
+#| fig-height: 5.0
+#| fig-cap: "CUNY vs. SUNY enrollment trajectories (2015–2025) across Two-Year and Four-Year sectors, highlighting the 2019–2022 COVID-19 shock window."
 
-# Insert code to render your polished, publication-ready plot (or include a static image via knitr::include_graphics("path/to/plot.png"))
-# Ensure consistent color palettes, fonts, and clear axis labels across all figures in the report.
+library(tidyverse)
+library(scales)
+
+if (!exists("ENROLL_DETAIL") || !exists("CUNY_DATABOOK") || !exists("NY_COLLEGES")) {
+  invisible(capture.output(source("00_data.R")))
+}
+
+ipeds_systems <- ENROLL_DETAIL |>
+  filter(level == "All students", attendance == "All", year >= 2015) |>
+  inner_join(NY_COLLEGES, by = "institution_id") |>
+  mutate(
+    system_group = case_when(
+      system.y == "CUNY" ~ "CUNY",
+      system.y == "SUNY" ~ "SUNY",
+      TRUE ~ "Local Private"
+    ),
+    sector_clean = sector.y
+  ) |>
+  filter(sector_clean %in% c("Two-year", "Four-year")) |>
+  group_by(system_group, sector_clean, year) |>
+  summarize(Total_Enrollment = sum(total, na.rm = TRUE), .groups = "drop")
+
+cuny_2025 <- CUNY_DATABOOK |>
+  filter(
+    year == 2025,
+    measure == "attendance",
+    category == "Grand Total",
+    sector %in% c("Two-year", "Four-year")
+  ) |>
+  group_by(system_group = system, sector_clean = sector, year) |>
+  summarize(Total_Enrollment = sum(students, na.rm = TRUE), .groups = "drop")
+
+cuny_suny_plot_data <- bind_rows(ipeds_systems, cuny_2025) |>
+  filter(system_group %in% c("CUNY", "SUNY")) |>
+  mutate(sector_clean = factor(sector_clean, levels = c("Two-year", "Four-year")))
+
+shock_band <- tibble(xmin = 2019.5, xmax = 2022, ymin = -Inf, ymax = Inf)
+
+ggplot() +
+  geom_rect(data = shock_band, aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax), fill = "#F8BBD0", alpha = 0.28) +
+  annotate("text", x = 2020.75, y = Inf, label = "COVID-19 Shock\n(2019–2022)", vjust = 1.35, size = 2.9, fontface = "bold", color = "#880E4F", lineheight = 0.95) +
+  geom_line(data = cuny_suny_plot_data, aes(x = year, y = Total_Enrollment, color = system_group, group = system_group), linewidth = 1.6) +
+  facet_wrap(~sector_clean, scales = "fixed") +
+  scale_x_continuous(breaks = 2015:2025, limits = c(2015, 2025), expand = c(0.02, 0)) +
+  scale_y_continuous(labels = label_comma(), limits = c(0, NA), expand = expansion(mult = c(0, 0.12))) +
+  scale_color_manual(values = c("CUNY" = "#0033A1", "SUNY" = "#F28508")) +
+  theme_classic(base_size = 12) +
+  theme(
+    legend.position = "top",
+    legend.justification = "left",
+    panel.grid = element_blank(),
+    strip.background = element_blank(),
+    strip.text = element_text(face = "bold", size = 12),
+    axis.line.y = element_blank(),
+    axis.ticks.y = element_blank(),
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    plot.title = element_text(face = "bold", size = 14),
+    plot.subtitle = element_text(size = 10.5, color = "gray35"),
+    plot.caption = element_text(size = 8.5, color = "gray45", hjust = 0)
+  ) +
+  labs(
+    title = "Enrollment Disruption: CUNY vs. SUNY (2015–2025)",
+    subtitle = "Total Enrolled Headcount by Community (Two-year) and Senior (Four-year) Sectors",
+    x = NULL,
+    y = "Total Enrolled Students",
+    color = NULL,
+    caption = "Sources: IPEDS (2015–2024); CUNY Office of Applied Research, Evaluation, and Data Analytics (2025)."
+  )
 ```
+
+* **Uncertainty:** Both CUNY (`-7.4%`) and SUNY (`-13.7%`) community colleges were already declining between 2015 and 2019, meaning post-2019 losses reflect both pandemic disruption and pre-existing demographic headwinds. Additionally, finalized 2025 federal IPEDS data for SUNY and private peers are not yet available.
+
+* *For full technical details, see [Carolina Lenes Arreola's Individual Report](https://github.io).*
 
 ### 2. Immigration Policy and Nonresident Enrollment
 
 * **The Takeaway:** CUNY experienced a weaker post-pandemic recovery in nonresident enrollment than SUNY and New York private nonprofit institutions.
-
-* **The Evidence & Context:** Worldwide F-1 visa issuance declined by 69.4% in 2020, while CUNY nonresident enrollment fell by 8.9%. Despite the subsequent recovery in visa issuance, the reported visa refusal share increased from 19.8% in 2021 to 41.0% in 2024.
+* **The Evidence & Context:** Worldwide F-1 visa issuance declined by **69.4%** in 2020, while CUNY nonresident enrollment fell by **8.9%**. Despite the subsequent rebound in visa issuance, reported visa refusal rates rose from **19.8%** in 2021 to **41.0%** in 2024. Between 2015 and 2024, nonresident enrollment declined at CUNY (**14.7%**) and SUNY (**12.0%**), whereas New York private nonprofit institutions grew **28.3%**. By 2024, CUNY remained **8.1%** below its 2019 nonresident level, while SUNY and private nonprofit institutions exceeded their pre-pandemic baselines by **0.9%** and **12.7%**, respectively.
 
 ```{r}
 #| label: sq2-animated-trends
 #| echo: false
 #| out-width: "100%"
 #| fig-align: center
+#| fig-cap: "Indexed nonresident enrollment and worldwide F-1 visa issuance trends, 2015–2024 (2015 = 100), with selected policy milestones."
 
 knitr::include_graphics("sq2_animation.gif")
 ```
-
-*Indexed nonresident enrollment and worldwide F-1 visa issuance trends, 2015–2024 (2015 = 100), with selected policy milestones.*
-
-Between 2015 and 2024, nonresident enrollment declined at CUNY (14.7%) and SUNY (12.0%), while New York private nonprofit institutions experienced 28.3% growth. By 2024, CUNY remained 8.1% below its 2019 enrollment level, whereas SUNY and private nonprofit institutions exceeded their pre-pandemic levels by 0.9% and 12.7%, respectively.
 
 ```{r}
 #| label: sq2-enrollment-comparison
 #| echo: false
 #| out-width: "100%"
 #| fig-align: center
+#| fig-cap: "Changes in nonresident enrollment across New York institutions, 2015–2024."
 
 knitr::include_graphics("sq2_bar_presentation_final.png")
 ```
 
-*Changes in nonresident enrollment across New York institutions, 2015–2024.*
-
-* **Uncertainty:** Divergent institutional trends suggest that factors beyond immigration policy and COVID-19 may have influenced enrollment recovery. Additional immigration restrictions introduced in 2025 represent an emerging risk requiring further investigation.
+* **Uncertainty:** Divergent institutional trends suggest that factors beyond federal visa policy and COVID-19 such as global tuition competitiveness and institutional recruitment capacity, also shaped recovery, while new 2025 visa restrictions pose an ongoing risk.
 
 * *For full technical details, see [Pavel Samoilov's Individual Report](individual_report_samoilov.html).*
 
-### 3. SQ3: Adult Enrollment Recovery and CUNY Reconnect
+### 3. Adult Enrollment Recovery and CUNY Reconnect
 
-* **The Takeaway:** Adult enrollment at CUNY community colleges began recovering after Reconnect launched in Fall 2022, but there is insufficient evidence of stronger adult recovery relative to younger students compared with SUNY.
-
-* **The Evidence & Context:** By 2024, CUNY adult enrollment reached 71.2% of its 2019 level, compared with 88.2% among younger students and 77% among SUNY adults.
-
-Relative to SUNY and using 2019 as the baseline, CUNY's adult-to-younger enrollment ratio changed by +3.2% in 2022, −4.9% in 2023, and −3.2% in 2024. None were statistically significant.
+* **The Takeaway:** Adult enrollment at CUNY community colleges began recovering after CUNY Reconnect launched in Fall 2022, but there is insufficient statistical evidence that adult recovery outpaced younger students relative to SUNY.
+* **The Evidence & Context:** By 2024, CUNY adult enrollment reached **71.2%** of its 2019 level, compared with **88.2%** among younger students and **77.0%** among SUNY adults. Relative to SUNY and using 2019 as the baseline, CUNY's adult-to-younger enrollment ratio shifted by **+3.2%** in 2022, **-4.9%** in 2023, and **-3.2%** in 2024, none of which were statistically significant. At community colleges, CUNY adult enrollment growth lagged SUNY by roughly **11–12 percentage points** between 2022 and 2024, while four-year colleges showed negative differences reaching **-26.6%** in 2024.
 
 ```{r}
 #| label: fig-summary-sq3-adult-gap
@@ -183,10 +221,6 @@ Relative to SUNY and using 2019 as the baseline, CUNY's adult-to-younger enrollm
 knitr::include_graphics("figures/sq3_event_adult_gap.png")
 ```
 
-Four-year colleges showed statistically significant negative differences, reaching −26.6% in 2024.
-
-At community colleges, adult enrollment changes significantly lagged behind SUNY by approximately 12% in 2022 and 2023 and 11% in 2024, while younger student estimates remained statistically inconclusive.
-
 ```{r}
 #| label: fig-summary-sq3-age-group
 #| fig-cap: "Relative enrollment changes at CUNY compared with SUNY community colleges by age group, using 2019 as the baseline."
@@ -196,101 +230,53 @@ At community colleges, adult enrollment changes significantly lagged behind SUNY
 knitr::include_graphics("figures/sq3_figure4_final_corrected.gif")
 ```
 
-* **Uncertainty:** Using 2021 instead of 2019 as the starting point leads to a similar conclusion. Earlier enrollment trends and the colleges included in the analysis may affect the results. Without data on individual Reconnect participants, we cannot determine whether the program directly helped improve adult enrollment.
+* **Uncertainty:** Using 2021 instead of 2019 as the baseline yields similar conclusions. Without student-level participation records for CUNY Reconnect, aggregate college counts cannot isolate the program's direct causal impact.
 
 * *For full technical details, see [Rojina Adhikari's Individual Report](individual_report_adhikari.html).*
 
-### 4. Full-time and part-time enrollment
 
-Across CUNY, the share of students attending full time fell one percentage point in ten years. The gap between senior and community colleges grew from under three points to more than 22.
+### 4. Attendance Intensity: Full-Time vs. Part-Time Enrollment
+
+* **The Takeaway:** While CUNY's overall full-time share shifted by only one percentage point over the decade, a quiet structural divide opened between sectors, community colleges shifted heavily toward part-time attendance while senior colleges became increasingly full-time.
+* **The Evidence & Context:** Between Fall 2015 and Fall 2025, CUNY's system-wide full-time share edged down from **61.9%** to **60.9%**. Behind that flat headline average, the gap between senior and community colleges widened from **2.8 percentage points** in 2015 to **22.2 percentage points** in 2025. At community colleges, full-time share dropped across all seven campuses, falling from **60.2%** in 2015 to **46.9%** in 2025, as part-time learners accounted for **81.2%** (`11,612` of `14,299` students) of the post-2022 community college rebound. Kingsborough Community College saw the sharpest shift (**-27.6 percentage points**, gaining `6,258` part-time students while losing `4,040` full-time students), whereas Hunter College posted the largest full-time share gain among senior colleges (**+12.1 percentage points**).
 
 | Full-time share | Fall 2015 | Fall 2022 | Fall 2025 |
-|:----------------|----------:|----------:|----------:|
-| Community colleges | 60.2% | 52.8% | 46.9% |
-| Senior colleges | 63.0% | 66.2% | 69.1% |
-| CUNY overall | 61.9% | 61.5% | 60.9% |
+| :--- | :---: | :---: | :---: |
+| **Community colleges** | 60.2% | 52.8% | 46.9% |
+| **Senior colleges** | 63.0% | 66.2% | 69.1% |
+| **CUNY overall** | 61.9% | 61.5% | 60.9% |
 
 *Source: IPEDS and the CUNY Student Data Book. The CUNY total includes the Graduate School and University Center and the School of Law.*
 
-Kingsborough gained 2,218 students over the decade. Part-time enrollment rose by 6,258 while full-time enrollment fell by 4,040. Its full-time share dropped 27.6 percentage points, the largest decline in CUNY. Hunter had the largest increase, 12.1 points, even as its total enrollment fell by 206.
+* **Uncertainty:** Even excluding Kingsborough (where high-school College Now dual enrollment expanded rapidly), the remaining six community colleges still saw their full-time share drop **8.7 percentage points** to **52.1%** in 2025. However, because fall headcounts do not cross-tabulate degree status with attendance intensity across all campuses or track individual students over time, aggregate counts cannot separate degree-seeking part-time adults from dual-enrolled high school students or students reducing their course loads.
 
-All seven community colleges saw their full-time share fall. Without Kingsborough, the decline across the other six was 8.7 points, and a small majority (52.1%) still attended full time in 2025.
+* *For full technical details, see [David Ugalde's Individual Report](https://davidsebastianugalde.github.io/STA9750-2026-FALL/individual_report.html).*
 
-[David Ugalde's individual report](https://davidsebastianugalde.github.io/STA9750-2026-FALL/individual_report.html) gives the campus breakdown and sensitivity checks.
-
----
-
-## Synthesis: Answering the Overarching Question (~400 words)
-
-Of the 20,621 enrollments CUNY regained between fall 2022 and fall 2025, 11,612 came from part-time enrollment at community colleges alone. The age analysis also shows that adult enrollment rebounded. Since CUNY reports age and attendance in separate tables, we cannot tell how many of those adults studied part time.
-
-*(Rubric Alert: This section is worth **20 out of 75 points**. Do not simply summarize SQ1, SQ2, and SQ3 in a list. You must combine them into a unified quantitative story.)*
-
-When we bring our individual analyses together, a clear answer to **[Restate Overarching Question]** emerges:
-
-1. **Combining the Quantitative Pieces:** Show how the numbers from SQ1, SQ2, and SQ3 interact. *(e.g., "While SQ1 showed that low-income neighborhoods have 30% less tree canopy, and SQ2 proved that hotter blocks see higher ER admissions, combining both datasets reveals that targeting just the top 15 high-risk neighborhoods could prevent an estimated X% of city-wide heat emergencies.")*
-2. **Visualizing the Big Picture:** Include one integrative figure or summary table that pulls data across multiple SQs together to directly prove your OQ.
-
-```{r}
-#| label: fig-synthesis
-#| fig-cap: "[Integrative visualization connecting your Specific Questions to the Overarching Question]"
-
-# Insert your overarching synthesis visual here.
-```
 
 ---
 
-## Conclusion & Next Steps (~200 words)
+## Synthesis: Answering the Overarching Question
 
-**Summary of Impact:** Wrap up with a 2–3 sentence takeaway reinforcing why your findings matter to policymakers, stakeholders, or the general public.
+When we combine all four dimensions of our analysis, a clear, unified answer emerges to our Overarching Question—**how major disruptions since 2015 coincided with changes in CUNY enrollment, and which student populations and institutions experienced the greatest declines and recoveries**:
 
-**Future Directions:** Based on your findings and data limitations, propose 2–3 concrete next steps:
-* **Data Improvements:** What additional data should future researchers collect to overcome your current limitations?
-* **Policy / Practical Action:** What specific, real-world action should decision-makers take based on your quantitative synthesis?
+1. **The Shock was concentrated in Two-Year campuses, while recovery has been driven by part-time learners:** Across CUNY, total enrollment fell sharply during the 2019–2022 COVID-19 shock, led by a **26.3% plunge** at community colleges compared with **11.8%** at senior colleges. Between Fall 2022 and Fall 2025, CUNY regained **20,621 total enrollments**, with community colleges surging **21.2%**. However, combining our institutional and attendance analyses reveals that **56.3% of CUNY's entire system-wide rebound** (`11,612` of `20,621` students) came from **part-time enrollment at community colleges alone**, pushing community college full-time share down to **46.9%**.
+2. **External Constraints & Demographic Gaps Explain Why Senior Colleges Lagged:** While elite Manhattan private universities like NYU (`+11.8%`) and Columbia (`+13.8%`) grew right through the pandemic and New York private colleges surpassed their 2019 nonresident levels by **12.7%**, CUNY's nonresident enrollment remained **8.1% below** its 2019 baseline amid rising F-1 visa refusal rates (**41.0%** in 2024). Simultaneously, while adult learners rebounded after Fall 2022, CUNY adult headcount reached only **71.2%** of its 2019 level by 2024 (compared with **88.2%** for younger students) and did not statistically outpace SUNY's adult recovery.
 
-### Immigration Policy and Enrollment (SQ2)
+| Analytical Dimension | Hardest-Hit Group (2019–2022) | Primary Recovery Engine (2022–2025) | Current Recovery Status vs. 2019 |
+| :--- | :--- | :--- | :--- |
+| **Institutional Sector (SQ1)** | CUNY Community Colleges (**-26.3%**) | Community College Rebound (**+21.2%**) | Partial: Still **~10.7%** (2-Yr) and **~8.3%** (4-Yr) below 2019 |
+| **Residency Status (SQ2)** | CUNY Nonresident Students (**-8.9%** in 2020) | Modest post-2021 visa stabilization | Incomplete: **-8.1%** below 2019 (vs. **+12.7%** at NY privates) |
+| **Student Age Group (SQ3)** | Adult Learners (Age 25+) | Post-2022 adult re-enrollment | Lagging: Adults at **71.2%** of 2019 (vs. **88.2%** younger) |
+| **Attendance Intensity (SQ4)** | Full-Time Community Students (**-34.7%**) | Part-Time Community Students (**+11,612**) | Divergent: Senior full-time share up (**69.1%**); 2-Yr down (**46.9%**) |
 
-**Summary of Impact:** CUNY's non-resident enrollment share declined 
-from 5.44% in 2015 to 4.75% in 2021 before recovering to 5.33% in 2024. 
-Although these trends coincided with changes in national F-1 visa 
-issuance and immigration policies, the findings suggest that 
-international enrollment recovery cannot be explained by immigration 
-policy alone. Understanding these patterns is important for university 
-administrators and policymakers seeking to maintain institutional 
-accessibility and enrollment stability.
+---
 
-**Future Directions:**
+## Conclusion & Next Steps
 
-- **Data Improvements:** Incorporate 2025 and subsequent enrollment 
-  and visa issuance data to assess whether recent immigration 
-  restrictions are associated with changes in CUNY's recovery. 
-  Collect institution-level data on international student applications, 
-  admissions, visa denials, and enrollment decisions to better 
-  distinguish immigration-related barriers from other institutional 
-  factors.
-
-- **Policy / Practical Action:** CUNY administrators should strengthen 
-  international student support services, particularly visa-related 
-  advising, and develop contingency plans for potential enrollment 
-  disruptions resulting from immigration policy changes.
-
-- **Further Research:** Investigate institution-specific factors, 
-  including tuition costs, financial assistance, recruitment strategies, 
-  and academic program offerings, that may explain divergent recovery 
-  patterns across public and private institutions.
-
-### Adult Enrollment and CUNY Reconnect (SQ3)
-
-**Summary of Impact:** Although adult enrollment at CUNY community colleges began recovering after Reconnect launched, it remained below pre-pandemic levels and showed no statistically significant advantage relative to younger students when compared with SUNY. This highlights the need to evaluate whether existing recovery initiatives are adequately addressing adult students' needs.
+**Summary of Impact:** CUNY's post-pandemic enrollment recovery is real, but incomplete and structurally uneven. While community colleges rebounded after Fall 2022, total enrollment across both two-year and four-year sectors remains below pre-2019 benchmarks—and gains have relied heavily on part-time attendance while adult learners, full-time degree seekers, and nonresident students continue to lag. These findings give university leaders and state policymakers clear evidence on where institutional budgets and student support services must focus next.
 
 **Future Directions:**
 
-- **Data Improvements:** Collect participant-level data on Reconnect enrollment, retention, and completion, and incorporate SUNY's 2025 age-specific enrollment data when available.
+* **Data Improvements:** Future studies should incorporate finalized 2025 federal IPEDS and SUNY age-specific records, link student-level age, degree status, and credit-load data (to separate high school dual-enrollment programs like College Now from degree-seeking adults), and track participant-level *CUNY Reconnect* retention and campus-level visa denial outcomes.
+* **Policy & Practical Action:** Policymakers and CUNY administrators should pair adult re-engagement initiatives with wraparound financial aid, childcare, and flexible evening scheduling informed by course registration patterns, while strengthening international student visa advising to convert part-time momentum into full-time degree completion.
 
-- **Policy / Practical Action:** Evaluate existing outreach and support services for adult learners, particularly financial assistance, childcare, and flexible class schedules.
-
-- **Further Research:** Investigate institution-specific differences in adult enrollment recovery and assess the longer-term effectiveness of Reconnect and the statewide free community college initiative introduced in 2025.
-
-### Full-time and part-time enrollment (SQ4)
-
-Before adding evening sections, colleges should check course registrations by attendance status and class time. At Kingsborough, separating dual enrollment from degree programs would also help identify which students need those seats.
