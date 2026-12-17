@@ -406,7 +406,7 @@ sq01_private_breakdown |>
   )
 ```
 
-The visual below illustrates the headcount data from the table above, highlighting how major disruptions affected both sectors across disruptions. In the pre-COVID period, CUNY and the elite private institutions followed very similar trajectories. During the COVID-19 shock, the public sector (CUNY) shrank precipitously, whereas the elite privates (NYU and Columbia) experienced continuous growth. In the post-pandemic period, these trends shifted once again as CUNY began to rebound while the elite privates saw a slight decline.
+The visual below illustrates the headcount data from the table above, highlighting how major disruptions affected both sectors. In the pre-COVID period, CUNY and the elite private institutions followed very similar trajectories. During the COVID-19 shock, the public sector (CUNY) shrank precipitously, whereas the elite privates (NYU and Columbia) experienced continuous growth. In the post-pandemic period, these trends shifted once again as CUNY began to rebound while the elite privates saw a slight decline.
 
 ```{r}
 #| label: create-cuny-nyu-columbia-gif
