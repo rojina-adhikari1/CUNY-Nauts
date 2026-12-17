@@ -38,7 +38,7 @@ To comprehensively answer our Overarching Question, we broke the problem down in
 
 * **SQ3 ([Rojina Adhikari](individual_report_adhikari.html)):** After CUNY Reconnect launched in Fall 2022, did adult (25+) undergraduate enrollment at CUNY community colleges grow faster than younger enrollment, relative to the corresponding changes at SUNY community colleges?
 
-* **SQ4 ([David Ugalde](https://davidsebastianugalde.github.io/STA9750-2026-FALL/individual_report.html)):** How did the balance between full-time and part-time enrollment change across CUNY from 2015 to 2025, and which colleges saw the largest shifts?
+* **SQ4 ([David Ugalde](individual_report_ugalde.html)):** How did the balance between full-time and part-time enrollment change across CUNY from 2015 to 2025, and which colleges saw the largest shifts?
 
 ---
 
@@ -211,35 +211,55 @@ knitr::include_graphics("sq2_bar_presentation_final.png")
 
 ### 3. Adult Enrollment Recovery and CUNY Reconnect
 
-* **The Takeaway:** Adult enrollment at CUNY community colleges began recovering after CUNY Reconnect launched in Fall 2022, but there is insufficient statistical evidence that adult recovery outpaced younger students relative to SUNY.
-* **The Evidence & Context:** By 2024, CUNY adult enrollment reached **71.2%** of its 2019 level, compared with **88.2%** among younger students and **77.0%** among SUNY adults. Relative to SUNY and using 2019 as the baseline, CUNY's adult-to-younger enrollment ratio shifted by **+3.2%** in 2022, **-4.9%** in 2023, and **-3.2%** in 2024, none of which were statistically significant. At community colleges, CUNY adult enrollment growth lagged SUNY by roughly **11–12 percentage points** between 2022 and 2024, while four-year colleges showed negative differences reaching **-26.6%** in 2024.
+* **The Takeaway:** Adult enrollment at CUNY community colleges began recovering after Reconnect launched in 2022, but there is **insufficient evidence of stronger adult recovery** relative to younger students compared with SUNY.
+* **The Evidence & Context:** Compared with SUNY and using 2019 as the baseline, CUNY's adult-to-younger enrollment ratio changed by **+3%, −5%, and −3%** in 2022–2024 at community colleges. None were statistically significant, suggesting no clear relative advantage in adult enrollment recovery. Four-year colleges showed significant negative differences of **−25%, −23%, and −27%**, indicating a weaker relative recovery among adults.
 
 ```{r}
 #| label: fig-summary-sq3-adult-gap
-#| fig-cap: "Relative changes in adult-to-younger enrollment ratios at CUNY compared with SUNY since 2019. Confidence intervals crossing zero indicate statistically inconclusive differences."
+#| fig-cap: "Relative changes in adult-to-younger enrollment ratios since 2019."
 #| echo: false
 #| out-width: "100%"
 
 knitr::include_graphics("figures/sq3_event_adult_gap.png")
 ```
 
+At community colleges, adult enrollment changes lagged SUNY by **12%, 12%, and 11%** in 2022–2024. These differences were statistically significant, while younger enrollment estimates remained inconclusive. This suggests that adult enrollment remained a particular area of concern despite the recovery initiatives.
+
 ```{r}
 #| label: fig-summary-sq3-age-group
-#| fig-cap: "Relative enrollment changes at CUNY compared with SUNY community colleges by age group, using 2019 as the baseline."
+#| fig-cap: "Relative enrollment changes at CUNY compared with SUNY community colleges by age group since 2019."
 #| echo: false
-#| out-width: "100%"
+#| results: asis
 
-knitr::include_graphics("figures/sq3_figure4_final_corrected.gif")
+knitr::asis_output('
+<style>
+.sq3-print { display: none; }
+
+@media print {
+  .sq3-screen { display: none !important; }
+  .sq3-print { display: block !important; }
+}
+</style>
+
+<img class="sq3-screen"
+     src="figures/sq3_figure4_final_corrected.gif"
+     style="width:100%;">
+
+<img class="sq3-print"
+     src="figures/sq3_figure4_static.png"
+     style="width:100%;">
+')
+```
 ```
 
-* **Uncertainty:** Using 2021 instead of 2019 as the baseline yields similar conclusions. Without student-level participation records for CUNY Reconnect, aggregate college counts cannot isolate the program's direct causal impact.
+* **Uncertainty:** The overall conclusion remains similar using a 2021 baseline. Earlier enrollment trends, college selection, and the lack of participant-level data prevent us from establishing Reconnect's direct impact.
 
 * *For full technical details, see [Rojina Adhikari's Individual Report](individual_report_adhikari.html).*
-
 
 ### 4. Attendance Intensity: Full-Time vs. Part-Time Enrollment
 
 * **The Takeaway:** While CUNY's overall full-time share shifted by only one percentage point over the decade, a quiet structural divide opened between sectors, community colleges shifted heavily toward part-time attendance while senior colleges became increasingly full-time.
+
 * **The Evidence & Context:** Between Fall 2015 and Fall 2025, CUNY's system-wide full-time share edged down from **61.9%** to **60.9%**. Behind that flat headline average, the gap between senior and community colleges widened from **2.8 percentage points** in 2015 to **22.2 percentage points** in 2025. At community colleges, full-time share dropped across all seven campuses, falling from **60.2%** in 2015 to **46.9%** in 2025, as part-time learners accounted for **81.2%** (`11,612` of `14,299` students) of the post-2022 community college rebound. Kingsborough Community College saw the sharpest shift (**-27.6 percentage points**, gaining `6,258` part-time students while losing `4,040` full-time students), whereas Hunter College posted the largest full-time share gain among senior colleges (**+12.1 percentage points**).
 
 | Full-time share | Fall 2015 | Fall 2022 | Fall 2025 |
@@ -252,7 +272,7 @@ knitr::include_graphics("figures/sq3_figure4_final_corrected.gif")
 
 * **Uncertainty:** Even excluding Kingsborough (where high-school College Now dual enrollment expanded rapidly), the remaining six community colleges still saw their full-time share drop **8.7 percentage points** to **52.1%** in 2025. However, because fall headcounts do not cross-tabulate degree status with attendance intensity across all campuses or track individual students over time, aggregate counts cannot separate degree-seeking part-time adults from dual-enrolled high school students or students reducing their course loads.
 
-* *For full technical details, see [David Ugalde's Individual Report](https://davidsebastianugalde.github.io/STA9750-2026-FALL/individual_report.html).*
+* *For full technical details, see [David Ugalde's Individual Report](individual_report_ugalde.html).*
 
 
 ---
@@ -262,13 +282,13 @@ knitr::include_graphics("figures/sq3_figure4_final_corrected.gif")
 When we combine all four dimensions of our analysis, a clear, unified answer emerges to our Overarching Question—**how major disruptions since 2015 coincided with changes in CUNY enrollment, and which student populations and institutions experienced the greatest declines and recoveries**:
 
 1. **The Shock was concentrated in Two-Year campuses, while recovery has been driven by part-time learners:** Across CUNY, total enrollment fell sharply during the 2019–2022 COVID-19 shock, led by a **26.3% plunge** at community colleges compared with **11.8%** at senior colleges. Between Fall 2022 and Fall 2025, CUNY regained **20,621 total enrollments**, with community colleges surging **21.2%**. However, combining our institutional and attendance analyses reveals that **56.3% of CUNY's entire system-wide rebound** (`11,612` of `20,621` students) came from **part-time enrollment at community colleges alone**, pushing community college full-time share down to **46.9%**.
-2. **External Constraints & Demographic Gaps Explain Why Senior Colleges Lagged:** While elite Manhattan private universities like NYU (`+11.8%`) and Columbia (`+13.8%`) grew right through the pandemic and New York private colleges surpassed their 2019 nonresident levels by **12.7%**, CUNY's nonresident enrollment remained **8.1% below** its 2019 baseline amid rising F-1 visa refusal rates (**41.0%** in 2024). Simultaneously, while adult learners rebounded after Fall 2022, CUNY adult headcount reached only **71.2%** of its 2019 level by 2024 (compared with **88.2%** for younger students) and did not statistically outpace SUNY's adult recovery.
+2. **External Constraints & Demographic Gaps Explain Why Senior Colleges Lagged:** While elite Manhattan private universities like NYU (`+11.8%`) and Columbia (`+13.8%`) grew right through the pandemic and New York private colleges surpassed their 2019 nonresident levels by **12.7%**, CUNY's nonresident enrollment remained **8.1% below** its 2019 baseline amid rising F-1 visa refusal rates (**41.0%** in 2024). Meanwhile, by 2024, CUNY community college enrollment reached **71.2%** of 2019 levels for adults and **88.2%** for younger students, with no statistically significant adult recovery advantage relative to younger students compared with SUNY.
 
 | Analytical Dimension | Hardest-Hit Group (2019–2022) | Primary Recovery Engine (2022–2025) | Current Recovery Status vs. 2019 |
 | :--- | :--- | :--- | :--- |
 | **Institutional Sector (SQ1)** | CUNY Community Colleges (**-26.3%**) | Community College Rebound (**+21.2%**) | Partial: Still **~10.7%** (2-Yr) and **~8.3%** (4-Yr) below 2019 |
 | **Residency Status (SQ2)** | CUNY Nonresident Students (**-8.9%** in 2020) | Modest post-2021 visa stabilization | Incomplete: **-8.1%** below 2019 (vs. **+12.7%** at NY privates) |
-| **Student Age Group (SQ3)** | Adult Learners (Age 25+) | Post-2022 adult re-enrollment | Lagging: Adults at **71.2%** of 2019 (vs. **88.2%** younger) |
+| **Student Age Group (SQ3)** | Adult Learners (Age 25+) | Partial adult enrollment recovery | Lagging: Adults at **71.2%** of 2019 (vs. **88.2%** younger) |
 | **Attendance Intensity (SQ4)** | Full-Time Community Students (**-34.7%**) | Part-Time Community Students (**+11,612**) | Divergent: Senior full-time share up (**69.1%**); 2-Yr down (**46.9%**) |
 
 ---
