@@ -30,7 +30,7 @@ To answer this question, our group divided the 2015-2025 period in three distinc
 
 > **To what extent did COVID-19 disrupt CUNY enrollment compared to SUNY and local private colleges, and how did community and senior college trends diverge?**
 
-SQ1 provides the foundation for our broader project. Before attributing enrollment shifts to specific policy interventions or demographic subgroups, we must determine if there was any enrollment disruption and whether CUNY's pandemic contraction reflected a uniform regional downturn affecting all New York institutions equally, or a structural shock concentrated disproportionately within specific public sectors. Prior national research from the Community College Research Center (CCRC) and local fiscal audits by the Office of the New York City Comptroller (2024) documented severe pandemic enrollment losses at urban community colleges; however, rarely benchmarked CUNY simultaneously against both the State University of New York (SUNY) and New York City's private sector (general and elite). By disaggregating two-year community colleges from four-year senior colleges, and separating elite global research universities from smaller regional private institutions, this report isolates where enrollment losses were sharpest and where recovery remains incomplete.
+SQ1 provides the foundation for our broader project. Before attributing enrollment shifts to specific policy interventions or demographic subgroups, we must determine if there was any enrollment disruption and whether CUNY's pandemic contraction reflected a uniform regional downturn affecting all New York institutions equally, or a structural shock concentrated disproportionately within specific public sectors. Local fiscal audits by the Office of the New York City Comptroller (2024) documented severe pandemic enrollment losses at urban community colleges; that and some other research have been completed, however, rarely benchmarked CUNY simultaneously against both the State University of New York (SUNY) and New York City's private sector (general and elite). By disaggregating two-year community colleges from four-year senior colleges, and separating elite global research universities from smaller regional private institutions, this report isolates where enrollment losses were sharpest and where recovery remains incomplete.
 
 ---
 
@@ -779,5 +779,21 @@ Crucially, SQ1 sets the stage for our team's remaining investigations:
 • Did CUNY's post-2022 headcount recovery reflect full-time degree seekers or part-time learners? SQ4 uncovers the underlying shift in full-time versus part-time attendance shares across sectors.
 
 
+## References
+
+• City University of New York, Office of Applied Research, Evaluation, and Data Analytics. (2025). CUNY Data Book: Fall enrollment trends (2015–2025). City University of New York.
+
+• National Center for Education Statistics. (2025). Integrated Postsecondary Education Data System (IPEDS): Fall enrollment survey data (2015–2024). U.S. Department of Education, Institute of Education Sciences.
+
+• Office of the New York City Comptroller. (2024). Spotlight: CUNY and the New York City Economy. City of New York.[Comptroller Report](https://comptroller.nyc.gov/reports/spotlight-cuny-and-the-new-york-city-economy/)
+
+
+## AI Usage Statement
+
+::: {.callout-note title="AI Usage Statement" collapse="true"}
+
+Note that this report was developed with AI collaboration (Gemini). Its use was limited to coding and graph creations. No other generative AI tools were used.
+
+:::
 
 
