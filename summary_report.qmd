@@ -38,7 +38,7 @@ To comprehensively answer our Overarching Question, we broke the problem down in
 
 * **SQ3 ([Rojina Adhikari](individual_report_adhikari.html)):** After CUNY Reconnect launched in Fall 2022, did adult (25+) undergraduate enrollment at CUNY community colleges grow faster than younger enrollment, relative to the corresponding changes at SUNY community colleges?
 
-* **SQ4 ([David Ugalde](https://davidsebastianugalde.github.io/STA9750-2026-FALL/individual_report.html)):** How did the balance between full-time and part-time enrollment change across CUNY from 2015 to 2025, and which colleges saw the largest shifts?
+* **SQ4 ([David Ugalde](individual_report_ugalde.html)):** How did the balance between full-time and part-time enrollment change across CUNY from 2015 to 2025, and which colleges saw the largest shifts?
 
 ---
 
@@ -272,7 +272,7 @@ knitr::asis_output('
 
 * **Uncertainty:** Even excluding Kingsborough (where high-school College Now dual enrollment expanded rapidly), the remaining six community colleges still saw their full-time share drop **8.7 percentage points** to **52.1%** in 2025. However, because fall headcounts do not cross-tabulate degree status with attendance intensity across all campuses or track individual students over time, aggregate counts cannot separate degree-seeking part-time adults from dual-enrolled high school students or students reducing their course loads.
 
-* *For full technical details, see [David Ugalde's Individual Report](https://davidsebastianugalde.github.io/STA9750-2026-FALL/individual_report.html).*
+* *For full technical details, see [David Ugalde's Individual Report](individual_report_ugalde.html).*
 
 
 ---
