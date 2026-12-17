@@ -28,7 +28,7 @@ We chose this topic out of a shared commitment to public higher education in New
 
 Our motivation is also personal. Several members of our team are international students whose academic and career plans were directly shaped by the COVID-19 pandemic and shifting federal immigration policies. By analyzing how CUNY enrollment responded to major shocks between 2015 and 2025, and where recovery remains uneven, we aim to provide actionable insights for policymakers, institutional leaders, and students navigating future academic and professional decisions.
 
-To analyze our topic we stated the following Overarching Question,
+To analyze our topic, we stated the following Overarching Question,
 
 **How have major disruptions since 2015 coincided with changes in CUNY enrollment, and which student populations and institutions have experienced the greatest declines and recoveries?**  
 
@@ -58,7 +58,7 @@ Before analyzing the data, we reviewed existing research and policy reports on C
 
 U.S. Department of State ([2019](https://travel.state.gov/content/dam/visas/Enhanced%20Vetting/CA%20-%20FAQs%20on%20Social%20Media%20Collection%20-%206-4-2019%20%28v.2%29.pdf), [2025](https://mx.usembassy.gov/student-visa-social-media-vetting/)). Documentation of expanded visa screening and vetting requirements provides policy context for examining nonresident enrollment trends and potential barriers to international student mobility. Our analysis extends this perspective through institutional comparisons across New York.
 
-A [2026 evaluation of Tennessee Reconnect](https://www.comptroller.tn.gov/office-functions/research-and-education-accountability1/collections/higher-ed-scholarships/tennessee-reconnect-grant-evaluation01.html) and a [National Student Clearinghouse report (2024)](https://www.studentclearinghouse.org/news/more-than-36-million-adults-under-65-now-have-some-college-experience-but-no-earned-credential/). Evaluations of adult re-engagement programs and the 36.8 million adults with "some college, no credential" highlight persistently low re-enrollment rates and the difficulty of bringing stopped-out adults back to campus.
+A [2026 evaluation of Tennessee Reconnect](https://www.comptroller.tn.gov/office-functions/research-and-education-accountability/collections/higher-ed-scholarships/tennessee-reconnect-grant-evaluation01.html) and a [National Student Clearinghouse report (2024)](https://www.studentclearinghouse.org/news/more-than-36-million-adults-under-65-now-have-some-college-experience-but-no-earned-credential/). Evaluations of adult re-engagement programs and the 36.8 million adults with "some college, no credential" highlight persistently low re-enrollment rates and the difficulty of bringing stopped-out adults back to campus.
 
 * **The Gap:** Existing reports typically examine pre-pandemic, pandemic, and post-pandemic periods in isolation, and no comprehensive study has benchmarked CUNY simultaneously against SUNY and elite New York private universities such as Columbia and NYU. Furthermore, prior research on adult re-engagement focuses primarily on individual program participation rather than comparing campus-level enrollment recovery across CUNY and SUNY.
 
@@ -79,7 +79,7 @@ To investigate our questions without relying on overly technical explanations, w
 | **CUNY Student Data Book** | Official CUNY headcount and demographic records extending through Fall 2025. | Validates IPEDS totals and fills in 2025 headcount and even-year age gaps. | Downloadable detail varies across historical reports, requiring careful alignment with IPEDS definitions. |
 | **SUNY Institutional Data** | System-level enrollment records supplementing IPEDS through 2025. | Provides a direct statewide public benchmark for CUNY's trajectory. | Requires sector alignment with CUNY, and 2025 age-disaggregated SUNY data are unavailable. |
 | **CUNY Reconnect / Comeback Reports** | Program documentation and rollout timelines for adult re-engagement initiatives. | Establishes key policy milestones for post-pandemic recovery analysis. | Aggregate campus enrollment gains cannot be attributed solely to a single program. |
-| **[U.S. Department of State Visa Statistics](https://state.gov)** | Worldwide F-1 student visa issuances and refusals (FY 2015–2024). | Tracks global visa processing bottlenecks alongside nonresident enrollment. | National visa data reflect global demand and cannot be isolated to New York applicants alone. |
+| **[U.S. Department of State Visa Statistics](https://travel.state.gov/content/travel/en/legal/visa-law0/visa-statistics.html)** | Worldwide F-1 student visa issuances and refusals (FY 2015–2024). | Tracks global visa processing bottlenecks alongside nonresident enrollment. | National visa data reflect global demand and cannot be isolated to New York applicants alone. |
 
 ### Analytical Approach & Limitations
 
@@ -99,7 +99,7 @@ Because federal IPEDS records currently end in Fall 2024, we audited overlapping
 ### 1. Institutional Divergence: CUNY vs. SUNY and Local Private Colleges
 
 * **The Takeaway:** COVID-19 disrupted CUNY far more severely than SUNY or elite New York private universities, with CUNY community colleges suffering more than double the enrollment loss of CUNY senior colleges.
-* **The Evidence & Context:** Between Fall 2019 and Fall 2022, CUNY community college enrollment plunged **26.3%** (compared with **17.6%** at SUNY two-year colleges), while CUNY senior colleges declined **11.8%** (compared with **8.9%** at SUNY four-year institutions). In stark contrast, elite Manhattan private universities expanded right through the pandemic. **NYU grew 11.8%** and **Columbia grew 13.8%** between 2019 and 2022; whereas smaller regional private colleges declined **6.5%**. Between 2022 and 2025, CUNY community colleges mounted a strong **21.2%** rebound (versus **4.0%** at CUNY senior colleges), though both sectors remain below their 2019 baselines.
+* **The Evidence & Context:** Between Fall 2019 and Fall 2022, CUNY community college enrollment plunged **26.3%** (compared with **17.6%** at SUNY two-year colleges), while CUNY senior colleges declined **11.8%** (compared with **8.9%** at SUNY four-year institutions). In stark contrast, elite Manhattan private universities expanded right through the pandemic. **NYU grew 11.8%** and **Columbia grew 13.8%** between 2019 and 2022, whereas smaller regional private colleges declined **6.5%**. Between 2022 and 2025, CUNY community colleges mounted a strong **21.2%** rebound (versus **4.0%** at CUNY senior colleges), though both sectors remain below their 2019 baselines.
 
 ```{r}
 #| label: fig-sq1
@@ -207,7 +207,7 @@ knitr::include_graphics("sq2_animation.gif")
 knitr::include_graphics("sq2_bar_presentation_final.png")
 ```
 
-* **Uncertainty:** Divergent institutional trends suggest that factors beyond federal visa policy and COVID-19 such as global tuition competitiveness and institutional recruitment capacity, also shaped recovery, while new 2025 visa restrictions pose an ongoing risk.
+* **Uncertainty:** Divergent institutional trends suggest that factors beyond federal visa policy and COVID-19, such as global tuition competitiveness and institutional recruitment capacity, also shaped recovery, while new 2025 visa restrictions pose an ongoing risk.
 
 * *For full technical details, see [Pavel Samoilov's Individual Report](individual_report_samoilov.html).*
 
