@@ -251,7 +251,7 @@ knitr::asis_output('
      src="figures/sq3_figure4_static.png"
      style="width:100%;">
 ')
-```
+
 ```
 
 * **Uncertainty:** The overall conclusion remains similar using a 2021 baseline. Earlier enrollment trends, college selection, and the lack of participant-level data prevent us from establishing Reconnect's direct impact.
@@ -281,7 +281,7 @@ knitr::asis_output('
 
 ## Synthesis: Answering the Overarching Question
 
-When we combine all four dimensions of our analysis, a clear, unified answer emerges to our Overarching Question—**how major disruptions since 2015 coincided with changes in CUNY enrollment, and which student populations and institutions experienced the greatest declines and recoveries**:
+When we combine all four dimensions of our analysis, a clear, unified answer emerges to our Overarching Question: **How major disruptions since 2015 coincided with changes in CUNY enrollment, and which student populations and institutions experienced the greatest declines and recoveries?**:
 
 1. **The Shock was concentrated in Two-Year campuses, while recovery has been driven by part-time learners:** Across CUNY, total enrollment fell sharply during the 2019–2022 COVID-19 shock, led by a **26.3% plunge** at community colleges compared with **11.8%** at senior colleges. Between Fall 2022 and Fall 2025, CUNY regained **20,621 total enrollments**, with community colleges surging **21.2%**. However, combining our institutional and attendance analyses reveals that **56.3% of CUNY's entire system-wide rebound** (`11,612` of `20,621` students) came from **part-time enrollment at community colleges alone**, pushing community college full-time share down to **46.9%**.
 2. **External Constraints & Demographic Gaps Explain Why Senior Colleges Lagged:** While elite Manhattan private universities like NYU (`+11.8%`) and Columbia (`+13.8%`) grew right through the pandemic and New York private colleges surpassed their 2019 nonresident levels by **12.7%**, CUNY's nonresident enrollment remained **8.1% below** its 2019 baseline amid rising F-1 visa refusal rates (**41.0%** in 2024). Meanwhile, by 2024, CUNY community college enrollment reached **71.2%** of 2019 levels for adults and **88.2%** for younger students, with no statistically significant adult recovery advantage relative to younger students compared with SUNY.
@@ -297,7 +297,7 @@ When we combine all four dimensions of our analysis, a clear, unified answer eme
 
 ## Conclusion & Next Steps
 
-**Summary of Impact:** CUNY's post-pandemic enrollment recovery is real, but incomplete and structurally uneven. While community colleges rebounded after Fall 2022, total enrollment across both two-year and four-year sectors remains below pre-2019 benchmarks—and gains have relied heavily on part-time attendance while adult learners, full-time degree seekers, and nonresident students continue to lag. These findings give university leaders and state policymakers clear evidence on where institutional budgets and student support services must focus next.
+**Summary of Impact:** CUNY's post-pandemic enrollment recovery is real, but incomplete and structurally uneven. While community colleges rebounded after Fall 2022, total enrollment across both two-year and four-year sectors remains below pre-2019 benchmarks, and gains have relied heavily on part-time attendance while adult learners, full-time degree seekers, and nonresident students continue to lag. These findings give university leaders and state policymakers clear evidence on where institutional budgets and student support services must focus next.
 
 **Future Directions:**
 
