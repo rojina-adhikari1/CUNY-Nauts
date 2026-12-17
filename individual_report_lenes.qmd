@@ -511,7 +511,7 @@ anim_save(
     fps = 24,
     width = 1800,
     height = 950,
-    units = "px",        # <-- Add this line
+    units = "px",        
     res = 160,
     device = "ragg_png",
     end_pause = 72,
