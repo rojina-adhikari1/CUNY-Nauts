@@ -32,7 +32,7 @@ To analyze our topic we stated the following Overarching Question,
 
 To comprehensively answer our Overarching Question, we broke the problem down into 4 interconnected Specific Questions (SQs):
 
-* **SQ1 ([Carolina Lenes Arreola](https://carol-lenesarreola.github.io/STA9750-2026-FALL/individual_report.html)):** To what extent did COVID-19 disrupt CUNY enrollment compared to SUNY and local private colleges, and how did community and senior college trends diverge?
+* **SQ1 ([Carolina Lenes Arreola](https://rojina-adhikari1.github.io/CUNY-Nauts/individual_report_lenes.html)):** To what extent did COVID-19 disrupt CUNY enrollment compared to SUNY and local private colleges, and how did community and senior college trends diverge?
 
 * **SQ2 ([Pavel Samoilov](individual_report_samoilov.html)):** How did CUNY nonresident enrollment trends relate to immigration policy changes and COVID-19 disruptions from 2015 to 2025?
 
