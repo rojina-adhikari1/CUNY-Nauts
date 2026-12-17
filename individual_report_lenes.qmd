@@ -1,0 +1,783 @@
+---
+title: "CUNY Enrollment Compared to SUNY and Local Private Colleges (2015–2025)"
+subtitle: "STA 9750 Individual Project Report; answer to Specific Question 1 (SQ1)"
+author: "Carolina Lenes Arreola"
+date: "December 17, 2026"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    theme: cosmo
+    code-fold: true
+    code-summary: "Show R Code"
+    embed-resources: true
+    fig-cap-location: bottom
+    tbl-cap-location: top
+execute:
+  warning: false
+  message: false
+---
+
+## 1. Introduction & Motivation: Anchoring the Overarching Question
+
+Higher education systems across New York experienced unprecedented operational, demographic, and financial shocks between 2015 and 2025. As the nation's largest urban public university system, the City University of New York (CUNY) serves as a critical engine of upward socioeconomic mobility for low-income, first-generation, and commuter students across New York City's five boroughs. Understanding how external disruptions reshape CUNY's enrollment footprint is essential not only for institutional budget planning, but also for evaluating equitable access to higher education in New York.
+
+Our team's **Overarching Question (OQ)** asks:
+
+> **How have major disruptions since 2015 coincided with changes in CUNY enrollment, and which student populations and institutions have experienced the greatest declines and recoveries?**
+
+To answer this question, our group divided the 2015-2025 period in three distinct spans: **Pre-COVID (2015–2019)**, the **COVID-19 Shock (2020–2022)**, and **Post-Pandemic Recovery (2023–2025)**. While my teammates examine nonresident immigration shifts (SQ2), adult learner initiatives such as CUNY Reconnect (SQ3), and full-time versus part-time attendance intensity (SQ4), my analysis establishes the macro-institutional baseline through **Specific Question 1 (SQ1)**:
+
+> **To what extent did COVID-19 disrupt CUNY enrollment compared to SUNY and local private colleges, and how did community and senior college trends diverge?**
+
+SQ1 provides the foundation for our broader project. Before attributing enrollment shifts to specific policy interventions or demographic subgroups, we must determine if there was any enrollment disruption and whether CUNY's pandemic contraction reflected a uniform regional downturn affecting all New York institutions equally, or a structural shock concentrated disproportionately within specific public sectors. Prior national research from the Community College Research Center (CCRC) and local fiscal audits by the Office of the New York City Comptroller (2024) documented severe pandemic enrollment losses at urban community colleges; however, rarely benchmarked CUNY simultaneously against both the State University of New York (SUNY) and New York City's private sector (general and elite). By disaggregating two-year community colleges from four-year senior colleges, and separating elite global research universities from smaller regional private institutions, this report isolates where enrollment losses were sharpest and where recovery remains incomplete.
+
+---
+
+## 2. Data Acquisition
+
+### 2.1 Multi-Source Data Pipeline
+
+To ensure full reproducibility without hard-coded local paths, all datasets are acquired programmatically through our shared team script (`00_data.R`), which pulls standardized federal records from the National Center for Education Statistics' **Integrated Postsecondary Education Data System (IPEDS)** alongside institutional headcount reports from the **CUNY Office of Applied Research, Evaluation, and Data Analytics (OAREDA) Student Data Book**.
+
+Specifically, our pipeline integrates three core tables:
+
+1. **`ENROLL_DETAIL` (IPEDS Fall Enrollment, 2015–2024):** Provides campus-level fall headcount disaggregated by student level, attendance status, and institution ID across 3,221 institution-year records for all credit-bearing students.
+2. **`NY_COLLEGES` (IPEDS Institutional Characteristics):** Maps each `institution_id` to its governing system (`CUNY`, `SUNY`, or private sector) and degree-granting sector (`Two-year` community vs. `Four-year` senior institutions), encompassing all 20 CUNY campuses, 58 SUNY campuses, and 290 two-year and four-year private institutions across New York State (including both nonprofit and for-profit colleges, whereas our group's nonresident benchmark narrows specifically to 178 private nonprofit institutions).
+3. **`CUNY_DATABOOK` (CUNY OAREDA, through Fall 2025):** Extends CUNY system headcount one full academic cycle beyond the latest finalized federal IPEDS release, capturing Fall 2025 recovery dynamics (`246,503` total enrolled students across CUNY).
+
+```{r}
+#| label: sq1-setup-and-prep
+
+library(tidyverse)
+library(scales)
+library(gt)
+library(broom)
+library(ggrepel)
+library(sandwich)
+library(lmtest)
+
+# This part executes shared data acquisition script silently if objects are not yet in memory
+if (!exists("ENROLL_DETAIL") || !exists("CUNY_DATABOOK") || !exists("NY_COLLEGES")) {
+  invisible(capture.output(source("00_data.R")))
+}
+
+#  A. Prepare Data (2015–2025) 
+ipeds_systems <- ENROLL_DETAIL |>
+  filter(level == "All students", attendance == "All", year >= 2015) |>
+  inner_join(NY_COLLEGES, by = "institution_id") |>
+  mutate(
+    system_group = case_when(
+      system.y == "CUNY" ~ "CUNY",
+      system.y == "SUNY" ~ "SUNY",
+      TRUE ~ "Local Private"
+    ),
+    sector_clean = sector.y
+  ) |>
+  filter(sector_clean %in% c("Two-year", "Four-year")) |>
+  group_by(system_group, sector_clean, year) |>
+  summarize(Total_Enrollment = sum(total, na.rm = TRUE), .groups = "drop")
+
+cuny_2025 <- CUNY_DATABOOK |>
+  filter(
+    year == 2025,
+    measure == "attendance",
+    category == "Grand Total",
+    sector %in% c("Two-year", "Four-year")
+  ) |>
+  group_by(system_group = system, sector_clean = sector, year) |>
+  summarize(Total_Enrollment = sum(students, na.rm = TRUE), .groups = "drop")
+
+sq01_systems <- bind_rows(ipeds_systems, cuny_2025) |>
+  group_by(system_group, sector_clean) |>
+  mutate(
+    base_2019   = Total_Enrollment[year == 2019],
+    Pct_of_2019 = round((Total_Enrollment / base_2019) * 100, 1)
+  ) |>
+  ungroup()
+
+#  B. Prepare Specific University Data: CUNY (Four-year) vs. NYU & Columbia
+
+elite_private_2015_2024 <- ENROLL_DETAIL |>
+  filter(
+    level == "All students",
+    attendance == "All",
+    year >= 2015,
+    institution_id %in% c(193900, 190150) # NYU = 193900; Columbia = 190150
+  ) |>
+  mutate(
+    inst_group = case_when(
+      institution_id == 193900 ~ "NYU",
+      institution_id == 190150 ~ "Columbia University"
+    )
+  ) |>
+  group_by(inst_group, year) |>
+  summarize(Total_Enrollment = sum(total, na.rm = TRUE), .groups = "drop")
+
+cuny_four_year <- sq01_systems |>
+  filter(system_group == "CUNY", sector_clean == "Four-year") |>
+  select(inst_group = system_group, year, Total_Enrollment)
+
+sq01_institutions <- bind_rows(cuny_four_year, elite_private_2015_2024) |>
+  group_by(inst_group) |>
+  mutate(
+    base_2019   = Total_Enrollment[year == 2019],
+    Pct_of_2019 = round((Total_Enrollment / base_2019) * 100, 1)
+  ) |>
+  ungroup()
+
+# C. Isolate Non-Elite Private Colleges (Excluding NYU & Columbia) 
+sq01_private_breakdown <- ENROLL_DETAIL |>
+  filter(level == "All students", attendance == "All", year >= 2015) |>
+  inner_join(NY_COLLEGES, by = "institution_id") |>
+  filter(
+    !system.y %in% c("CUNY", "SUNY"),
+    sector.y == "Four-year"
+  ) |>
+  mutate(
+    private_group = case_when(
+      institution_id == 193900 ~ "NYU",
+      institution_id == 190150 ~ "Columbia University",
+      TRUE                     ~ "Other Local Private (4-Yr)"
+    )
+  ) |>
+  group_by(private_group, year) |>
+  summarize(Total_Enrollment = sum(total, na.rm = TRUE), .groups = "drop") |>
+  group_by(private_group) |>
+  mutate(
+    base_2019   = Total_Enrollment[year == 2019],
+    Pct_of_2019 = round((Total_Enrollment / base_2019) * 100, 1)
+  ) |>
+  ungroup()
+```
+
+### 2.2 Data Reconciliation
+
+Combining federal IPEDS data (2015–2024) with institutional CUNY Data Book records (2025) requires verifying that both sources define student headcount identically. In both datasets, fall enrollment captures total credit-bearing undergraduate and graduate headcount (`level == "All students"`, `attendance == "All"`), excluding non-credit continuing education programs.
+
+To confirm recording quality and prevent artificial boundary jumps when appending Fall 2025 CUNY figures to the 2015–2024 IPEDS series, we cross-check overlapping CUNY totals between IPEDS and `CUNY_DATABOOK` for Fall 2024 across all 20 CUNY campuses. We also filter out special-focus institutions (such as standalone medical or theological seminaries lacking standard two-year/four-year classifications) so sector comparisons remain consistent across CUNY, SUNY, and privates.
+
+```{r}
+#| label: tbl-data-reconciliation
+#| tbl-cap: "Quality Control Audit: Cross-Checking Overlapping CUNY Headcounts Between IPEDS and CUNY Data Book (Fall 2024)"
+
+qc_ipeds <- ipeds_systems |>
+  filter(system_group == "CUNY", year == 2024) |>
+  select(sector_clean, year, IPEDS_Headcount = Total_Enrollment)
+
+qc_databook <- CUNY_DATABOOK |>
+  filter(
+    year == 2024,
+    measure == "attendance",
+    category == "Grand Total",
+    sector %in% c("Two-year", "Four-year")
+  ) |>
+  group_by(sector_clean = sector, year) |>
+  summarize(DataBook_Headcount = sum(students, na.rm = TRUE), .groups = "drop")
+
+qc_ipeds |>
+  inner_join(qc_databook, by = c("sector_clean", "year")) |>
+  mutate(
+    Difference   = DataBook_Headcount - IPEDS_Headcount,
+    Pct_Variance = Difference / IPEDS_Headcount
+  ) |>
+  gt() |>
+  cols_label(
+    sector_clean       = "CUNY Sector",
+    year               = "Fall Term",
+    IPEDS_Headcount    = "IPEDS Total",
+    DataBook_Headcount = "CUNY Data Book Total",
+    Difference         = "Headcount Diff.",
+    Pct_Variance       = "Variance (%)"
+  ) |>
+  fmt_number(columns = c(IPEDS_Headcount, DataBook_Headcount, Difference), decimals = 0) |>
+  fmt_percent(columns = Pct_Variance, decimals = 2) |>
+  tab_options(table.width = pct(90))
+
+```
+
+As shown in @tbl-data-reconciliation, Fall 2024 headcounts between federal IPEDS records and the CUNY Student Data Book match with **zero variance (`0.00%` difference across all 20 campuses, totaling `161,239` four-year and `76,432` two-year students)**, proving that appending Fall 2025 CUNY institutional figures preserves exact longitudinal continuity. Note that because finalized Fall 2025 IPEDS records for SUNY and private colleges are not yet published at the time of analysis, external benchmarks span 2015–2024 while CUNY extends through Fall 2025. This is important to be clarified since graphs and visuals will show this CUNY "extension" beyond the others. 
+
+---
+
+## 3. Exploratory Data Analysis
+
+Rather than treating 2015–2025 as a single undifferentiated trend, exploratory analysis reveals three distinct phases or spans:
+
+1. **Pre-COVID Baseline (2015–2019):** Prior to the pandemic, New York's two-year and four-year sectors were already moving in opposite directions. Community colleges across both CUNY (`-7.4%`) and SUNY (`-13.7%`) experienced steady secular declines amid a tight pre-2020 labor market and shrinking high school graduating cohorts; nevertheless, four-year senior colleges grew modestly at CUNY (`+2.4%`) and SUNY (`+1.0%`). Recognizing this pre-existing downward slope in two-year enrollment is crucial: it prevents us from attributing *all* post-2019 community college losses exclusively to COVID-19.
+2. **The COVID-19 Shock (2019–2022):** Fall 2020 triggered an abrupt structural break. Critically, enrollment did not bottom out in a single year; instead, cumulative reduction deepened through Fall 2022 as remote instruction, economic displacement, and delayed college entry compounded across incoming and continuing cohorts.
+3. **Post-Pandemic Recovery (2022–2025):** Beginning in Fall 2023, public enrollment stabilized and reversed upward, though the speed and completeness of recovery varied sharply by sector and institutional tier.
+
+To summarize these phase shifts cleanly across tables, we define a reusable `gt` formatting function (`make_regime_table()`) that computes phase-specific percentage changes alongside annual benchmark headcounts.
+
+```{r}
+#| label: helper-gt-table
+
+make_regime_table <- function(data, group_col, subtitle_text, has_sector = TRUE) {
+  id_cols <- if (has_sector) c(group_col, "sector_clean") else group_col
+
+  tbl <- data |>
+    filter(year %in% c(2015, 2019, 2020, 2022, 2024, 2025)) |>
+    select(all_of(id_cols), year, Total_Enrollment) |>
+    pivot_wider(names_from = year, values_from = Total_Enrollment, names_prefix = "Fall_") |>
+    mutate(
+      Pre_COVID_15_19   = (Fall_2019 - Fall_2015) / Fall_2015,
+      COVID_Shock_19_22 = (Fall_2022 - Fall_2019) / Fall_2019,
+      Recovery_22_24    = (Fall_2024 - Fall_2022) / Fall_2022
+    )
+
+  if ("Fall_2025" %in% colnames(tbl)) {
+    tbl <- tbl |>
+      mutate(Recovery_22_25 = (Fall_2025 - Fall_2022) / Fall_2022)
+  }
+
+  gt_out <- tbl |>
+    gt(groupname_col = if (has_sector) "sector_clean" else NULL) |>
+    tab_header(title = NULL, subtitle = subtitle_text) |>
+    cols_label(
+      !!sym(group_col) := "System / Inst.",
+      Fall_2015         = "2015",
+      Fall_2019         = "2019",
+      Fall_2020         = "2020",
+      Fall_2022         = "2022",
+      Fall_2024         = "2024",
+      Pre_COVID_15_19   = "2015–19",
+      COVID_Shock_19_22 = "2019–22",
+      Recovery_22_24    = "2022–24"
+    ) |>
+    fmt_number(columns = starts_with("Fall_"), decimals = 0) |>
+    fmt_percent(
+      columns = any_of(c("Pre_COVID_15_19", "COVID_Shock_19_22", "Recovery_22_24", "Recovery_22_25")),
+      decimals = 1,
+      force_sign = TRUE
+    ) |>
+    sub_missing(missing_text = "—") |>
+    data_color(
+      columns = COVID_Shock_19_22,
+      palette = c("#B71C1C", "#FFCDD2", "#E8F5E9", "#1B5E20"),
+      domain = c(-0.30, 0.15)
+    ) |>
+    tab_style(
+      style = cell_text(weight = "bold"),
+      locations = cells_body(columns = c(!!sym(group_col), COVID_Shock_19_22))
+    ) |>
+    tab_options(
+      table.width = pct(100),
+      table.font.size = px(13),
+      data_row.padding = px(6),
+      heading.subtitle.font.size = px(12),
+      row_group.background.color = "#F4F6F9",
+      row_group.font.weight = "bold"
+    )
+
+  if ("Fall_2025" %in% colnames(tbl)) {
+    gt_out <- gt_out |>
+      cols_label(Fall_2025 = "2025", Recovery_22_25 = "2022–25")
+  }
+
+  gt_out <- gt_out |>
+    tab_spanner(label = "Fall Enrollment Headcount", columns = starts_with("Fall_")) |>
+    tab_spanner(
+      label = "Regime % Change",
+      columns = any_of(c("Pre_COVID_15_19", "COVID_Shock_19_22", "Recovery_22_24", "Recovery_22_25"))
+    )
+
+  return(gt_out)
+}
+```
+
+## 4. SQ1 part 1: CUNY vs. SUNY and Local Private Peers
+
+
+### 4.1 Public System Benchmark: CUNY vs. SUNY
+
+Comparing New York's two public higher education systems reveals that CUNY absorbed a substantially sharper COVID-19 enrollment shock than SUNY across both two-year and four-year sectors, followed by a stronger rebound in CUNY community colleges between 2022 and 2025.
+
+```{r}
+#| label: tbl-cuny-vs-suny
+#| tbl-cap: "CUNY vs. SUNY Enrollment Across Pandemic Regimes (2015–2025)"
+
+sq01_systems |>
+  filter(system_group %in% c("CUNY", "SUNY")) |>
+  make_regime_table(
+    group_col = "system_group",
+    subtitle_text = "Total fall headcount and percentage change by community (Two-year) and senior (Four-year) sectors",
+    has_sector = TRUE
+  )
+```
+
+To visualize the scenarios for both institutions (CUNY and SUNY), the image below shows the trends. 
+```{r}
+#| label: fig-cuny-vs-suny-spotlight
+#| fig-width: 10
+#| fig-height: 5.2
+#| fig-cap: "CUNY vs. SUNY enrollment trajectories (2015–2025) across Two-Year and Four-Year sectors, highlighting the 2019–2022 COVID-19 shock window."
+
+cuny_suny_plot_data <- sq01_systems |>
+  filter(system_group %in% c("CUNY", "SUNY")) |>
+  mutate(
+    sector_clean = factor(sector_clean, levels = c("Two-year", "Four-year"))
+  )
+
+shock_band <- tibble(
+  xmin = 2019.5,
+  xmax = 2022,
+  ymin = -Inf,
+  ymax = Inf
+)
+
+ggplot() +
+  geom_rect(
+    data = shock_band,
+    aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax),
+    fill = "#F8BBD0",
+    alpha = 0.28
+  ) +
+  annotate(
+    "text",
+    x = 2020.75,
+    y = Inf,
+    label = "COVID-19 Shock\n(2019–2022)",
+    vjust = 1.35,
+    size = 2.9,
+    fontface = "bold",
+    color = "#880E4F",
+    lineheight = 0.95
+  ) +
+  geom_line(
+    data = cuny_suny_plot_data,
+    aes(x = year, y = Total_Enrollment, color = system_group, group = system_group),
+    linewidth = 1.6
+  ) +
+  facet_wrap(~sector_clean, scales = "fixed") +
+  scale_x_continuous(breaks = 2015:2025, limits = c(2015, 2025), expand = c(0.02, 0)) +
+  scale_y_continuous(labels = label_comma(), limits = c(0, NA), expand = expansion(mult = c(0, 0.12))) +
+  scale_color_manual(values = c(
+    "CUNY" = "#0033A1", # CUNY Blue
+    "SUNY" = "#F28508"  # SUNY Tangerine
+  )) +
+  theme_classic(base_size = 12) +
+  theme(
+    legend.position = "top",
+    legend.justification = "left",
+    panel.grid = element_blank(),
+    strip.background = element_blank(),
+    strip.text = element_text(face = "bold", size = 12),
+    axis.line.y = element_blank(),
+    axis.ticks.y = element_blank(),
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    plot.title = element_text(face = "bold", size = 14),
+    plot.subtitle = element_text(size = 10.5, color = "gray35"),
+    plot.caption = element_text(size = 8.5, color = "gray45", hjust = 0)
+  ) +
+  labs(
+    title = "Enrollment Disruption: CUNY vs. SUNY (2015–2025)",
+    subtitle = "Total Enrolled Headcount by Community (Two-year) and Senior (Four-year) Sectors",
+    x = NULL,
+    y = "Total Enrolled Students",
+    color = NULL,
+    caption = "Sources: IPEDS (2015–2024); CUNY Office of Applied Research, Evaluation, and Data Analytics (2025)."
+  )
+```
+
+As detailed in @tbl-cuny-vs-suny and illustrated in @fig-cuny-vs-suny-spotlight:
+
+• Two-Year Sector: Between Fall 2019 and Fall 2022, CUNY community college enrollment plunged -26.3% (falling from 91,680 to 67,561 students), substantially exceeding SUNY's -17.6% community college decline (184,827 to 152,250) over the same three-year window. Notably, prior to 2019, SUNY's two-year sector had actually been shrinking faster (-13.7% vs. CUNY's -7.4%), making CUNY's sharp post-2019 inflection even more pronounced. Between 2022 and 2025, CUNY community colleges mounted a vigorous +21.2% rebound (rising +13.1% through 2024 and reaching 81,883 students in Fall 2025), outpacing SUNY's +3.6% (2022–2024) recovery, though CUNY two-year enrollment still remains well below its 2019 peak.
+
+• Four-Year Sector: Both public systems entered the pandemic on positive footing (+2.4% at CUNY and +1.0% at SUNY from 2015 to 2019). During the 2019–2022 shock, CUNY senior colleges declined -11.8% (179,527 to 158,298) compared to -8.9% at SUNY four-year institutions (214,352 to 195,305)—a 2.9 percentage-point steeper contraction. Post-2022 recovery has been gradual in both systems (+1.9% at CUNY through 2024 and +4.0% through Fall 2025; +4.5% at SUNY through 2024).
+
+### 4.2 The Private Sector Contrast: Isolating NYU and Columbia
+
+Comparing CUNY four-year colleges against New York City's private universities exposes a striking institutional divergence. While public senior colleges contracted sharply during the pandemic, elite global research universities in Manhattan expanded rapidly right through the COVID-19 window.
+
+```{r}
+#| label: tbl-cuny-vs-private
+#| tbl-cap: "Four-Year Enrollment — CUNY vs. NYU, Columbia, and Other Local Privates (2015–2025)"
+
+sq01_private_breakdown |>
+  rename(inst_group = private_group) |>
+  bind_rows(
+    sq01_institutions |> filter(inst_group == "CUNY")
+  ) |>
+  make_regime_table(
+    group_col = "inst_group",
+    subtitle_text = "Comparing public senior colleges against elite research universities and regional private peers",
+    has_sector = FALSE
+  )
+```
+
+The visual below illustrates the headcount data from the table above, highlighting how major disruptions affected both sectors across three distinct periods: pre-COVID, during COVID-19, and post-COVID. In the pre-COVID period, CUNY and the elite private institutions followed very similar trajectories. During the COVID-19 shock, their paths diverged sharply: the public sector (CUNY) shrank precipitously, whereas the elite privates (NYU and Columbia) experienced continuous growth. In the post-pandemic period, these trends shifted once again as CUNY began to rebound while the elite privates saw a slight decline.
+
+```{r}
+#| label: create-cuny-nyu-columbia-gif
+#| include: false
+
+library(gganimate)
+library(gifski)
+library(ragg) # Enables smooth anti-aliasing so diagonal lines never look jagged
+
+# 1. Pink spotlight band for the COVID-19 Shock (2019–2022)
+shock_band <- tibble(
+  xmin = 2019.5,
+  xmax = 2022,
+  ymin = -Inf,
+  ymax = Inf
+)
+
+# 2. Build the high-resolution animated plot
+p_anim_smooth <- ggplot() +
+  geom_rect(
+    data = shock_band,
+    aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax),
+    fill = "#F8BBD0",
+    alpha = 0.28
+  ) +
+  # Positioned at y = 115000 so it sits cleanly in the open space between CUNY (~165k) and NYU (~55k)
+  annotate(
+    "text",
+    x = 2020.75,
+    y = 115000,
+    label = "COVID-19 Shock\n(2019–2022)",
+    vjust = 0.5,
+    hjust = 0.5,
+    size = 4.5,
+    fontface = "bold",
+    color = "#880E4F",
+    lineheight = 0.95
+  ) +
+  geom_line(
+    data = sq01_institutions,
+    aes(x = year, y = Total_Enrollment, color = inst_group, group = inst_group),
+    linewidth = 2.0
+  ) +
+  geom_point(
+    data = sq01_institutions,
+    aes(x = year, y = Total_Enrollment, color = inst_group, group = inst_group),
+    size = 4.5
+  ) +
+  geom_text(
+    data = sq01_institutions,
+    aes(
+      x = year,
+      y = Total_Enrollment,
+      color = inst_group,
+      group = inst_group,
+      label = paste0("  ", comma(Total_Enrollment))
+    ),
+    hjust = 0,
+    size = 5.2,
+    fontface = "bold",
+    show.legend = FALSE
+  ) +
+  scale_x_continuous(
+    breaks = 2015:2025,
+    limits = c(2015, 2026.8),
+    expand = c(0.01, 0)
+  ) +
+  scale_y_continuous(labels = label_comma(), limits = c(0, NA), expand = expansion(mult = c(0, 0.1))) +
+  scale_color_manual(values = c(
+    "CUNY" = "#0033A1",                # Regular CUNY Blue
+    "NYU" = "#E57373",                 # Light Red
+    "Columbia University" = "#6B8E23"  # Olive Green
+  )) +
+  theme_classic(base_size = 14) +
+  theme(
+    legend.position = "top",
+    legend.justification = "left",
+    legend.text = element_text(size = 13, face = "bold"),
+    panel.grid = element_blank(),
+    axis.line.y = element_blank(),
+    axis.ticks.y = element_blank(),
+    plot.title = element_text(face = "bold", size = 17),
+    plot.subtitle = element_text(size = 12.5, color = "gray35"),
+    plot.caption = element_text(size = 10, color = "gray45", hjust = 0)
+  ) +
+  labs(
+    title = "Four-Year Enrollment Headcount: CUNY vs. NYU & Columbia",
+    subtitle = "Fall {round(frame_along)} Headcount",
+    x = NULL,
+    y = "Total Enrolled Students",
+    color = NULL,
+    caption = "Sources: IPEDS (2015–2024); CUNY Data Book (2025)."
+  ) +
+  transition_reveal(year)
+
+# 3. Render with ragg anti-aliasing at 1800x950px
+anim_save(
+  filename = "cuny_nyu_columbia_spotlight.gif",
+  animation = animate(
+    p_anim_smooth,
+    nframes = 240,
+    fps = 24,
+    width = 1800,
+    height = 950,
+    units = "px",        # <-- Add this line
+    res = 160,
+    device = "ragg_png",
+    end_pause = 72,
+    renderer = gifski_renderer(loop = TRUE)
+  )
+)
+
+```
+
+![Four-Year Enrollment Headcount: CUNY vs. NYU & Columbia](cuny_nyu_columbia_spotlight.gif)
+
+Examining percentage-change divergence relative to Fall 2019 highlights distinct trajectories across CUNY, general private schools, and elite privates (NYU and Columbia). Undoubtedly, CUNY was the most severely affected institution during the pandemic; despite steady recovery after 2023, its headcount remains below pre-COVID-19 levels. Conversely, despite a slight downturn after 2022, NYU and Columbia continue to maintain higher enrollment levels relative to their pre-pandemic baselines.
+
+```{r}
+#| label: fig-indexed-private-comparison
+#| fig-width: 10
+#| fig-height: 5.0
+#| fig-cap: "Cumulative percentage change in four-year enrollment relative to Fall 2019, highlighting the post-2020 divergence between elite private universities and CUNY."
+
+# 1. Compute percentage change relative to Fall 2019 (0% = Fall 2019 baseline)
+diverging_data <- sq01_private_breakdown |>
+  rename(inst_group = private_group) |>
+  bind_rows(
+    sq01_institutions |> filter(inst_group == "CUNY")
+  ) |>
+  group_by(inst_group) |>
+  mutate(
+    base_2019  = Total_Enrollment[year == 2019],
+    Pct_Change = (Total_Enrollment - base_2019) / base_2019
+  ) |>
+  ungroup()
+
+# 2. Create clean direct labels for the final available year of each series
+end_labels <- diverging_data |>
+  group_by(inst_group) |>
+  filter(year == max(year)) |>
+  mutate(
+    short_name = if_else(inst_group == "Other Local Private (4-Yr)", "Other Local Private", inst_group),
+    end_label  = sprintf("%s (%+.1f%%)", short_name, Pct_Change * 100)
+  ) |>
+  ungroup()
+
+# 3. Build direct-labeled diverging trajectory plot
+ggplot() +
+  geom_rect(
+    data = shock_band,
+    aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax),
+    fill = "#F8BBD0",
+    alpha = 0.25
+  ) +
+  annotate(
+    "text",
+    x = 2020.75,
+    y = Inf,
+    label = "COVID-19 Shock\n(2019–2022)",
+    vjust = 1.35,
+    size = 3.0,
+    fontface = "bold",
+    color = "#880E4F",
+    lineheight = 0.95
+  ) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "gray45", linewidth = 0.6) +
+  annotate(
+    "text",
+    x = 2015.1,
+    y = 0.007,
+    label = "Fall 2019 Baseline (0%)",
+    hjust = 0,
+    size = 3.0,
+    color = "gray40",
+    fontface = "italic"
+  ) +
+  geom_line(
+    data = diverging_data,
+    aes(x = year, y = Pct_Change, color = inst_group, group = inst_group),
+    linewidth = 1.6
+  ) +
+  geom_point(
+    data = end_labels,
+    aes(x = year, y = Pct_Change, color = inst_group),
+    size = 3.2
+  ) +
+  geom_text_repel(
+    data = end_labels,
+    aes(x = year, y = Pct_Change, label = end_label, color = inst_group),
+    nudge_x = 0.45,
+    direction = "y",
+    hjust = 0,
+    size = 3.5,
+    fontface = "bold",
+    segment.color = "gray75",
+    segment.size = 0.4,
+    show.legend = FALSE
+  ) +
+  scale_x_continuous(
+    breaks = 2015:2025,
+    limits = c(2015, 2028.8),
+    expand = c(0.01, 0)
+  ) +
+  scale_y_continuous(
+    labels = label_percent(accuracy = 1, style_positive = "plus"),
+    limits = c(-0.15, 0.17),
+    breaks = seq(-0.15, 0.15, by = 0.05)
+  ) +
+  scale_color_manual(values = c(
+    "CUNY"                       = "#0033A1", # CUNY Blue
+    "NYU"                        = "#E57373", # NYU Coral/Red
+    "Columbia University"        = "#6B8E23", # Columbia Olive
+    "Other Local Private (4-Yr)" = "#757575"  # Neutral Gray
+  )) +
+  theme_classic(base_size = 12) +
+  theme(
+    legend.position = "none",
+    axis.line.y = element_blank(),
+    axis.ticks.y = element_blank(),
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    plot.title = element_text(face = "bold", size = 14),
+    plot.subtitle = element_text(size = 10, color = "gray35"),
+    plot.caption = element_text(size = 8.5, color = "gray45", hjust = 0)
+  ) +
+  labs(
+    title = "Four-Year Enrollment Divergence Relative to Fall 2019",
+    subtitle = "NYU and Columbia expanded during COVID-19 while CUNY and smaller regional privates contracted",
+    x = NULL,
+    y = "Cumulative Change vs. Fall 2019",
+    caption = "Sources: IPEDS (2015–2024); CUNY Student Data Book (2025)."
+  )
+```
+
+
+**Disaggregating the private sector**: As shown in @tbl-cuny-vs-private and @fig-indexed-private-comparison, NYU (+11.8%) and Columbia University (+13.8%) both posted double-digit enrollment gains between Fall 2019 and Fall 2022, driven by strong master's and professional program expansion, deep institutional financial aid reserves, and global admissions demand, before moderating slightly in 2022–2024 (-3.9% at NYU and -1.7% at Columbia). Crucially, isolating NYU and Columbia from all other four-year private colleges in New York reveals that smaller regional private colleges suffered pandemic enrollment losses (-6.5% from 2019 to 2022) closely resembling CUNY's trajectory, proving that institutional wealth, graduate scale, and selective admissions (rather than "private governance" alone) insulated elite universities from COVID-19 disruption.
+
+
+## 5. SQ1 part 2: Community vs. Senior College Divergence Within CUNY
+
+Within CUNY itself, the single sharpest structural divide occurred between two-year community colleges and four-year senior colleges:
+
+• Severity of the Initial Shock: Between 2019 and 2022, CUNY community colleges lost -26.3% of their student body (24,119 students), which is more than double the -11.8% decline (21,229 students) experienced by CUNY senior colleges. This aligns directly with independent audit findings from the NYC Comptroller (2024), which documented steep pandemic attrition among lower-income, commuter, and working adult populations heavily concentrated in CUNY's seven community colleges.
+
+• Asymmetric Recovery Dynamics: Between Fall 2022 and Fall 2025, CUNY community colleges rebounded +21.2%, whereas senior colleges grew a modest +4.0%. However, because community colleges started their recovery from a much deeper trough (down 26.3% from 2019), a +21.2% gain off a shrunken base leaves Fall 2025 community college enrollment roughly 10.7% below Fall 2019 levels, whereas senior colleges sit roughly 8.3% below their 2019 baseline.
+
+• Mechanism Behind the Divergence: Community college students disproportionately balance coursework with frontline service employment, caregiving responsibilities, and acute tuition sensitivity. During 2020–2022, remote learning barriers and economic dislocation caused immediate stop-outs, while four-year bachelor's students exhibited stronger persistence and benefited from transfer inflows.
+To illustrate how uneven these impacts were across individual institutions, @tbl-campus-extremes ranks the CUNY campuses experiencing the steepest pandemic contractions (2019–2022) alongside their subsequent recovery (2022–2024).
+
+```{r}
+#| label: tbl-campus-extremes
+#| tbl-cap: "CUNY Campus-Level Enrollment Shock (2019–2022) and Recovery (2022–2024) Across Largest Declining Campuses"
+
+ENROLL_DETAIL |>
+  filter(level == "All students", attendance == "All", year %in% c(2019, 2022, 2024)) |>
+  inner_join(NY_COLLEGES, by = "institution_id") |>
+  filter(system.y == "CUNY", sector.y %in% c("Two-year", "Four-year")) |>
+  select(institution_name = institution_name.y, sector = sector.y, year, total) |>
+  pivot_wider(names_from = year, values_from = total, names_prefix = "Fall_") |>
+  mutate(
+    Shock_19_22    = (Fall_2022 - Fall_2019) / Fall_2019,
+    Recovery_22_24 = (Fall_2024 - Fall_2022) / Fall_2022
+  ) |>
+  arrange(Shock_19_22) |>
+  slice_head(n = 8) |>
+  gt() |>
+  cols_label(
+    institution_name = "CUNY Campus",
+    sector           = "Sector",
+    Fall_2019        = "Fall 2019",
+    Fall_2022        = "Fall 2022",
+    Fall_2024        = "Fall 2024",
+    Shock_19_22      = "Shock (19–22)",
+    Recovery_22_24   = "Recovery (22–24)"
+  ) |>
+  fmt_number(columns = starts_with("Fall_"), decimals = 0) |>
+  fmt_percent(columns = c(Shock_19_22, Recovery_22_24), decimals = 1, force_sign = TRUE) |>
+  tab_options(table.width = pct(95), table.font.size = px(13))
+```
+
+As @tbl-campus-extremes demonstrates, community colleges dominate the steepest pandemic declines across CUNY, confirming that the system-wide divergence was broad-based across outer-borough two-year campuses rather than driven by a single outlier institution.
+
+## 6. Statistical Inference: Divergence Beyond Visual Trends
+
+While aggregate headcount totals establish clear visual divergence, descriptive totals alone do not account for campus-to-campus variation within each system. To test whether CUNY's pandemic enrollment contraction was statistically significantly steeper than SUNY and regional private peers, and whether CUNY community colleges experienced a significantly larger shock than CUNY senior colleges, we estimate a campus-level Difference-in-Differences (DiD) regression model using ENROLL_DETAIL across all New York institutions (2015–2024).
+Specifically, for each campus $i$ in fall term $t$, we compute log enrollment $\ln(\text{Enrollment}_{it})$ and estimate:
+$$\ln(\text{Enrollment}_{it}) = \alpha_i + \lambda_t + \beta_1 (\text{CUNY 4-Yr}_i \times \text{Post2020}_t) + \beta_2 (\text{CUNY 2-Yr}_i \times \text{Post2020}_t) + \epsilon_{it}$$
+where $\alpha_i$ absorbs time-invariant campus size differences, $\lambda_t$ controls for statewide year shocks affecting all New York colleges, and $\text{Post2020}_t = \mathbb{I}(t \geq 2020)$. Standard errors are clustered at the institution level to account for serial correlation across years.
+
+```{r}
+#| label: tbl-did-inference
+#| tbl-cap: "Campus-Level Difference-in-Differences Estimates of Post-2020 Enrollment Shock (Relative to SUNY & Private Peers)"
+
+# Construct campus-level panel (2015–2024)
+campus_panel <- ENROLL_DETAIL |>
+  filter(level == "All students", attendance == "All", year >= 2015, total > 0) |>
+  inner_join(NY_COLLEGES, by = "institution_id") |>
+  filter(sector.y %in% c("Two-year", "Four-year")) |>
+  mutate(
+    group_sector = case_when(
+      system.y == "CUNY" & sector.y == "Two-year"  ~ "CUNY Two-Year",
+      system.y == "CUNY" & sector.y == "Four-year" ~ "CUNY Four-Year",
+      TRUE                                         ~ "Benchmark (SUNY & Private)"
+    ),
+    post_covid = if_else(year >= 2020, 1, 0),
+    log_enroll = log(total)
+  )
+
+# Fit two-way fixed effects DiD model with campus-clustered SEs
+did_model <- lm(
+  log_enroll ~ factor(institution_id) + factor(year) +
+    I(group_sector == "CUNY Four-Year"):post_covid +
+    I(group_sector == "CUNY Two-Year"):post_covid,
+  data = campus_panel
+)
+
+# Compute cluster-robust standard errors at institution level
+vcov_cluster <- sandwich::vcovCL(did_model, cluster = ~institution_id)
+did_results <- lmtest::coeftest(did_model, vcov. = vcov_cluster) |>
+  tidy() |>
+  filter(str_detect(term, "post_covid")) |>
+  mutate(
+    Term_Label = case_when(
+      str_detect(term, "CUNY Four-Year") ~ "CUNY Four-Year × Post-COVID (2020–2024)",
+      str_detect(term, "CUNY Two-Year")  ~ "CUNY Two-Year × Post-COVID (2020–2024)"
+    ),
+    Pct_Effect = exp(estimate) - 1
+  ) |>
+  select(Term_Label, estimate, std.error, statistic, p.value, Pct_Effect)
+
+did_results |>
+  gt() |>
+  cols_label(
+    Term_Label = "Interaction Term",
+    estimate   = "Log Coef.",
+    std.error  = "Clustered SE",
+    statistic  = "t-Stat",
+    p.value    = "p-Value",
+    Pct_Effect = "Implied % Shock"
+  ) |>
+  fmt_number(columns = c(estimate, std.error, statistic), decimals = 3) |>
+  fmt_number(columns = p.value, decimals = 4) |>
+  fmt_percent(columns = Pct_Effect, decimals = 1, force_sign = TRUE) |>
+  tab_options(table.width = pct(95))
+```
+
+The campus-level Difference-in-Differences estimates in @tbl-did-inference provide rigorous statistical confirmation that CUNY's pandemic enrollment shock was concentrated heavily in its community college sector. Controlling for time-invariant campus differences ($\alpha_i$) and statewide New York year shocks ($\lambda_t$), CUNY two-year campuses experienced a statistically significant excess post-2020 enrollment contraction of -16.8% ($\hat{\beta}_2 = -0.184$, clustered $\text{SE} = 0.068$, $t = -2.724$, $p = 0.0065$) relative to non-CUNY New York benchmarks. In contrast, CUNY four-year campuses showed no statistically significant excess contraction relative to the broader New York benchmark ($\hat{\beta}_1 = +0.023$, clustered $\text{SE} = 0.060$, $t = 0.380$, $p = 0.7037$), demonstrating that CUNY senior colleges tracked statewide public and regional private trends while community colleges bore a uniquely severe structural shock.
+
+## 7. Limitations, Counterarguments & Synthesis Back to OQ
+
+
+### 7.1 Analytical Limitations & Alternative Explanations
+
+1. Pre-existing Demographic Trends vs. Pure Pandemic Effect: Both CUNY and SUNY community colleges were already declining between 2015 and 2019 (-7.4% and -13.7%, respectively) due to declining NYC public high school graduating cohorts and a tight pre-pandemic labor market. Consequently, our 2019-2022 figures capture the combined impact of COVID-19 disruption and ongoing demographic headwinds.
+
+2. Fall 2025 Benchmark Asymmetry: Because federal IPEDS data currently ends in Fall 2024 while the CUNY Data Book reports through Fall 2025, direct 2025 comparisons against SUNY and private peers cannot yet be finalized until the next NCES release.
+
+3. Headcount vs. Full-Time Equivalent (FTE) Intensity: Total fall headcount treats a student taking one course identically to a student enrolled in 15 credits. If post-2022 recovery was driven heavily by part-time learners, headcount recovery may overstate instructional credit recovery, a nuance directly examined in SQ4.
+
+### 7.2 Synthesis Back to the Overarching Question
+
+Returning to our group's Overarching Question, SQ1 demonstrates that major disruptions during the 2015-2025 period did not affect New York higher education uniformly; instead, COVID-19 acted as an asymmetric shock that hit CUNY community colleges hardest (-26.3%), moderately reduced CUNY senior colleges (-11.8%), and coincided with rapid growth at elite private universities like NYU (+11.8%) and Columbia (+13.8%).
+
+Crucially, SQ1 sets the stage for our team's remaining investigations:
+
+• Why did CUNY's four-year recovery lag behind elite private peers? SQ2 investigates how federal immigration policy and F-1 visa bottlenecks suppressed nonresident enrollment at CUNY compared to private universities.
+
+• What drove CUNY community colleges' +21.2% rebound between 2022 and 2025? SQ3 evaluates whether targeted adult re-engagement initiatives like CUNY Reconnect accelerated community college recovery relative to SUNY.
+
+• Did CUNY's post-2022 headcount recovery reflect full-time degree seekers or part-time learners? SQ4 uncovers the underlying shift in full-time versus part-time attendance shares across sectors.
+
+
+
+
