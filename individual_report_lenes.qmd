@@ -30,7 +30,7 @@ To answer this question, our group divided the 2015-2025 period in three distinc
 
 > **To what extent did COVID-19 disrupt CUNY enrollment compared to SUNY and local private colleges, and how did community and senior college trends diverge?**
 
-SQ1 provides the foundation for our broader project. Before attributing enrollment shifts to specific policy interventions or demographic subgroups, we must determine if there was any enrollment disruption and whether CUNY's pandemic contraction reflected a uniform regional downturn affecting all New York institutions equally, or a structural shock concentrated disproportionately within specific public sectors. Local fiscal audits by the Office of the New York City Comptroller (2024) documented severe pandemic enrollment losses at urban community colleges; that and some other research have been completed, however, rarely benchmarked CUNY simultaneously against both the State University of New York (SUNY) and New York City's private sector (general and elite). By disaggregating two-year community colleges from four-year senior colleges, and separating elite global research universities from smaller regional private institutions, this report isolates where enrollment losses were sharpest and where recovery remains incomplete.
+SQ1 provides the foundation for our broader project. Before attributing enrollment shifts to specific policy interventions or demographic subgroups, we must determine if there was any enrollment disruption and whether CUNY's pandemic contraction reflected a uniform regional downturn affecting all New York institutions equally, or a structural shock concentrated disproportionately within specific public sectors. By disaggregating two-year community colleges from four-year senior colleges, and separating elite global research universities from smaller regional private institutions, this report isolates where enrollment losses were sharpest and where recovery remains incomplete.
 
 ---
 
@@ -196,7 +196,7 @@ qc_ipeds |>
 
 ```
 
-As shown in @tbl-data-reconciliation, Fall 2024 headcounts between federal IPEDS records and the CUNY Student Data Book match with **zero variance (`0.00%` difference across all 20 campuses, totaling `161,239` four-year and `76,432` two-year students)**, proving that appending Fall 2025 CUNY institutional figures preserves exact longitudinal continuity. Note that because finalized Fall 2025 IPEDS records for SUNY and private colleges are not yet published at the time of analysis, external benchmarks span 2015–2024 while CUNY extends through Fall 2025. This is important to be clarified since graphs and visuals will show this CUNY "extension" beyond the others. 
+As shown in @tbl-data-reconciliation, Fall 2024 headcounts between federal IPEDS records and the CUNY Student Data Book match with **zero variance (`0.00%` difference across all 20 campuses, totaling `161,239` four-year and `76,432` two-year students)**, proving that appending Fall 2025 CUNY institutional figures preserves exact longitudinal continuity. Note that because finalized Fall 2025 IPEDS records for SUNY and private colleges are not yet published at the time of analysis, external benchmarks span 2015–2024 while CUNY extends through Fall 2025. 
 
 ---
 
@@ -382,9 +382,9 @@ ggplot() +
 
 As detailed in @tbl-cuny-vs-suny and illustrated in @fig-cuny-vs-suny-spotlight:
 
-• Two-Year Sector: Between Fall 2019 and Fall 2022, CUNY community college enrollment plunged -26.3% (falling from 91,680 to 67,561 students), substantially exceeding SUNY's -17.6% community college decline (184,827 to 152,250) over the same three-year window. Notably, prior to 2019, SUNY's two-year sector had actually been shrinking faster (-13.7% vs. CUNY's -7.4%), making CUNY's sharp post-2019 inflection even more pronounced. Between 2022 and 2025, CUNY community colleges mounted a vigorous +21.2% rebound (rising +13.1% through 2024 and reaching 81,883 students in Fall 2025), outpacing SUNY's +3.6% (2022–2024) recovery, though CUNY two-year enrollment still remains well below its 2019 peak.
+• Two-Year Sector: Between Fall 2019 and Fall 2022, CUNY community college enrollment plunged -26.3% (falling from 91,715 to 67,584 students), substantially exceeding SUNY's -17.6% community college decline (184,288 to 151,909) over the same three-year window. Notably, prior to 2019, SUNY's two-year sector had actually been shrinking faster (-13.7% vs. CUNY's -7.4%), making CUNY's sharp post-2019 inflection even more pronounced. Between 2022 and 2025, CUNY community colleges mounted a vigorous +21.2% rebound (rising +13.1% through 2024 and reaching 81,883 students in Fall 2025), outpacing SUNY's +3.6% (2022–2024) recovery, though CUNY two-year enrollment still remains well below its 2019 peak.
 
-• Four-Year Sector: Both public systems entered the pandemic on positive footing (+2.4% at CUNY and +1.0% at SUNY from 2015 to 2019). During the 2019–2022 shock, CUNY senior colleges declined -11.8% (179,527 to 158,298) compared to -8.9% at SUNY four-year institutions (214,352 to 195,305)—a 2.9 percentage-point steeper contraction. Post-2022 recovery has been gradual in both systems (+1.9% at CUNY through 2024 and +4.0% through Fall 2025; +4.5% at SUNY through 2024).
+• Four-Year Sector: Both public systems entered the pandemic on positive footing (+2.4% at CUNY and +1.0% at SUNY from 2015 to 2019). During the 2019–2022 shock, CUNY senior colleges declined -11.8% (179,527 to 158,298) compared to -8.9% at SUNY four-year institutions (214,018 to 195,039)—a 2.9 percentage-point steeper contraction. Post-2022 recovery has been gradual in both systems (+1.9% at CUNY through 2024 and +4.0% through Fall 2025; +4.5% at SUNY through 2024).
 
 ### 4.2 The Private Sector Contrast: Isolating NYU and Columbia
 
@@ -406,7 +406,7 @@ sq01_private_breakdown |>
   )
 ```
 
-The visual below illustrates the headcount data from the table above, highlighting how major disruptions affected both sectors across three distinct periods: pre-COVID, during COVID-19, and post-COVID. In the pre-COVID period, CUNY and the elite private institutions followed very similar trajectories. During the COVID-19 shock, their paths diverged sharply: the public sector (CUNY) shrank precipitously, whereas the elite privates (NYU and Columbia) experienced continuous growth. In the post-pandemic period, these trends shifted once again as CUNY began to rebound while the elite privates saw a slight decline.
+The visual below illustrates the headcount data from the table above, highlighting how major disruptions affected both sectors across disruptions. In the pre-COVID period, CUNY and the elite private institutions followed very similar trajectories. During the COVID-19 shock, the public sector (CUNY) shrank precipitously, whereas the elite privates (NYU and Columbia) experienced continuous growth. In the post-pandemic period, these trends shifted once again as CUNY began to rebound while the elite privates saw a slight decline.
 
 ```{r}
 #| label: create-cuny-nyu-columbia-gif
@@ -642,19 +642,18 @@ ggplot() +
 ```
 
 
-**Disaggregating the private sector**: As shown in @tbl-cuny-vs-private and @fig-indexed-private-comparison, NYU (+11.8%) and Columbia University (+13.8%) both posted double-digit enrollment gains between Fall 2019 and Fall 2022, driven by strong master's and professional program expansion, deep institutional financial aid reserves, and global admissions demand, before moderating slightly in 2022–2024 (-3.9% at NYU and -1.7% at Columbia). Crucially, isolating NYU and Columbia from all other four-year private colleges in New York reveals that smaller regional private colleges suffered pandemic enrollment losses (-6.5% from 2019 to 2022) closely resembling CUNY's trajectory, proving that institutional wealth, graduate scale, and selective admissions (rather than "private governance" alone) insulated elite universities from COVID-19 disruption.
+**Disaggregating the private sector**: As shown in @tbl-cuny-vs-private and @fig-indexed-private-comparison, NYU (+11.8%) and Columbia University (+13.8%) both posted double-digit enrollment gains between Fall 2019 and Fall 2022, before moderating slightly in 2022–2024 (-3.9% at NYU and -1.7% at Columbia). Isolating NYU and Columbia from all other four-year private colleges in New York reveals that smaller regional private colleges suffered pandemic enrollment losses (-6.5% from 2019 to 2022) closely resembling CUNY's trajectory, proving that institutional wealth, graduate scale, and selective admissions (rather than "private governance" alone) insulated elite universities from COVID-19 disruption.
 
 
 ## 5. SQ1 part 2: Community vs. Senior College Divergence Within CUNY
 
 Within CUNY itself, the single sharpest structural divide occurred between two-year community colleges and four-year senior colleges:
 
-• Severity of the Initial Shock: Between 2019 and 2022, CUNY community colleges lost -26.3% of their student body (24,119 students), which is more than double the -11.8% decline (21,229 students) experienced by CUNY senior colleges. This aligns directly with independent audit findings from the NYC Comptroller (2024), which documented steep pandemic attrition among lower-income, commuter, and working adult populations heavily concentrated in CUNY's seven community colleges.
+• Severity of the Initial Shock: Between 2019 and 2022, CUNY community colleges lost -26.3% of their student body (24,131 students), which is more than double the -11.8% decline (21,229 students) experienced by CUNY senior colleges. This aligns directly with independent audit findings from the NYC Comptroller (2024), which documented steep pandemic attrition among lower-income, commuter, and working adult populations heavily concentrated in CUNY's seven community colleges.
 
 • Asymmetric Recovery Dynamics: Between Fall 2022 and Fall 2025, CUNY community colleges rebounded +21.2%, whereas senior colleges grew a modest +4.0%. However, because community colleges started their recovery from a much deeper trough (down 26.3% from 2019), a +21.2% gain off a shrunken base leaves Fall 2025 community college enrollment roughly 10.7% below Fall 2019 levels, whereas senior colleges sit roughly 8.3% below their 2019 baseline.
 
 • Mechanism Behind the Divergence: Community college students disproportionately balance coursework with frontline service employment, caregiving responsibilities, and acute tuition sensitivity. During 2020–2022, remote learning barriers and economic dislocation caused immediate stop-outs, while four-year bachelor's students exhibited stronger persistence and benefited from transfer inflows.
-To illustrate how uneven these impacts were across individual institutions, @tbl-campus-extremes ranks the CUNY campuses experiencing the steepest pandemic contractions (2019–2022) alongside their subsequent recovery (2022–2024).
 
 ```{r}
 #| label: tbl-campus-extremes
@@ -785,7 +784,7 @@ Crucially, SQ1 sets the stage for our team's remaining investigations:
 
 • National Center for Education Statistics. (2025). Integrated Postsecondary Education Data System (IPEDS): Fall enrollment survey data (2015–2024). U.S. Department of Education, Institute of Education Sciences.
 
-• Office of the New York City Comptroller. (2024). Spotlight: CUNY and the New York City Economy. City of New York.[Comptroller Report](https://comptroller.nyc.gov/reports/spotlight-cuny-and-the-new-york-city-economy/)
+• Office of the New York City Comptroller. (2024). Spotlight: CUNY and the New York City Economy. City of New York. [Comptroller Report](https://comptroller.nyc.gov/reports/spotlight-cuny-and-the-new-york-city-economy/)
 
 
 ## AI Usage Statement
